@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554'},
+          gold:{100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207'},
+          sage:'#64748b',cream:'#f8fafc',
+        },
+        fontFamily:{sans:['Inter','system-ui','sans-serif']},
+      }}
+    }
+  </script>
+  <style>
+    body{font-family:'Inter',sans-serif;}
+    html{overflow-x:hidden;}
+    body{overflow-x:hidden;}
+    #navbar{transition:background .3s ease,box-shadow .3s ease;}
+    #navbar.scrolled{background:rgba(23,37,84,.97)!important;box-shadow:0 1px 30px rgba(0,0,0,.4);backdrop-filter:blur(12px);}
+    .nav-link{position:relative;}
+    .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:#eab308;transition:width .25s ease;}
+    .nav-link:hover::after{width:100%;}
+    #mobile-menu{display:none;}
+    #mobile-menu.open{display:block;}
+    .hero-bg{background-color:#172554;background-image:radial-gradient(ellipse at 20% 60%,rgba(234,179,8,.12) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(100,116,139,.18) 0%,transparent 50%);}
+    .topo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cellipse cx='100' cy='100' rx='90' ry='70' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='50' ry='36' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3C/svg%3E");}
+    .card-lift{transition:transform .3s ease,box-shadow .3s ease;}
+    .card-lift:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.09);}
+    .filter-btn{transition:all .2s ease;}
+    .filter-btn.active{background:#172554;color:#fff;border-color:#172554;}
+    .resource-card.hidden-card{display:none;}
+  </style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+
+  <!-- NAVBAR (same pattern) -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background:transparent">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/30 group-hover:bg-gold-400 transition-colors"><span class="text-white font-black text-xs">GS</span></div>
+        <div class="leading-none"><div class="text-white font-extrabold text-base tracking-tight">GEOSOC</div><div class="text-gold-300 text-[10px] font-semibold tracking-widest">UCC</div></div>
+      </a>
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Home</a>
+        <a href="about.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
+        <a href="news.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">News</a>
+        <a href="events.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Events</a>
+        <a href="elections.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Elections</a>
+        <a href="resources.html" class="nav-link text-white text-sm font-medium">Resources</a>
+        <a href="committees.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Committees</a>
+        <a href="portfolios.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Portfolios</a>
+        <a href="gallery.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Gallery</a>
+        <a href="contact.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="contact.html#join" class="hidden lg:block bg-gold-500 hover:bg-gold-400 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md transition-all">Join Us</a>
+        <button id="menu-btn" class="lg:hidden p-2 text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="bg-forest-900/98 backdrop-blur-md border-t border-white/10">
+      <div class="px-6 py-5 flex flex-col gap-1">
+        <a href="index.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Home</a>
+        <a href="student-hub.html" class="text-gold-300 font-bold text-sm py-3 border-b border-white/10">Student Hub</a>
+        <a href="about.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">About</a>
+        <a href="news.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">News</a>
+        <a href="events.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Events</a>
+        <a href="elections.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Elections</a>
+        <a href="resources.html" class="text-white font-medium text-sm py-3 border-b border-white/10">Resources</a>
+        <a href="committees.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Committees</a>
+        <a href="portfolios.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Department Portfolios</a>
+        <a href="gallery.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Gallery</a>
+        <a href="contact.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Contact</a>
+        <a href="contact.html#join" class="mt-3 bg-gold-500 text-white font-bold text-sm py-3 rounded-xl text-center">Join Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="hero-bg topo pt-36 pb-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <p class="text-gold-400 text-xs font-bold uppercase tracking-[0.22em] mb-3">Digital Library</p>
+      <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight mb-5">Resources</h1>
+      <p class="text-white/60 text-base md:text-lg max-w-xl font-light leading-relaxed">
+        Past papers, lecture notes, field reports, journals, and more — curated for GEOSOC members.
+      </p>
+    </div>
+  </section>
+
+  <div class="bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center gap-2 text-xs text-gray-400">
+      <a href="index.html" class="hover:text-forest-700 transition-colors">Home</a><span>›</span>
+      <span class="text-gray-600 font-medium">Resources</span>
+    </div>
+  </div>
+
+  <!-- SEARCH + FILTER BAR -->
+  <section class="bg-white py-6 sticky top-[65px] z-40 border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row gap-4 items-center">
+      <!-- Search -->
+      <div class="relative w-full sm:max-w-xs">
+        <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="search-input" type="text" placeholder="Search resources..." class="w-full pl-10 pr-4 py-2.5 text-sm rounded-full border border-gray-200 focus:border-forest-700 focus:ring-2 focus:ring-forest-700/10 outline-none transition-all">
+      </div>
+      <!-- Filters -->
+      <div class="flex flex-wrap gap-2">
+        <button class="filter-btn active text-xs font-bold px-4 py-2 rounded-full border border-gray-200" data-filter="all">All</button>
+        <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-600" data-filter="past-paper">Past Papers</button>
+        <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-600" data-filter="notes">Lecture Notes</button>
+        <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-600" data-filter="journal">Journals</button>
+        <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-600" data-filter="report">Field Reports</button>
+        <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-600" data-filter="link">Useful Links</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES GRID -->
+  <section class="py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-6">
+      <div id="resources-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+        <div class="resource-card card-lift bg-white rounded-2xl p-5 shadow-sm cursor-pointer" data-category="past-paper" data-title="GEO 301 Past Questions 2025">
+          <div class="w-11 h-11 bg-red-50 rounded-xl flex items-center justify-center mb-4"><svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg></div>
+          <span class="text-[10px] font-bold text-red-500 uppercase tracking-widest">Past Paper</span>
+          <h3 class="font-extrabold text-forest-900 text-sm mt-1 mb-2 leading-snug">GEO 301 Past Questions 2025</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-4">Physical Geography III — examination questions from the 2024/25 semester.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-400">PDF · 1.2 MB</span>
+            <button class="text-forest-700 hover:text-gold-600 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+          </div>
+        </div>
+
+        <div class="resource-card card-lift bg-white rounded-2xl p-5 shadow-sm cursor-pointer" data-category="notes" data-title="Climatology Lecture Notes">
+          <div class="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center mb-4"><svg class="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg></div>
+          <span class="text-[10px] font-bold text-blue-500 uppercase tracking-widest">Lecture Notes</span>
+          <h3 class="font-extrabold text-forest-900 text-sm mt-1 mb-2 leading-snug">Climatology Lecture Notes</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-4">Comprehensive notes covering climate systems, classification, and change — Sem 1.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-400">PDF · 3.4 MB</span>
+            <button class="text-forest-700 hover:text-gold-600 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+          </div>
+        </div>
+
+        <div class="resource-card card-lift bg-white rounded-2xl p-5 shadow-sm cursor-pointer" data-category="journal" data-title="Ghana Journal of Geography">
+          <div class="w-11 h-11 bg-purple-50 rounded-xl flex items-center justify-center mb-4"><svg class="w-5 h-5 text-purple-500" fill="currentColor" viewBox="0 0 20 20"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/></svg></div>
+          <span class="text-[10px] font-bold text-purple-500 uppercase tracking-widest">Journal</span>
+          <h3 class="font-extrabold text-forest-900 text-sm mt-1 mb-2 leading-snug">Ghana Journal of Geography Vol. 16</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-4">The latest volume featuring research from UCC geography faculty and alumni.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-400">PDF · 8.1 MB</span>
+            <button class="text-forest-700 hover:text-gold-600 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+          </div>
+        </div>
+
+        <div class="resource-card card-lift bg-white rounded-2xl p-5 shadow-sm cursor-pointer" data-category="report" data-title="Kakum Field Report 2025">
+          <div class="w-11 h-11 bg-green-50 rounded-xl flex items-center justify-center mb-4"><svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg></div>
+          <span class="text-[10px] font-bold text-green-600 uppercase tracking-widest">Field Report</span>
+          <h3 class="font-extrabold text-forest-900 text-sm mt-1 mb-2 leading-snug">Kakum Field Report 2025</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-4">Official report from GEOSOC's 2025 Kakum National Park excursion.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-400">PDF · 5.7 MB</span>
+            <button class="text-forest-700 hover:text-gold-600 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+          </div>
+        </div>
+
+        <div class="resource-card card-lift bg-white rounded-2xl p-5 shadow-sm cursor-pointer" data-category="past-paper" data-title="GEO 201 Past Questions 2024">
+          <div class="w-11 h-11 bg-red-50 rounded-xl flex items-center justify-center mb-4"><svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg></div>
+          <span class="text-[10px] font-bold text-red-500 uppercase tracking-widest">Past Paper</span>
+          <h3 class="font-extrabold text-forest-900 text-sm mt-1 mb-2 leading-snug">GEO 201 Past Questions 2024</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-4">Human Geography II — three years of past examination questions compiled.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-400">PDF · 0.9 MB</span>
+            <button class="text-forest-700 hover:text-gold-600 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+          </div>
+        </div>
+
+        <div class="resource-card card-lift bg-white rounded-2xl p-5 shadow-sm cursor-pointer" data-category="link" data-title="ESRI ArcGIS Online">
+          <div class="w-11 h-11 bg-orange-50 rounded-xl flex items-center justify-center mb-4"><svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <span class="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Useful Link</span>
+          <h3 class="font-extrabold text-forest-900 text-sm mt-1 mb-2 leading-snug">ESRI ArcGIS Online</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-4">Free access to ArcGIS Online for UCC students — maps, data, and spatial analysis tools.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-400">External Link</span>
+            <a href="https://www.arcgis.com" target="_blank" class="text-forest-700 hover:text-gold-600 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+          </div>
+        </div>
+
+        <div class="resource-card card-lift bg-white rounded-2xl p-5 shadow-sm cursor-pointer" data-category="notes" data-title="Urban Planning Theory Notes">
+          <div class="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center mb-4"><svg class="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg></div>
+          <span class="text-[10px] font-bold text-blue-500 uppercase tracking-widest">Lecture Notes</span>
+          <h3 class="font-extrabold text-forest-900 text-sm mt-1 mb-2 leading-snug">Urban Planning Theory Notes</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-4">Notes on planning theory covering Garden City, New Urbanism, and Ghanaian planning contexts.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-400">PDF · 2.1 MB</span>
+            <button class="text-forest-700 hover:text-gold-600 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+          </div>
+        </div>
+
+        <div class="resource-card card-lift bg-white rounded-2xl p-5 shadow-sm cursor-pointer" data-category="link" data-title="QGIS Free Download">
+          <div class="w-11 h-11 bg-orange-50 rounded-xl flex items-center justify-center mb-4"><svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <span class="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Useful Link</span>
+          <h3 class="font-extrabold text-forest-900 text-sm mt-1 mb-2 leading-snug">QGIS — Free GIS Software</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-4">Download the free, open-source GIS platform used widely in research and fieldwork.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-400">External Link</span>
+            <a href="https://qgis.org" target="_blank" class="text-forest-700 hover:text-gold-600 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- No results state -->
+      <div id="no-results" class="hidden text-center py-20">
+        <div class="text-5xl mb-4">🔍</div>
+        <h3 class="font-extrabold text-forest-900 text-lg mb-2">No resources found</h3>
+        <p class="text-gray-400 text-sm">Try a different search term or category.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-950 text-white py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center"><span class="text-white font-black text-xs">GS</span></div><span class="text-sm font-bold">GEOSOC UCC</span></div>
+      <p class="text-gray-500 text-xs">© 2026 GEOSOC UCC. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="events.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Events</a>
+        <a href="committees.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Committees</a>
+        <a href="portfolios.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Portfolios</a>
+        <a href="contact.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.querySelector('path').setAttribute('d', open ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16');
+    });
+
+    // Search
+    document.getElementById('search-input').addEventListener('input', filterResources);
+
+    // Category filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    let activeFilter = 'all';
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        filterResources();
+      });
+    });
+
+    function filterResources() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const cards = document.querySelectorAll('.resource-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const matchCat = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const matchSearch = card.dataset.title.toLowerCase().includes(query) || card.textContent.toLowerCase().includes(query);
+        const show = matchCat && matchSearch;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      document.getElementById('no-results').classList.toggle('hidden', visible > 0);
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/resources.js"></script>
+</body>
+</html>

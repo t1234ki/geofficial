@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet Geography and Regional Planning lecturers and GEOSOC UCC student executives.">
+  <title>Lecturers &amp; Executives — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554'},
+          gold:{100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207'},
+          cream:'#f8fafc',
+        },
+        fontFamily:{sans:['Inter','system-ui','sans-serif']},
+      }}
+    }
+  </script>
+  <style>
+    body{font-family:'Inter',sans-serif;}
+    #mobile-menu{display:none;}
+    #mobile-menu.open{display:block;}
+    .card-lift{transition:transform .25s ease,box-shadow .25s ease;}
+    .card-lift:hover{transform:translateY(-4px);box-shadow:0 18px 35px rgba(23,37,84,.12);}
+  </style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+  <nav class="bg-forest-900 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center font-black text-xs">GS</span>
+        <span class="font-extrabold">GEOSOC <span class="text-gold-300">UCC</span></span>
+      </a>
+      <div class="hidden lg:flex items-center gap-5 text-sm font-medium">
+        <a href="index.html" class="text-white/75 hover:text-white">Home</a>
+        <a href="about.html" class="text-white/75 hover:text-white">About</a>
+        <a href="committees.html" class="text-white/75 hover:text-white">Committees</a>
+        <a href="portfolios.html" aria-current="page" class="text-gold-300">Portfolios</a>
+        <a href="events.html" class="text-white/75 hover:text-white">Events</a>
+        <a href="elections.html" class="text-white/75 hover:text-white">Elections</a>
+        <a href="contact.html" class="text-white/75 hover:text-white">Contact</a>
+      </div>
+      <button id="menu-btn" class="lg:hidden rounded-lg px-3 py-2 hover:bg-white/10" aria-label="Toggle navigation" aria-expanded="false">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="border-t border-white/10">
+      <div class="px-6 py-4 flex flex-col gap-4 text-sm">
+        <a href="index.html">Home</a><a href="student-hub.html" class="font-bold text-gold-300">Student Hub</a><a href="about.html">About</a>
+        <a href="committees.html">Committees</a><a href="portfolios.html" aria-current="page">Portfolios</a>
+        <a href="events.html">Events</a><a href="elections.html">Elections</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-forest-900 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-20 md:py-28">
+      <p class="text-gold-300 text-xs font-bold uppercase tracking-[.22em] mb-4">Department &amp; GEOSOC · UCC</p>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight">Our People</h1>
+      <p class="text-white/65 text-base md:text-lg max-w-2xl mt-5 leading-relaxed">Meet department leadership and staff, and the student executives representing GEOSOC UCC.</p>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-14 md:py-20">
+    <section id="department-people" class="scroll-mt-8 pb-16 border-b border-blue-100">
+      <div class="mb-8">
+        <p class="text-gold-600 text-xs font-bold uppercase tracking-[.2em] mb-2">Department of Geography &amp; Regional Planning</p>
+        <h2 class="text-2xl md:text-3xl font-black text-forest-900">Department Leadership &amp; Staff</h2>
+        <p class="text-gray-500 text-sm mt-3 max-w-2xl">Meet the Dean, Head of Department, Patron, lecturers, and staff supporting the department.</p>
+      </div>
+      <div id="lecturers-grid" class="space-y-10" aria-live="polite">
+        <p class="py-12 text-center text-gray-400 text-sm">Loading department profiles…</p>
+      </div>
+    </section>
+
+    <section id="executives" class="scroll-mt-8 pt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+        <div>
+          <p class="text-gold-600 text-xs font-bold uppercase tracking-[.2em] mb-2">Student leadership</p>
+          <h2 class="text-2xl md:text-3xl font-black text-forest-900">GEOSOC Executives</h2>
+          <p class="text-gray-500 text-sm mt-3 max-w-2xl">Elected student officers serving GEOSOC UCC in their respective portfolios.</p>
+        </div>
+        <a href="about.html#executives-section" class="text-sm font-bold text-forest-700 hover:text-gold-600">About GEOSOC →</a>
+      </div>
+      <div id="executives-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" aria-live="polite">
+        <p class="col-span-full py-12 text-center text-gray-400 text-sm">Loading GEOSOC executives…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gray-950 text-white py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="text-sm font-bold">GEOSOC UCC</span>
+      <div class="flex gap-5 text-xs text-gray-400">
+        <a href="committees.html" class="hover:text-gold-400">Committees</a>
+        <a href="portfolios.html#department-people" class="hover:text-gold-400">Department Staff</a>
+        <a href="portfolios.html#executives" class="hover:text-gold-400">Executives</a>
+        <a href="contact.html" class="hover:text-gold-400">Contact</a>
+      </div>
+      <span class="text-xs text-gray-500">© 2026 GEOSOC UCC</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuButton.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/executives.js"></script>
+</body>
+</html>

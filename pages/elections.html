@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GEOSOC UCC election information, candidates, and secure member voting.">
+  <title>Student Elections — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554'},
+          gold:{100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207'},
+          cream:'#f8fafc',
+        },
+        fontFamily:{sans:['Inter','system-ui','sans-serif']},
+      }}
+    }
+  </script>
+  <style>
+    body{font-family:'Inter',sans-serif;}
+    #mobile-menu{display:none;}
+    #mobile-menu.open{display:block;}
+    .candidate-choice:has(input:checked){border-color:#2563eb;background:#eff6ff;}
+  </style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+  <nav class="bg-forest-900 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center font-black text-xs">GS</span>
+        <span class="font-extrabold">GEOSOC <span class="text-gold-300">UCC</span></span>
+      </a>
+      <div class="hidden lg:flex items-center gap-5 text-sm font-medium">
+        <a href="index.html" class="text-white/75 hover:text-white">Home</a>
+        <a href="news.html" class="text-white/75 hover:text-white">News</a>
+        <a href="elections.html" aria-current="page" class="text-gold-300">Elections</a>
+        <a href="events.html" class="text-white/75 hover:text-white">Events</a>
+        <a href="academics.html" class="text-white/75 hover:text-white">Academic Hub</a>
+        <a href="member-portal.html" class="text-white/75 hover:text-white">Member Portal</a>
+        <a href="portfolios.html" class="text-white/75 hover:text-white">People</a>
+        <a href="contact.html" class="text-white/75 hover:text-white">Contact</a>
+      </div>
+      <button id="menu-btn" class="lg:hidden rounded-lg px-3 py-2 hover:bg-white/10" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    </div>
+    <div id="mobile-menu" class="border-t border-white/10">
+      <div class="px-6 py-4 flex flex-col gap-4 text-sm">
+        <a href="index.html">Home</a><a href="news.html">News</a>
+        <a href="student-hub.html" class="text-gold-300 font-bold">Student Hub</a>
+        <a href="elections.html" aria-current="page">Elections</a><a href="events.html">Events</a>
+        <a href="academics.html">Academic Hub</a><a href="member-portal.html">Member Portal</a>
+        <a href="portfolios.html">People</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-forest-900 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+      <p class="text-gold-300 text-xs font-bold uppercase tracking-[.22em] mb-4">Student voice · GEOSOC UCC</p>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight">Elections</h1>
+      <p class="text-white/65 text-base md:text-lg max-w-2xl mt-5 leading-relaxed">Review election information and candidate manifestos. Approved active members can sign in with their registered email to cast one ballot per election.</p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-12 md:py-16">
+    <section class="bg-white rounded-2xl border border-gray-100 p-6 md:p-8 mb-10" aria-labelledby="access-heading">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+        <div>
+          <p class="text-gold-600 text-xs font-bold uppercase tracking-[.2em] mb-2">Member voting access</p>
+          <h2 id="access-heading" class="text-xl font-black text-forest-900">Sign in to vote</h2>
+          <p class="text-gray-500 text-sm mt-2 max-w-xl">A secure sign-in link is sent to your registered member email. The system checks your active membership before accepting a ballot.</p>
+        </div>
+        <div id="election-session" class="w-full sm:max-w-sm" aria-live="polite">
+          <form id="election-login-form" onsubmit="requestElectionSignIn(event)" class="space-y-3">
+            <label for="election-email" class="block text-xs font-bold text-gray-500 uppercase tracking-wider">Registered email</label>
+            <input id="election-email" type="email" autocomplete="email" required class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="you@ucc.edu.gh">
+            <button type="submit" class="w-full bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm py-3 rounded-xl">Email me a sign-in link</button>
+            <p id="election-signin-message" class="hidden text-sm" role="status"></p>
+          </form>
+        </div>
+      </div>
+      <p class="mt-6 border-t border-gray-100 pt-4 text-xs text-gray-400">Ballot selections are stored separately from the voter eligibility record. Results appear only after the election is closed and results are published.</p>
+    </section>
+
+    <section aria-labelledby="election-list-heading">
+      <div class="mb-6">
+        <p class="text-gold-600 text-xs font-bold uppercase tracking-[.2em] mb-2">Current and past contests</p>
+        <h2 id="election-list-heading" class="text-2xl md:text-3xl font-black text-forest-900">Election information &amp; ballots</h2>
+      </div>
+      <div id="elections-list" class="space-y-6" aria-live="polite">
+        <p class="py-12 text-center text-gray-400 text-sm">Loading elections…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gray-950 text-white py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="text-sm font-bold">GEOSOC UCC</span>
+      <div class="flex gap-5 text-xs text-gray-400">
+        <a href="portfolios.html" class="hover:text-gold-400">Student leaders</a>
+        <a href="contact.html" class="hover:text-gold-400">Contact</a>
+        <a href="admin.html" class="hover:text-gold-400">Admin</a>
+      </div>
+      <span class="text-xs text-gray-500">© 2026 GEOSOC UCC</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuButton.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/elections.js"></script>
+</body>
+</html>

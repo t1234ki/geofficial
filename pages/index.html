@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    if (/\/pages$/.test(window.location.pathname)) {
+      history.replaceState(history.state, '', `${window.location.pathname}/${window.location.search}${window.location.hash}`);
+    }
+  </script>
+  <title>GEOSOC UCC — Geographical Society, University of Cape Coast</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              50:  '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e3a8a',
+              900: '#172554',
+            },
+            gold: {
+              100: '#fefce8',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#a16207',
+            },
+            sage: '#64748b',
+            cream: '#f8fafc',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+    html { overflow-x: hidden; }
+    body { overflow-x: hidden; }
+
+    /* Hero background */
+    .hero-bg {
+      background-color: #172554;
+      background-image:
+        radial-gradient(ellipse at 15% 60%, rgba(234,179,8,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 25%, rgba(100,116,139,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(15,51,38,0.8) 0%, transparent 60%);
+    }
+
+    /* Topo contour overlay */
+    .topo-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cellipse cx='100' cy='100' rx='90' ry='70' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='70' ry='52' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='50' ry='36' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='30' ry='20' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='12' ry='8' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3C/svg%3E");
+    }
+
+    /* Navbar transitions */
+    #navbar { transition: background 0.3s ease, box-shadow 0.3s ease; }
+    #navbar.scrolled {
+      background: rgba(23, 37, 84, 0.97) !important;
+      box-shadow: 0 1px 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Nav underline animation */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: #eab308;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* Fade-in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.85s cubic-bezier(.22,.68,0,1.2) forwards; }
+    .d1 { animation-delay: 0.1s; opacity: 0; }
+    .d2 { animation-delay: 0.28s; opacity: 0; }
+    .d3 { animation-delay: 0.46s; opacity: 0; }
+    .d4 { animation-delay: 0.62s; opacity: 0; }
+
+    /* Card hover lift */
+    .card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-lift:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgba(0,0,0,0.1); }
+
+    /* Gold gradient text */
+    .gold-text {
+      background: linear-gradient(135deg, #eab308, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Gallery zoom */
+    .gallery-cell { overflow: hidden; }
+    .gallery-cell .inner { transition: transform 0.45s ease; width: 100%; height: 100%; }
+    .gallery-cell:hover .inner { transform: scale(1.06); }
+
+    /* Scroll indicator */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) translateX(-50%); }
+      50%       { transform: translateY(6px) translateX(-50%); }
+    }
+    .scroll-dot { animation: bounce 1.8s ease infinite; }
+  </style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+
+  <!-- ─── NAVBAR ──────────────────────────────────────────── -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background:transparent">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/30 group-hover:bg-gold-400 transition-colors">
+          <span class="text-white font-black text-xs tracking-tight">GS</span>
+        </div>
+        <div class="leading-none">
+          <div class="text-white font-extrabold text-base tracking-tight">GEOSOC</div>
+          <div class="text-gold-300 text-[10px] font-semibold tracking-widest">UCC</div>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="nav-link text-white text-sm font-medium">Home</a>
+        <a href="student-hub.html" class="nav-link text-gold-300 hover:text-gold-200 text-sm font-bold transition-colors">Student Hub</a>
+        <a href="about.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
+        <a href="news.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">News</a>
+        <a href="events.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Events</a>
+        <a href="contact.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="contact.html#join" class="hidden lg:block bg-gold-500 hover:bg-gold-400 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md shadow-gold-500/25 transition-all hover:shadow-gold-400/40">
+          Join Us
+        </a>
+        <button id="menu-btn" class="lg:hidden p-2 text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="bg-forest-900/98 backdrop-blur-md border-t border-white/10">
+      <div class="px-6 py-5 flex flex-col gap-1">
+        <a href="index.html" class="text-white font-medium text-sm py-3 border-b border-white/10">Home</a>
+        <a href="student-hub.html" class="text-gold-300 font-bold text-sm py-3 border-b border-white/10">Student Hub — services, study &amp; games</a>
+        <a href="about.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10 hover:text-white transition-colors">About</a>
+        <a href="news.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10 hover:text-white transition-colors">News</a>
+        <a href="events.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10 hover:text-white transition-colors">Events</a>
+        <a href="contact.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10 hover:text-white transition-colors">Contact</a>
+        <a href="contact.html#join" class="mt-3 bg-gold-500 text-white font-bold text-sm py-3 rounded-xl text-center">Join Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────────── -->
+  <section class="hero-bg topo-overlay min-h-screen flex items-center relative overflow-hidden">
+
+    <!-- Decorative rings -->
+    <div class="absolute right-0 top-1/4 w-[600px] h-[600px] rounded-full border border-white/[0.03] -translate-y-1/4 translate-x-1/3 pointer-events-none"></div>
+    <div class="absolute right-0 top-1/4 w-[420px] h-[420px] rounded-full border border-white/[0.04] -translate-y-1/4 translate-x-1/3 pointer-events-none"></div>
+    <div class="absolute right-0 top-1/4 w-[240px] h-[240px] rounded-full border border-white/[0.05] -translate-y-1/4 translate-x-1/3 pointer-events-none"></div>
+    <div class="absolute left-10 bottom-20 w-[180px] h-[180px] rounded-full border border-white/[0.04] pointer-events-none"></div>
+
+    <!-- Gold glow orb -->
+    <div class="absolute top-24 right-1/4 w-48 h-48 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 py-36 relative z-10 w-full">
+      <div class="max-w-2xl">
+
+        <!-- Badge -->
+        <div class="fade-up d1 inline-flex items-center gap-2.5 bg-white/8 border border-white/15 backdrop-blur-sm rounded-full px-4 py-2 mb-8">
+          <div class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></div>
+          <span class="text-white/75 text-xs font-semibold tracking-wide uppercase">University of Cape Coast · Since 2010</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="fade-up d2 text-5xl md:text-[4.5rem] font-black text-white leading-[1.04] mb-7 tracking-tight">
+          Where the<br>
+          <em class="not-italic text-gold-400">Earth Speaks,</em><br>
+          We Listen.
+        </h1>
+
+        <!-- Subtext -->
+        <p class="fade-up d3 text-white/65 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-lg">
+          The official geographical society of UCC — connecting students, exploring landscapes, and shaping the next generation of geographers.
+        </p>
+
+        <!-- CTAs -->
+        <div class="fade-up d4 flex flex-wrap gap-4">
+          <a href="about.html" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-xl shadow-gold-500/30 transition-all hover:shadow-gold-400/40 hover:-translate-y-0.5">
+            Explore GEOSOC
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="contact.html#join" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/18 border border-white/20 backdrop-blur-sm text-white font-bold text-sm px-7 py-3.5 rounded-full transition-all">
+            Become a Member
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-dot absolute bottom-10 left-1/2 flex flex-col items-center gap-2 pointer-events-none">
+      <div class="w-px h-10 bg-gradient-to-b from-white/40 to-transparent"></div>
+      <div class="w-1.5 h-1.5 rounded-full bg-white/40"></div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT STRIP ─────────────────────────────────────── -->
+  <section class="bg-white py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-10">
+
+        <div class="group text-center">
+          <div class="w-14 h-14 bg-forest-900/8 group-hover:bg-gold-100 rounded-2xl flex items-center justify-center mx-auto mb-5 transition-colors">
+            <svg class="w-6 h-6 text-forest-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-extrabold text-lg text-forest-900 mb-3">Who We Are</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">A vibrant community of geography and related-science students united by a passion for understanding our world's physical and human landscapes.</p>
+        </div>
+
+        <div class="group text-center">
+          <div class="w-14 h-14 bg-forest-900/8 group-hover:bg-gold-100 rounded-2xl flex items-center justify-center mx-auto mb-5 transition-colors">
+            <svg class="w-6 h-6 text-forest-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <h3 class="font-extrabold text-lg text-forest-900 mb-3">Our Mission</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">To foster academic excellence, field exploration, and professional development among geography students at the University of Cape Coast.</p>
+        </div>
+
+        <div class="group text-center">
+          <div class="w-14 h-14 bg-forest-900/8 group-hover:bg-gold-100 rounded-2xl flex items-center justify-center mx-auto mb-5 transition-colors">
+            <svg class="w-6 h-6 text-forest-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
+            </svg>
+          </div>
+          <h3 class="font-extrabold text-lg text-forest-900 mb-3">Our Vision</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">To be the leading geography student society in Ghana, producing graduates who think spatially and act globally.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS BAR ─────────────────────────────────────── -->
+  <section class="bg-forest-900 py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <div id="stat-announcements" class="gold-text text-5xl font-black mb-2 tabular-nums">—</div>
+          <div class="text-white/50 text-xs font-semibold uppercase tracking-widest">Published Announcements</div>
+        </div>
+        <div>
+          <div id="stat-executives" class="gold-text text-5xl font-black mb-2 tabular-nums">—</div>
+          <div class="text-white/50 text-xs font-semibold uppercase tracking-widest">Current Portfolio Holders</div>
+        </div>
+        <div>
+          <div id="stat-events" class="gold-text text-5xl font-black mb-2 tabular-nums">—</div>
+          <div class="text-white/50 text-xs font-semibold uppercase tracking-widest">Events Listed</div>
+        </div>
+        <div>
+          <div id="stat-resources" class="gold-text text-5xl font-black mb-2 tabular-nums">—</div>
+          <div class="text-white/50 text-xs font-semibold uppercase tracking-widest">Academic Resources</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LATEST ANNOUNCEMENTS ──────────────────────────── -->
+  <section class="bg-white py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-2">GEOSOC updates</p>
+          <h2 class="text-3xl md:text-4xl font-black text-forest-900 tracking-tight">Latest Announcements</h2>
+        </div>
+        <a href="news.html" class="text-sm font-semibold text-forest-700 hover:text-gold-600">All announcements →</a>
+      </div>
+      <div id="homepage-announcements" class="grid md:grid-cols-3 gap-6" aria-live="polite">
+        <p class="col-span-full text-center text-sm text-gray-500">Loading announcements…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── UPCOMING EVENTS ──────────────────────────────── -->
+  <section class="bg-cream py-24">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="flex items-end justify-between mb-12">
+        <div>
+          <p class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-2">What's Coming</p>
+          <h2 class="text-3xl md:text-4xl font-black text-forest-900 tracking-tight">Upcoming Events</h2>
+        </div>
+        <a href="events.html" class="hidden md:inline-flex items-center gap-1.5 text-forest-700 hover:text-gold-600 text-sm font-semibold transition-colors">
+          View all
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6" id="homepage-events" aria-live="polite">
+        <p class="col-span-full py-12 text-center text-sm text-gray-500">Loading upcoming events…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY PREVIEW ───────────────────────────────── -->
+  <section class="bg-white py-24">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="flex items-end justify-between mb-12">
+        <div>
+          <p class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-2">Captured Moments</p>
+          <h2 class="text-3xl md:text-4xl font-black text-forest-900 tracking-tight">Our Gallery</h2>
+        </div>
+        <a href="gallery.html" class="hidden md:inline-flex items-center gap-1.5 text-forest-700 hover:text-gold-600 text-sm font-semibold transition-colors">
+          See all photos
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <div id="homepage-gallery" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4" aria-live="polite">
+        <p class="col-span-full text-center text-sm text-gray-500">Loading gallery…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-blue-50 py-16">
+    <div class="mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-2 lg:grid-cols-3">
+      <a href="student-hub.html" class="card-lift rounded-2xl border border-white bg-white p-7 shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Start here</p>
+        <h2 class="mt-2 text-2xl font-black text-forest-900">Student Hub</h2>
+        <p class="mt-3 text-sm leading-relaxed text-gray-500">A single guide to member services, academics, events, elections, study resources, and geography games.</p>
+        <span class="mt-5 inline-flex text-sm font-bold text-forest-700">Find a student service →</span>
+      </a>
+      <a href="member-portal.html" class="card-lift rounded-2xl border border-white bg-white p-7 shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-widest text-gold-600">For GEOSOC members</p>
+        <h2 class="mt-2 text-2xl font-black text-forest-900">Your member portal</h2>
+        <p class="mt-3 text-sm leading-relaxed text-gray-500">Check your membership status, update your contact phone, and see upcoming events and announcements.</p>
+        <span class="mt-5 inline-flex text-sm font-bold text-forest-700">Sign in to your portal →</span>
+      </a>
+      <a href="academics.html" class="card-lift rounded-2xl border border-white bg-white p-7 shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Department learning</p>
+        <h2 class="mt-2 text-2xl font-black text-forest-900">Academic Hub</h2>
+        <p class="mt-3 text-sm leading-relaxed text-gray-500">Find course information, timetables, research projects, lecturer office hours, and study resources.</p>
+        <span class="mt-5 inline-flex text-sm font-bold text-forest-700">Explore the hub →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── JOIN CTA ──────────────────────────────────────── -->
+  <section id="join" class="bg-forest-900 topo-overlay py-28 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-forest-900 via-forest-900 to-forest-800/60"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-500/8 blur-3xl pointer-events-none"></div>
+    <div class="max-w-3xl mx-auto px-6 text-center relative z-10">
+      <p class="text-gold-400 text-xs font-bold uppercase tracking-[0.25em] mb-5">Be Part of Something Bigger</p>
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight leading-tight">
+        Ready to Map<br>Your Future with Us?
+      </h2>
+      <p class="text-white/55 text-base md:text-lg leading-relaxed mb-10 max-w-xl mx-auto">
+        Join hundreds of geography students who are learning, exploring, and growing together under the GEOSOC umbrella.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="contact.html#join" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-white font-bold text-sm px-8 py-4 rounded-full shadow-xl shadow-gold-500/25 transition-all hover:-translate-y-0.5">
+          Become a Member
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="about.html" class="inline-flex items-center gap-2 bg-white/8 hover:bg-white/16 border border-white/20 text-white font-bold text-sm px-8 py-4 rounded-full transition-all">
+          Learn More
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────── -->
+  <footer class="bg-gray-950 text-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-gold-500 flex items-center justify-center">
+              <span class="text-white font-black text-xs">GS</span>
+            </div>
+            <div>
+              <div class="font-extrabold text-base tracking-tight">GEOSOC UCC</div>
+              <div class="text-gold-400 text-xs">Geographical Society</div>
+            </div>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed max-w-xs mb-6">
+            The official geographical society of the University of Cape Coast — fostering curiosity, exploration, and academic excellence.
+          </p>
+          <!-- Social icons -->
+          <div class="flex gap-2.5 flex-wrap">
+            <a href="https://www.tiktok.com/@geosoc_ucc" target="_blank" class="w-9 h-9 bg-white/8 hover:bg-gold-500 rounded-lg flex items-center justify-center transition-colors group" title="TikTok @geosoc_ucc">
+              <svg class="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.76v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/geosoc_ucc" target="_blank" class="w-9 h-9 bg-white/8 hover:bg-gold-500 rounded-lg flex items-center justify-center transition-colors group" title="Instagram @geosoc_ucc">
+              <svg class="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://x.com/GeosocOfficial" target="_blank" class="w-9 h-9 bg-white/8 hover:bg-gold-500 rounded-lg flex items-center justify-center transition-colors group" title="X @GeosocOfficial">
+              <svg class="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/geographical-society-ucc" target="_blank" class="w-9 h-9 bg-white/8 hover:bg-gold-500 rounded-lg flex items-center justify-center transition-colors group" title="LinkedIn">
+              <svg class="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://whatsapp.com/channel/0029VakAh7P5LElJGRNmxB2m" target="_blank" class="w-9 h-9 bg-white/8 hover:bg-green-600 rounded-lg flex items-center justify-center transition-colors group" title="WhatsApp Channel">
+              <svg class="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white/40 mb-5">Pages</h4>
+          <ul class="space-y-3">
+            <li><a href="about.html" class="text-gray-400 hover:text-gold-400 text-sm transition-colors">About Us</a></li>
+            <li><a href="programs.html" class="text-gray-400 hover:text-gold-400 text-sm transition-colors">Programmes</a></li>
+            <li><a href="news.html" class="text-gray-400 hover:text-gold-400 text-sm transition-colors">News</a></li>
+            <li><a href="events.html" class="text-gray-400 hover:text-gold-400 text-sm transition-colors">Events</a></li>
+            <li><a href="elections.html" class="text-gray-400 hover:text-gold-400 text-sm transition-colors">Elections</a></li>
+            <li><a href="resources.html" class="text-gray-400 hover:text-gold-400 text-sm transition-colors">Resources</a></li>
+            <li><a href="committees.html" class="text-gray-400 hover:text-gold-400 text-sm transition-colors">Committees</a></li>
+            <li><a href="portfolios.html" class="text-gray-400 hover:text-gold-400 text-sm transition-colors">Department Portfolios</a></li>
+            <li><a href="gallery.html" class="text-gray-400 hover:text-gold-400 text-sm transition-colors">Gallery</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-gold-400 text-sm transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white/40 mb-5">Contact</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-2.5 text-gray-400 text-sm">
+              <svg class="w-4 h-4 shrink-0 mt-0.5 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+              Dept. of Geography &amp; Regional Planning, UCC, Cape Coast
+            </li>
+            <li class="flex items-center gap-2.5 text-gray-400 text-sm">
+              <svg class="w-4 h-4 shrink-0 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              GeographicalSociety4@gmail.com
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-3">
+        <p class="text-gray-600 text-xs">© 2026 GEOSOC UCC. All rights reserved.</p>
+        <p class="text-gray-600 text-xs">Built with ❤️ by the GEOSOC Web Team</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ───────────────────────────────────────── -->
+  <script>
+    // Navbar scroll behaviour
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.querySelector('path').setAttribute('d', open
+        ? 'M6 18L18 6M6 6l12 12'
+        : 'M4 6h16M4 12h16M4 18h16'
+      );
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuBtn.querySelector('path').setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/home.js"></script>
+  <script src="../js/news.js"></script>
+</body>
+</html>

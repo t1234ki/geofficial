@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programmes — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554' },
+          gold: { 100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207' },
+          sage: '#64748b', cream: '#f8fafc',
+        },
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+      }}
+    }
+  </script>
+  <style>
+    body { font-family:'Inter',sans-serif; }
+    html { overflow-x:hidden; }
+    body { overflow-x:hidden; }
+    #navbar { transition: background .3s ease, box-shadow .3s ease; }
+    #navbar.scrolled { background:rgba(23,37,84,.97)!important; box-shadow:0 1px 30px rgba(0,0,0,.4); backdrop-filter:blur(12px); }
+    .nav-link { position:relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:#eab308; transition:width .25s ease; }
+    .nav-link:hover::after { width:100%; }
+    #mobile-menu { display:none; }
+    #mobile-menu.open { display:block; }
+    .hero-bg { background-color:#172554; background-image:radial-gradient(ellipse at 20% 60%, rgba(234,179,8,.12) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%, rgba(100,116,139,.18) 0%,transparent 50%); }
+    .topo { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cellipse cx='100' cy='100' rx='90' ry='70' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='70' ry='52' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='50' ry='36' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='30' ry='20' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3C/svg%3E"); }
+    .card-lift { transition:transform .3s ease, box-shadow .3s ease; }
+    .card-lift:hover { transform:translateY(-5px); box-shadow:0 20px 40px rgba(0,0,0,.1); }
+    .prog-tab { cursor:pointer; transition:all .2s ease; }
+    .prog-tab.active { background:#172554; color:white; }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+  </style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background:transparent">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/30 group-hover:bg-gold-400 transition-colors">
+          <span class="text-white font-black text-xs tracking-tight">GS</span>
+        </div>
+        <div class="leading-none">
+          <div class="text-white font-extrabold text-base tracking-tight">GEOSOC</div>
+          <div class="text-gold-300 text-[10px] font-semibold tracking-widest">UCC</div>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Home</a>
+        <a href="about.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
+        <a href="news.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">News</a>
+        <a href="events.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Events</a>
+        <a href="elections.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Elections</a>
+        <a href="resources.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Resources</a>
+        <a href="committees.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Committees</a>
+        <a href="portfolios.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Portfolios</a>
+        <a href="gallery.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Gallery</a>
+        <a href="contact.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="contact.html#join" class="hidden lg:block bg-gold-500 hover:bg-gold-400 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md transition-all">Join Us</a>
+        <button id="menu-btn" class="lg:hidden p-2 text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="bg-forest-900/98 backdrop-blur-md border-t border-white/10">
+      <div class="px-6 py-5 flex flex-col gap-1">
+        <a href="index.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Home</a>
+        <a href="student-hub.html" class="text-gold-300 font-bold text-sm py-3 border-b border-white/10">Student Hub</a>
+        <a href="about.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">About</a>
+        <a href="news.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">News</a>
+        <a href="events.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Events</a>
+        <a href="elections.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Elections</a>
+        <a href="resources.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Resources</a>
+        <a href="committees.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Committees</a>
+        <a href="portfolios.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Department Portfolios</a>
+        <a href="gallery.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Gallery</a>
+        <a href="contact.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Contact</a>
+        <a href="contact.html#join" class="mt-3 bg-gold-500 text-white font-bold text-sm py-3 rounded-xl text-center">Join Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="hero-bg topo pt-36 pb-20 relative overflow-hidden">
+    <div class="absolute right-10 top-16 w-72 h-72 rounded-full border border-white/[0.04] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <p class="text-gold-400 text-xs font-bold uppercase tracking-[0.22em] mb-3">Department of Geography & Regional Planning</p>
+      <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight mb-5">Our Programmes</h1>
+      <p class="text-white/60 text-base md:text-lg max-w-xl font-light leading-relaxed">
+        Two flagship degree programmes designed to equip you with the skills, knowledge, and vision to understand and shape the world around you.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center gap-2 text-xs text-gray-400">
+      <a href="index.html" class="hover:text-forest-700 transition-colors">Home</a>
+      <span>›</span>
+      <a href="about.html" class="hover:text-forest-700 transition-colors">About</a>
+      <span>›</span>
+      <span class="text-gray-600 font-medium">Programmes</span>
+    </div>
+  </div>
+
+  <!-- PROGRAMME TABS -->
+  <section class="bg-white py-24">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-12">
+        <p class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-3">Degree Programmes</p>
+        <h2 class="text-3xl md:text-4xl font-black text-forest-900 tracking-tight">Choose Your Path</h2>
+        <p class="text-gray-400 text-sm mt-4 max-w-xl mx-auto">Both programmes are 4-year (8 semesters) BSc degrees offered by the Department of Geography and Regional Planning, University of Cape Coast.</p>
+      </div>
+
+      <!-- Tab switcher -->
+      <div class="flex gap-2 bg-gray-100 rounded-2xl p-1.5 max-w-lg mx-auto mb-12">
+        <button id="tab-geo" class="prog-tab active flex-1 text-sm font-bold py-3 px-5 rounded-xl" onclick="switchTab('geo')">
+          Geography &amp; Regional Planning
+        </button>
+        <button id="tab-soc" class="prog-tab flex-1 text-sm font-bold py-3 px-5 rounded-xl text-gray-500" onclick="switchTab('soc')">
+          Social Science
+        </button>
+      </div>
+
+      <!-- Tab: Geography -->
+      <div id="content-geo" class="tab-content active">
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+          <div>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 bg-forest-900 rounded-2xl flex items-center justify-center text-2xl shrink-0">🗺️</div>
+              <div>
+                <h3 class="text-2xl font-black text-forest-900">BSc Geography &amp; Regional Planning</h3>
+                <p class="text-gold-600 text-sm font-semibold mt-0.5">4 Years · 8 Semesters · Multiple Courses</p>
+              </div>
+            </div>
+            <p class="text-gray-500 leading-relaxed mb-5">
+              The BSc Geography and Regional Planning programme provides students with a comprehensive understanding of physical and human geography alongside planning theory and practice. Students learn to analyse spatial data, understand environmental systems, and devise solutions to regional development challenges.
+            </p>
+            <p class="text-gray-500 leading-relaxed mb-6">
+              The programme combines fieldwork, GIS laboratory work, and theoretical study to produce well-rounded graduates equipped for careers in government, private sector, and international development organisations.
+            </p>
+            <div class="grid grid-cols-3 gap-4 mb-8">
+              <div class="bg-forest-50 rounded-xl p-4 text-center">
+                <div class="text-2xl font-black text-forest-900">4</div>
+                <div class="text-gray-400 text-xs mt-0.5">Years</div>
+              </div>
+              <div class="bg-forest-50 rounded-xl p-4 text-center">
+                <div class="text-2xl font-black text-forest-900">8</div>
+                <div class="text-gray-400 text-xs mt-0.5">Semesters</div>
+              </div>
+              <div class="bg-forest-50 rounded-xl p-4 text-center">
+                <div class="text-2xl font-black text-forest-900">BSc</div>
+                <div class="text-gray-400 text-xs mt-0.5">Degree</div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <h4 class="font-extrabold text-forest-900 text-sm uppercase tracking-wider mb-4">Core Study Areas</h4>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-forest-700 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Physical Geography &amp; Earth Sciences</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-forest-700 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Human Geography &amp; Population Studies</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-forest-700 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Regional Planning &amp; Urban Development</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-forest-700 shrink-0"></div>
+              <span class="text-gray-600 text-sm">GIS &amp; Remote Sensing</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-forest-700 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Environmental Management &amp; Climate Change</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-forest-700 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Research Methods &amp; Field Techniques</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-forest-700 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Hydrology &amp; Water Resource Management</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-forest-700 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Cartography &amp; Spatial Analysis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Social Science -->
+      <div id="content-soc" class="tab-content">
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+          <div>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 bg-gold-500 rounded-2xl flex items-center justify-center text-2xl shrink-0">🎓</div>
+              <div>
+                <h3 class="text-2xl font-black text-forest-900">BSc Social Science</h3>
+                <p class="text-gold-600 text-sm font-semibold mt-0.5">4 Years · 8 Semesters · Multiple Courses</p>
+              </div>
+            </div>
+            <p class="text-gray-500 leading-relaxed mb-5">
+              The BSc Social Science programme provides a broad and interdisciplinary education in the social sciences, drawing from sociology, economics, political science, and human geography. Students develop critical thinking and analytical skills to address complex societal issues.
+            </p>
+            <p class="text-gray-500 leading-relaxed mb-6">
+              Graduates are equipped with research skills, quantitative and qualitative methods, and an understanding of social processes that prepare them for careers in policy, development, NGOs, research institutions, and beyond.
+            </p>
+            <div class="grid grid-cols-3 gap-4 mb-8">
+              <div class="bg-gold-100 rounded-xl p-4 text-center">
+                <div class="text-2xl font-black text-forest-900">4</div>
+                <div class="text-gray-400 text-xs mt-0.5">Years</div>
+              </div>
+              <div class="bg-gold-100 rounded-xl p-4 text-center">
+                <div class="text-2xl font-black text-forest-900">8</div>
+                <div class="text-gray-400 text-xs mt-0.5">Semesters</div>
+              </div>
+              <div class="bg-gold-100 rounded-xl p-4 text-center">
+                <div class="text-2xl font-black text-forest-900">BSc</div>
+                <div class="text-gray-400 text-xs mt-0.5">Degree</div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <h4 class="font-extrabold text-forest-900 text-sm uppercase tracking-wider mb-4">Core Study Areas</h4>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Sociology &amp; Social Theory</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Economics &amp; Development Studies</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Political Science &amp; Governance</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Human Geography &amp; Settlement</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Research Methods &amp; Statistics</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Social Policy &amp; Public Administration</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Community Development</span>
+            </div>
+            <div class="flex items-center gap-3 bg-cream rounded-xl px-4 py-3">
+              <div class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></div>
+              <span class="text-gray-600 text-sm">Gender Studies &amp; Social Justice</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CAREER PATHS -->
+  <section class="bg-cream py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <p class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-3">After Graduation</p>
+        <h2 class="text-3xl md:text-4xl font-black text-forest-900 tracking-tight mb-4">Career Pathways</h2>
+        <p class="text-gray-400 text-sm max-w-xl mx-auto">A degree from the Department of Geography and Regional Planning opens doors across a wide range of sectors.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+        <div class="card-lift bg-white rounded-2xl p-6">
+          <div class="text-3xl mb-4">💧</div>
+          <h3 class="font-extrabold text-forest-900 text-sm mb-2">Hydrologist</h3>
+          <p class="text-gray-400 text-xs leading-relaxed">Manage water resources, rivers, flood control systems, and water quality for government agencies and environmental firms.</p>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl p-6">
+          <div class="text-3xl mb-4">🏙️</div>
+          <h3 class="font-extrabold text-forest-900 text-sm mb-2">Urban Planner</h3>
+          <p class="text-gray-400 text-xs leading-relaxed">Design and oversee land use, infrastructure, and community development plans for cities and metropolitan authorities.</p>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl p-6">
+          <div class="text-3xl mb-4">🌿</div>
+          <h3 class="font-extrabold text-forest-900 text-sm mb-2">Environmental Consultant</h3>
+          <p class="text-gray-400 text-xs leading-relaxed">Assess environmental impacts of development projects and advise organisations on sustainable practices and compliance.</p>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl p-6">
+          <div class="text-3xl mb-4">🛰️</div>
+          <h3 class="font-extrabold text-forest-900 text-sm mb-2">GIS Analyst</h3>
+          <p class="text-gray-400 text-xs leading-relaxed">Use geographic information systems and remote sensing to analyse spatial data for government, NGOs, and private firms.</p>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl p-6">
+          <div class="text-3xl mb-4">📊</div>
+          <h3 class="font-extrabold text-forest-900 text-sm mb-2">Development Officer</h3>
+          <p class="text-gray-400 text-xs leading-relaxed">Lead community and rural development projects with NGOs, international development agencies, and district assemblies.</p>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl p-6">
+          <div class="text-3xl mb-4">🌍</div>
+          <h3 class="font-extrabold text-forest-900 text-sm mb-2">Climate Change Specialist</h3>
+          <p class="text-gray-400 text-xs leading-relaxed">Develop adaptation and mitigation strategies, conduct climate risk assessments, and inform national policy decisions.</p>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl p-6">
+          <div class="text-3xl mb-4">🏫</div>
+          <h3 class="font-extrabold text-forest-900 text-sm mb-2">Academia &amp; Research</h3>
+          <p class="text-gray-400 text-xs leading-relaxed">Pursue postgraduate studies at master's and PhD level to become a lecturer, researcher, or academic in geography and related fields.</p>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl p-6">
+          <div class="text-3xl mb-4">🏛️</div>
+          <h3 class="font-extrabold text-forest-900 text-sm mb-2">Government &amp; Policy</h3>
+          <p class="text-gray-400 text-xs leading-relaxed">Work in planning commissions, district assemblies, national environmental agencies, and international institutions.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-forest-900 topo py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-forest-900 to-forest-800/60"></div>
+    <div class="max-w-2xl mx-auto px-6 text-center relative z-10">
+      <p class="text-gold-400 text-xs font-bold uppercase tracking-[0.25em] mb-4">Ready to Begin?</p>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-5 tracking-tight">Join GEOSOC and Connect with Your Department</h2>
+      <p class="text-white/55 text-sm leading-relaxed mb-8">Become part of a community of geography students who support each other through every semester.</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="contact.html#join" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-xl shadow-gold-500/25 transition-all">
+          Become a Member
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="about.html" class="inline-flex items-center gap-2 bg-white/8 hover:bg-white/16 border border-white/20 text-white font-bold text-sm px-7 py-3.5 rounded-full transition-all">
+          About GEOSOC
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-950 text-white py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center"><span class="text-white font-black text-xs">GS</span></div>
+        <span class="text-sm font-bold">GEOSOC UCC</span>
+      </div>
+      <p class="text-gray-500 text-xs">© 2026 GEOSOC UCC · "We Comprehend The Earth And Its Inhabitants"</p>
+      <div class="flex gap-5">
+        <a href="about.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">About</a>
+        <a href="events.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Events</a>
+        <a href="contact.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.querySelector('path').setAttribute('d', open ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16');
+    });
+
+    function switchTab(tab) {
+      ['geo','soc'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+        document.getElementById('tab-' + t).classList.toggle('text-gray-500', t !== tab);
+        document.getElementById('content-' + t).classList.toggle('active', t === tab);
+      });
+    }
+  </script>
+</body>
+</html>

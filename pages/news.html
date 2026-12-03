@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News &amp; Announcements — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: {
+        forest: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554' },
+        gold: { 100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207' }
+      },
+      fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
+    } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; }
+    html { overflow-x:hidden; }
+    body { overflow-x:hidden; }
+    #navbar.scrolled { background:rgba(23,37,84,.97)!important; box-shadow:0 1px 30px rgba(0,0,0,.3); }
+    #mobile-menu { display:none; }
+    #mobile-menu.open { display:block; }
+  </style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-forest-900">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center text-white font-black text-xs">GS</span><span class="text-white font-extrabold">GEOSOC <span class="text-gold-300">UCC</span></span></a>
+      <div class="hidden lg:flex items-center gap-5 text-sm font-medium text-white">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="news.html" aria-current="page">News</a><a href="elections.html">Elections</a><a href="events.html">Events</a><a href="resources.html">Resources</a><a href="committees.html">Committees</a><a href="portfolios.html">Portfolios</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
+      </div>
+      <button id="menu-btn" class="lg:hidden text-white p-2" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    </div>
+    <div id="mobile-menu" class="bg-forest-900 border-t border-white/10 lg:hidden">
+      <div class="px-6 py-4 flex flex-col gap-3 text-sm text-white">
+        <a href="index.html">Home</a><a href="student-hub.html" class="font-bold text-gold-300">Student Hub</a><a href="about.html">About</a><a href="news.html">News</a><a href="elections.html">Elections</a><a href="events.html">Events</a><a href="resources.html">Resources</a><a href="committees.html">Committees</a><a href="portfolios.html">Portfolios</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <header class="bg-forest-900 pt-32 pb-16 text-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-gold-400 text-xs font-bold uppercase tracking-[.2em]">Stay informed</p>
+      <h1 class="mt-3 text-4xl md:text-5xl font-black">News &amp; Announcements</h1>
+      <p class="mt-4 max-w-2xl text-white/70">Official updates and notices from the Geographical Society, University of Cape Coast.</p>
+    </div>
+  </header>
+  <main class="max-w-6xl mx-auto px-6 py-14">
+    <div id="announcements-list" class="grid md:grid-cols-2 gap-6" aria-live="polite">
+      <p class="col-span-full py-12 text-center text-gray-500">Loading announcements…</p>
+    </div>
+  </main>
+  <footer class="bg-gray-950 py-8 text-center text-xs text-gray-400">© 2026 GEOSOC UCC · <a href="admin.html" class="hover:text-white">Admin</a></footer>
+  <script>
+    const menuButton = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuButton.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/news.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GEOSOC UCC member portal for membership status, contact details, events, and announcements.">
+  <title>Member Portal — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: {
+        forest:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554'},
+        gold:{100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207'},
+        cream:'#f8fafc'
+      },
+      fontFamily:{sans:['Inter','system-ui','sans-serif']}
+    }}};
+  </script>
+  <style>body{font-family:Inter,system-ui,sans-serif}.form-input{width:100%;border:1px solid #e5e7eb;border-radius:.75rem;padding:.75rem 1rem;font-size:.875rem;outline:none}.form-input:focus{border-color:#2563eb;box-shadow:0 0 0 2px #bfdbfe}</style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+  <nav class="bg-forest-900 text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="index.html" class="font-extrabold">GEOSOC <span class="text-gold-300">UCC</span></a>
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <a href="student-hub.html" class="text-gold-300 hover:text-gold-200">Student Hub</a>
+        <a href="events.html" class="text-white/75 hover:text-white">Events</a>
+        <a href="academics.html" class="text-white/75 hover:text-white">Academic Hub</a>
+        <a href="elections.html" class="text-white/75 hover:text-white">Elections</a>
+        <a href="contact.html" class="text-white/75 hover:text-white">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <header class="bg-forest-900 text-white">
+    <div class="mx-auto max-w-7xl px-6 py-12 md:py-16">
+      <p class="mb-3 text-xs font-bold uppercase tracking-[.22em] text-gold-300">GEOSOC UCC · Student services</p>
+      <h1 class="text-4xl font-black tracking-tight md:text-5xl">Member Portal</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 md:text-base">Sign in with the email on your membership record to check your membership status, update your contact phone, and keep up with society activity.</p>
+    </div>
+  </header>
+  <main class="mx-auto max-w-7xl px-6 py-10 md:py-14">
+    <section class="mb-8 grid gap-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm md:grid-cols-[1fr_20rem] md:items-center" aria-labelledby="access-heading">
+      <div>
+        <h2 id="access-heading" class="text-lg font-black text-forest-900">Secure member sign-in</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-500">A one-time sign-in link will be sent to your email. The portal only shows a membership record matching that verified account.</p>
+      </div>
+      <div id="portal-access" aria-live="polite">
+        <form id="portal-login-form" class="space-y-3">
+          <label for="portal-email" class="block text-xs font-bold uppercase tracking-wider text-gray-500">Registered email</label>
+          <input id="portal-email" name="email" type="email" autocomplete="email" required class="form-input" placeholder="you@ucc.edu.gh">
+          <button type="submit" class="w-full rounded-xl bg-forest-900 px-4 py-3 text-sm font-bold text-white">Email me a sign-in link</button>
+          <p id="portal-message" class="hidden text-sm" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <div id="portal-content" aria-live="polite">
+      <p class="rounded-xl bg-blue-50 p-5 text-sm text-blue-900">Sign in with the email address on your GEOSOC membership record to view your portal.</p>
+    </div>
+  </main>
+  <footer class="mt-10 bg-gray-950 py-8 text-white">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6">
+      <span class="text-sm font-bold">GEOSOC UCC</span>
+      <div class="flex gap-5 text-xs text-gray-400">
+        <a href="student-hub.html" class="hover:text-gold-400">Student Hub</a>
+        <a href="games.html" class="hover:text-gold-400">Games</a>
+        <a href="academics.html" class="hover:text-gold-400">Academic Hub</a>
+        <a href="events.html" class="hover:text-gold-400">Events</a>
+        <a href="contact.html" class="hover:text-gold-400">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/member-portal.js"></script>
+</body>
+</html>

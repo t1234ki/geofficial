@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554'},
+          gold:{100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207'},
+          sage:'#64748b',cream:'#f8fafc',
+        },
+        fontFamily:{sans:['Inter','system-ui','sans-serif']},
+      }}
+    }
+  </script>
+  <style>
+    body{font-family:'Inter',sans-serif;}
+    html{overflow-x:hidden;}
+    body{overflow-x:hidden;}
+    #navbar{transition:background .3s ease,box-shadow .3s ease;}
+    #navbar.scrolled{background:rgba(23,37,84,.97)!important;box-shadow:0 1px 30px rgba(0,0,0,.4);backdrop-filter:blur(12px);}
+    .nav-link{position:relative;}
+    .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:#eab308;transition:width .25s ease;}
+    .nav-link:hover::after{width:100%;}
+    #mobile-menu{display:none;}
+    #mobile-menu.open{display:block;}
+    .hero-bg{background-color:#172554;background-image:radial-gradient(ellipse at 20% 60%,rgba(234,179,8,.12) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(100,116,139,.18) 0%,transparent 50%);}
+    .topo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cellipse cx='100' cy='100' rx='90' ry='70' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='50' ry='36' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3C/svg%3E");}
+    .filter-btn{transition:all .2s ease;}
+    .filter-btn.active{background:#172554;color:#fff;border-color:#172554;}
+    /* Gallery items */
+    .gallery-item{overflow:hidden;cursor:pointer;border-radius:1rem;}
+    .gallery-item .thumb{transition:transform .4s ease;width:100%;height:100%;display:flex;align-items:flex-end;padding:1rem;}
+    .gallery-item:hover .thumb{transform:scale(1.05);}
+    .gallery-item .overlay{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s ease;border-radius:1rem;display:flex;align-items:center;justify-content:center;}
+    .gallery-item:hover .overlay{opacity:1;}
+    .gallery-item{position:relative;}
+    /* Lightbox */
+    #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;align-items:center;justify-content:center;}
+    #lightbox.open{display:flex;}
+    #lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:1rem;}
+    .gallery-card.hidden-card{display:none;}
+  </style>
+</head>
+<body class="bg-gray-950 text-white antialiased">
+
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background:transparent">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/30 group-hover:bg-gold-400 transition-colors"><span class="text-white font-black text-xs">GS</span></div>
+        <div class="leading-none"><div class="text-white font-extrabold text-base tracking-tight">GEOSOC</div><div class="text-gold-300 text-[10px] font-semibold tracking-widest">UCC</div></div>
+      </a>
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Home</a>
+        <a href="about.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
+        <a href="news.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">News</a>
+        <a href="events.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Events</a>
+        <a href="elections.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Elections</a>
+        <a href="resources.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Resources</a>
+        <a href="committees.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Committees</a>
+        <a href="portfolios.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Portfolios</a>
+        <a href="gallery.html" class="nav-link text-white text-sm font-medium">Gallery</a>
+        <a href="contact.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="contact.html#join" class="hidden lg:block bg-gold-500 hover:bg-gold-400 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md transition-all">Join Us</a>
+        <button id="menu-btn" class="lg:hidden p-2 text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="bg-forest-900/98 backdrop-blur-md border-t border-white/10">
+      <div class="px-6 py-5 flex flex-col gap-1">
+        <a href="index.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Home</a>
+        <a href="student-hub.html" class="text-gold-300 font-bold text-sm py-3 border-b border-white/10">Student Hub</a>
+        <a href="about.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">About</a>
+        <a href="news.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">News</a>
+        <a href="events.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Events</a>
+        <a href="elections.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Elections</a>
+        <a href="resources.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Resources</a>
+        <a href="committees.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Committees</a>
+        <a href="portfolios.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Department Portfolios</a>
+        <a href="gallery.html" class="text-white font-medium text-sm py-3 border-b border-white/10">Gallery</a>
+        <a href="contact.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Contact</a>
+        <a href="contact.html#join" class="mt-3 bg-gold-500 text-white font-bold text-sm py-3 rounded-xl text-center">Join Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="hero-bg topo pt-36 pb-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <p class="text-gold-400 text-xs font-bold uppercase tracking-[0.22em] mb-3">Captured Moments</p>
+      <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight mb-5">Gallery</h1>
+      <p class="text-white/60 text-base md:text-lg max-w-xl font-light leading-relaxed">Field trips, events, workshops, and everyday life with GEOSOC UCC.</p>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <section class="bg-gray-900 py-5 sticky top-[65px] z-40 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap gap-2">
+      <button class="filter-btn active text-xs font-bold px-4 py-2 rounded-full border border-white/20 text-white" data-filter="all">All Photos</button>
+      <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-white/20 text-white/60 hover:text-white" data-filter="field-trip">Field Trips</button>
+      <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-white/20 text-white/60 hover:text-white" data-filter="events">Events</button>
+      <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-white/20 text-white/60 hover:text-white" data-filter="workshops">Workshops</button>
+      <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-white/20 text-white/60 hover:text-white" data-filter="geo-night">Geo Night</button>
+    </div>
+  </section>
+
+  <!-- GALLERY MASONRY -->
+  <section class="py-10 bg-gray-950">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="columns-2 md:columns-3 lg:columns-4 gap-3 space-y-3" id="gallery-grid">
+
+        <!-- Photo placeholders — replace src with real image URLs from Supabase -->
+        <div class="gallery-card break-inside-avoid" data-cat="field-trip">
+          <div class="gallery-item h-48">
+            <div class="thumb bg-gradient-to-br from-forest-700 to-forest-900">
+              <span class="text-white/50 text-xs font-semibold">Kakum Excursion</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="events">
+          <div class="gallery-item h-64">
+            <div class="thumb bg-gradient-to-br from-gold-400 to-gold-700">
+              <span class="text-white/70 text-xs font-semibold">Geography Week</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="workshops">
+          <div class="gallery-item h-40">
+            <div class="thumb bg-gradient-to-br from-blue-700 to-blue-900">
+              <span class="text-white/70 text-xs font-semibold">GIS Workshop</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="geo-night">
+          <div class="gallery-item h-56">
+            <div class="thumb bg-gradient-to-br from-purple-700 to-purple-900">
+              <span class="text-white/70 text-xs font-semibold">Geo Night 2025</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="field-trip">
+          <div class="gallery-item h-64">
+            <div class="thumb bg-gradient-to-br from-forest-500 to-sage">
+              <span class="text-white/70 text-xs font-semibold">Volta Basin</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="events">
+          <div class="gallery-item h-44">
+            <div class="thumb bg-gradient-to-br from-orange-500 to-red-700">
+              <span class="text-white/70 text-xs font-semibold">Freshers Orientation</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="workshops">
+          <div class="gallery-item h-52">
+            <div class="thumb bg-gradient-to-br from-teal-600 to-teal-900">
+              <span class="text-white/70 text-xs font-semibold">Research Methods</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="geo-night">
+          <div class="gallery-item h-48">
+            <div class="thumb bg-gradient-to-br from-pink-600 to-purple-800">
+              <span class="text-white/70 text-xs font-semibold">Awards Night</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="field-trip">
+          <div class="gallery-item h-40">
+            <div class="thumb bg-gradient-to-br from-lime-600 to-forest-800">
+              <span class="text-white/70 text-xs font-semibold">Cape Three Points</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="events">
+          <div class="gallery-item h-60">
+            <div class="thumb bg-gradient-to-br from-gold-500 to-forest-700">
+              <span class="text-white/70 text-xs font-semibold">Inauguration Day</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="workshops">
+          <div class="gallery-item h-48">
+            <div class="thumb bg-gradient-to-br from-cyan-600 to-blue-900">
+              <span class="text-white/70 text-xs font-semibold">Drone Mapping</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+        <div class="gallery-card break-inside-avoid" data-cat="geo-night">
+          <div class="gallery-item h-64">
+            <div class="thumb bg-gradient-to-br from-indigo-600 to-purple-900">
+              <span class="text-white/70 text-xs font-semibold">Cultural Performance</span>
+            </div>
+            <div class="overlay"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zm-7-4v8m-4-4h8"/></svg></div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="text-center text-white/30 text-xs mt-12">Placeholder gallery — connect Supabase Storage to load real photos dynamically.</p>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <button class="absolute top-6 right-6 text-white/70 hover:text-white" onclick="closeLightbox()">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
+  </div>
+
+  <footer class="bg-gray-950 text-white py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center"><span class="text-white font-black text-xs">GS</span></div><span class="text-sm font-bold">GEOSOC UCC</span></div>
+      <p class="text-gray-500 text-xs">© 2026 GEOSOC UCC. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="events.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Events</a>
+        <a href="committees.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Committees</a>
+        <a href="portfolios.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Portfolios</a>
+        <a href="contact.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.querySelector('path').setAttribute('d', open ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16');
+    });
+
+    // Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.gallery-card').forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+        });
+      });
+    });
+
+    // Lightbox (for when real images are added)
+    function openLightbox(src, alt) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-img').alt = alt;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/gallery.js"></script>
+</body>
+</html>

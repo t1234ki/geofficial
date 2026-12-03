@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554'},
+          gold:{100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207'},
+          sage:'#64748b',cream:'#f8fafc',
+        },
+        fontFamily:{sans:['Inter','system-ui','sans-serif']},
+      }}
+    }
+  </script>
+  <style>
+    body{font-family:'Inter',sans-serif;}
+    html{overflow-x:hidden;}
+    body{overflow-x:hidden;}
+    #login-screen{display:flex;}
+    #dashboard{display:none;}
+    .tab-pane{display:none;}
+    .tab-pane.active{display:block;}
+    .sidebar-link{transition:all .15s ease;border-radius:.5rem;cursor:pointer;}
+    .sidebar-link.active,.sidebar-link:hover{background:#2563eb;color:#fff;}
+    .form-input{width:100%;padding:.7rem 1rem;border:1.5px solid #e5e7eb;border-radius:.75rem;font-size:.875rem;outline:none;transition:border-color .2s;background:#fff;}
+    .form-input:focus{border-color:#172554;}
+    .stat-card{background:#fff;border-radius:1rem;padding:1.5rem;border:1px solid #f3f4f6;}
+    .badge-pending{background:#fef3c7;color:#92400e;}
+    .badge-active{background:#d1fae5;color:#065f46;}
+    .badge-inactive{background:#f3f4f6;color:#6b7280;}
+    .badge-unread{background:#fef9c3;color:#854d0e;}
+    .spin{animation:spin .8s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;}
+    .modal-overlay.open{display:flex;}
+    .admin-sidebar{width:16rem;transition:transform .25s ease,width .25s ease;}
+    .admin-main{margin-left:16rem;transition:margin-left .25s ease;}
+    .sidebar-backdrop{display:none;}
+    body.sidebar-collapsed .admin-sidebar{width:5rem;}
+    body.sidebar-collapsed .admin-main{margin-left:5rem;}
+    body.sidebar-collapsed .sidebar-brand-copy,
+    body.sidebar-collapsed .sidebar-section-label,
+    body.sidebar-collapsed .sidebar-link-label,
+    body.sidebar-collapsed .sidebar-user-copy{display:none;}
+    body.sidebar-collapsed .admin-sidebar .sidebar-link{justify-content:center;}
+    body.sidebar-collapsed .admin-sidebar .sidebar-user{justify-content:center;}
+    body.read-only-admin .tab-pane:not(#tab-settings) button{display:none;}
+    @media(max-width:767px){
+      .admin-sidebar{width:16rem;transform:translateX(-100%);}
+      body.sidebar-open .admin-sidebar{transform:translateX(0);}
+      .admin-main,body.sidebar-collapsed .admin-main{margin-left:0;}
+      body.sidebar-collapsed .admin-sidebar{width:16rem;}
+      body.sidebar-collapsed .sidebar-brand-copy,
+      body.sidebar-collapsed .sidebar-section-label,
+      body.sidebar-collapsed .sidebar-link-label,
+      body.sidebar-collapsed .sidebar-user-copy{display:block;}
+      body.sidebar-collapsed .admin-sidebar .sidebar-link{justify-content:flex-start;}
+      body.sidebar-collapsed .admin-sidebar .sidebar-user{justify-content:flex-start;}
+      body.sidebar-open .sidebar-backdrop{display:block;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:29;}
+    }
+  </style>
+</head>
+<body class="bg-gray-100 antialiased">
+
+<!-- ── LOGIN ──────────────────────────────────────────────────────────────── -->
+<div id="login-screen" class="min-h-screen items-center justify-center" style="background:#172554">
+  <div class="bg-white rounded-3xl p-10 w-full max-w-md shadow-2xl">
+    <div class="flex items-center gap-3 mb-8">
+      <div class="w-10 h-10 rounded-xl bg-gold-500 flex items-center justify-center">
+        <span class="text-white font-black text-xs">GS</span>
+      </div>
+      <div>
+        <div class="font-extrabold text-forest-900 text-lg leading-tight">GEOSOC UCC</div>
+        <div class="text-xs text-gold-600 font-semibold">Admin Portal</div>
+      </div>
+    </div>
+    <h2 class="text-2xl font-black text-forest-900 mb-1">Sign In</h2>
+    <p class="text-gray-400 text-sm mb-7">Restricted to authorised executives only.</p>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Email</label>
+        <input id="login-email" type="email" class="form-input" placeholder="admin@geosoc-ucc.org">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Password</label>
+        <input id="login-pwd" type="password" class="form-input" placeholder="••••••••">
+      </div>
+      <div id="login-error" class="hidden text-red-500 text-xs font-semibold bg-red-50 rounded-lg p-3"></div>
+      <button id="login-btn" onclick="doLogin()"
+        class="w-full bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm py-3.5 rounded-xl transition-all flex items-center justify-center gap-2">
+        Sign In
+      </button>
+    </div>
+    <p class="text-center text-gray-400 text-xs mt-6">
+      <a href="index.html" class="hover:text-forest-700 transition-colors">← Back to main site</a>
+    </p>
+    <p class="text-center text-gray-300 text-xs mt-2">
+      Create the Auth user first, then bootstrap the first Main Administrator with the SQL comment in schema.sql.
+    </p>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ─────────────────────────────────────────────────────────── -->
+<div id="dashboard" class="min-h-screen flex">
+
+  <!-- SIDEBAR -->
+  <aside id="admin-sidebar" class="admin-sidebar bg-forest-900 text-white flex flex-col shrink-0 fixed inset-y-0 left-0 z-30" aria-label="Admin navigation">
+    <div class="flex items-center gap-3 px-6 py-5 border-b border-white/10">
+      <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center">
+        <span class="text-white font-black text-xs">GS</span>
+      </div>
+      <div class="sidebar-brand-copy flex-1">
+        <div class="font-extrabold text-sm leading-tight">GEOSOC UCC</div>
+        <div class="text-gold-400 text-[10px] font-semibold">Admin Portal</div>
+      </div>
+      <button onclick="closeSidebar()" class="ml-auto p-2 text-white/60 hover:text-white rounded-lg hover:bg-white/10" aria-label="Close sidebar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 px-4 py-5 space-y-1 overflow-y-auto">
+      <p class="sidebar-section-label text-white/30 text-[10px] font-bold uppercase tracking-widest px-3 mb-3">Dashboard</p>
+      <button onclick="switchTab('overview')"    class="sidebar-link active w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white"    id="sb-overview" title="Overview">   <span>📊</span><span class="sidebar-link-label">Overview</span></button>
+      <p class="sidebar-section-label text-white/30 text-[10px] font-bold uppercase tracking-widest px-3 mt-5 mb-3">Manage</p>
+      <button onclick="switchTab('members')"     class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-members" title="Members">    <span>👥</span><span class="sidebar-link-label">Members</span><span id="badge-members" class="ml-auto hidden bg-gold-500 text-white text-[10px] font-black rounded-full w-5 h-5 flex items-center justify-center"></span></button>
+      <button onclick="switchTab('events')"      class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-events" title="Events">     <span>📅</span><span class="sidebar-link-label">Events</span></button>
+      <button onclick="switchTab('academics')"   class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-academics" title="Academic Hub"> <span>🎓</span><span class="sidebar-link-label">Academic Hub</span></button>
+      <button onclick="switchTab('games')"       class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-games" title="Games"> <span>🧩</span><span class="sidebar-link-label">Games</span></button>
+      <button onclick="switchTab('elections')"   class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-elections" title="Elections"> <span>🗳️</span><span class="sidebar-link-label">Elections</span></button>
+      <button onclick="switchTab('resources')"   class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-resources" title="Resources">  <span>📚</span><span class="sidebar-link-label">Resources</span></button>
+      <button onclick="switchTab('gallery')"     class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-gallery" title="Gallery">    <span>🖼️</span><span class="sidebar-link-label">Gallery</span></button>
+      <button onclick="switchTab('messages')"    class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-messages" title="Messages">   <span>✉️</span><span class="sidebar-link-label">Messages</span><span id="badge-messages" class="ml-auto hidden bg-gold-500 text-white text-[10px] font-black rounded-full w-5 h-5 flex items-center justify-center"></span></button>
+      <button onclick="switchTab('executives')"  class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-executives" title="Executives"> <span>🎓</span><span class="sidebar-link-label">Executives</span></button>
+      <button onclick="switchTab('lecturers')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70" id="sb-lecturers" title="Department Staff"><span>👩‍🏫</span><span class="sidebar-link-label">Department Staff</span></button>
+      <button onclick="switchTab('announcements')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70" id="sb-announcements" title="Announcements"><span>📢</span><span class="sidebar-link-label">Announcements</span></button>
+      <button onclick="switchTab('admin-users')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70 hidden" id="sb-admin-users" title="Admin Access"><span>🔐</span><span class="sidebar-link-label">Admin Access</span></button>
+      <button onclick="switchTab('settings')"    class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-settings" title="Settings">   <span>⚙️</span><span class="sidebar-link-label">Settings</span></button>
+    </nav>
+
+    <div class="px-4 py-4 border-t border-white/10">
+      <div class="sidebar-user flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-gold-500 flex items-center justify-center text-xs font-black text-white" id="admin-avatar">A</div>
+        <div class="sidebar-user-copy flex-1 min-w-0">
+          <div class="text-white text-xs font-semibold truncate" id="admin-name">Admin</div>
+          <div class="text-white/40 text-[10px] truncate" id="admin-email">—</div>
+          <div class="text-gold-400 text-[9px] uppercase font-bold" id="admin-role"></div>
+        </div>
+        <button onclick="doLogout()" title="Sign out" class="text-white/40 hover:text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+  <button id="sidebar-backdrop" class="sidebar-backdrop" onclick="closeSidebar()" aria-label="Close navigation menu"></button>
+
+  <!-- MAIN -->
+  <main class="admin-main flex-1 p-4 md:p-8 min-h-screen">
+    <header class="flex items-center justify-between gap-4 mb-8 bg-white rounded-2xl border border-gray-100 px-4 py-3 md:px-5">
+      <div class="flex items-center gap-3">
+        <button id="sidebar-toggle" onclick="toggleSidebar()" class="w-10 h-10 rounded-xl bg-forest-50 text-forest-900 hover:bg-forest-100 flex items-center justify-center" aria-controls="admin-sidebar" aria-expanded="true" aria-label="Collapse sidebar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">GEOSOC UCC</p><p class="font-extrabold text-forest-900">Admin Dashboard</p></div>
+      </div>
+      <a href="portfolios.html" target="_blank" rel="noopener" class="text-sm font-bold text-forest-700 hover:text-gold-600">View public portfolios <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <!-- ── OVERVIEW ── -->
+    <div class="tab-pane active" id="tab-overview">
+      <div class="mb-8">
+        <h1 class="text-2xl font-black text-forest-900">Good day 👋</h1>
+        <p class="text-gray-400 text-sm mt-1">Here's what's happening at GEOSOC UCC.</p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-8" id="stats-row">
+        <div class="stat-card"><div class="text-3xl font-black text-forest-900 mb-1" id="stat-members">—</div><div class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Total Members</div><div class="text-yellow-600 text-xs font-bold mt-2" id="stat-pending">— pending</div></div>
+        <div class="stat-card"><div class="text-3xl font-black text-forest-900 mb-1" id="stat-events">—</div><div class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Upcoming Events</div></div>
+        <div class="stat-card"><div class="text-3xl font-black text-forest-900 mb-1" id="stat-resources">—</div><div class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Resources</div></div>
+        <div class="stat-card"><div class="text-3xl font-black text-forest-900 mb-1" id="stat-messages">—</div><div class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Unread Messages</div></div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-gray-100">
+        <h3 class="font-extrabold text-forest-900 text-base mb-5">Recent Applications</h3>
+        <div id="recent-members">
+          <div class="text-gray-400 text-sm text-center py-8">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MEMBERS ── -->
+    <div class="tab-pane" id="tab-members">
+      <div class="flex items-center justify-between mb-6">
+        <div><h1 class="text-2xl font-black text-forest-900">Members</h1><p class="text-gray-400 text-sm mt-1">Review applications and manage membership.</p></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 flex flex-wrap gap-3 items-center">
+          <input id="member-search" type="text" placeholder="Search members…" class="form-input max-w-xs" oninput="filterMembers()">
+          <select id="member-status-filter" class="form-input max-w-[10rem]" onchange="filterMembers()">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+          <select id="member-level-filter" class="form-input max-w-[10rem]" onchange="filterMembers()">
+            <option value="">All Levels</option>
+            <option value="100">Level 100</option>
+            <option value="200">Level 200</option>
+            <option value="300">Level 300</option>
+            <option value="400">Level 400</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full" id="members-table">
+            <thead><tr class="border-b border-gray-100 text-left bg-gray-50">
+              <th class="px-6 py-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Name</th>
+              <th class="px-6 py-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Student ID</th>
+              <th class="px-6 py-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Email</th>
+              <th class="px-6 py-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Level</th>
+              <th class="px-6 py-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Status</th>
+              <th class="px-6 py-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Actions</th>
+            </tr></thead>
+            <tbody id="members-tbody">
+              <tr><td colspan="6" class="px-6 py-12 text-center text-gray-400 text-sm">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EVENTS ── -->
+    <div class="tab-pane" id="tab-events">
+      <div class="flex items-center justify-between mb-6">
+        <div><h1 class="text-2xl font-black text-forest-900">Events</h1><p class="text-gray-400 text-sm mt-1">Create, edit, and manage events.</p></div>
+        <button onclick="openEventModal()" class="bg-forest-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl">+ New Event</button>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <div id="events-list" class="divide-y divide-gray-50">
+          <div class="px-6 py-12 text-center text-gray-400 text-sm">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ACADEMIC HUB ── -->
+    <div class="tab-pane" id="tab-academics">
+      <div class="mb-6">
+        <h1 class="text-2xl font-black text-forest-900">Academic Hub</h1>
+        <p class="mt-1 text-sm text-gray-400">Manage courses, timetables, research, and lecturer office hours.</p>
+      </div>
+      <div id="academic-admin-message" class="mb-4 hidden rounded-xl p-3 text-sm" role="status"></div>
+      <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+        <form id="academic-form" onsubmit="saveAcademicItem(event)" class="space-y-4 rounded-2xl border border-gray-100 bg-white p-6">
+          <input id="academic-id" type="hidden">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="academic-form-heading" class="font-extrabold text-forest-900">Add academic item</h2>
+            <button type="button" onclick="resetAcademicForm()" class="text-xs font-bold text-forest-700">New item</button>
+          </div>
+          <div><label for="academic-type" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Section</label>
+            <select id="academic-type" class="form-input" required>
+              <option value="course">Course information</option>
+              <option value="timetable">Timetable entry</option>
+              <option value="research">Research project</option>
+              <option value="office_hours">Lecturer office hours</option>
+            </select>
+          </div>
+          <div><label for="academic-title" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Title</label><input id="academic-title" type="text" maxlength="180" required class="form-input"></div>
+          <div><label for="academic-description" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Description / notes</label><textarea id="academic-description" rows="3" maxlength="4000" class="form-input resize-y"></textarea></div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="academic-course-code" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Course code</label><input id="academic-course-code" type="text" maxlength="40" class="form-input" placeholder="GEO 201"></div>
+            <div><label for="academic-level" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Level</label>
+              <select id="academic-level" class="form-input"><option value="">All levels / not applicable</option><option>100</option><option>200</option><option>300</option><option>400</option></select>
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="academic-day" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Day</label>
+              <select id="academic-day" class="form-input"><option value="">Not applicable</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>By appointment</option></select>
+            </div>
+            <div><label for="academic-lecturer" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Lecturer / supervisor</label><input id="academic-lecturer" type="text" maxlength="160" class="form-input"></div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="academic-starts" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Start time</label><input id="academic-starts" type="time" class="form-input"></div>
+            <div><label for="academic-ends" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">End time</label><input id="academic-ends" type="time" class="form-input"></div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="academic-location" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Location</label><input id="academic-location" type="text" maxlength="180" class="form-input"></div>
+            <div><label for="academic-link" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Resource URL (optional)</label><input id="academic-link" type="url" class="form-input" placeholder="https://"></div>
+          </div>
+          <label class="flex items-center gap-2 text-sm text-gray-700"><input id="academic-published" type="checkbox" class="accent-forest-900" checked> Publish on public hub</label>
+          <button type="submit" class="w-full rounded-xl bg-forest-900 py-3 text-sm font-bold text-white">Save academic item</button>
+        </form>
+        <section class="rounded-2xl border border-gray-100 bg-white" aria-labelledby="academic-list-heading">
+          <h2 id="academic-list-heading" class="border-b border-gray-100 px-5 py-4 font-extrabold text-forest-900">Academic items</h2>
+          <div id="academic-items-list" class="divide-y divide-gray-50"><p class="p-6 text-center text-sm text-gray-400">Loading…</p></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ── GAMES ── -->
+    <div class="tab-pane" id="tab-games">
+      <div class="mb-6">
+        <h1 class="text-2xl font-black text-forest-900">Course Games</h1>
+        <p class="mt-1 text-sm text-gray-400">Import geography course questions from a PDF or DOCX, review every answer, then publish the quiz.</p>
+      </div>
+      <div id="game-admin-message" class="mb-4 hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></div>
+      <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        <section class="rounded-2xl border border-gray-100 bg-white p-6" aria-labelledby="game-import-heading">
+          <h2 id="game-import-heading" class="text-lg font-extrabold text-forest-900">Import quiz questions</h2>
+          <p class="mt-2 text-sm leading-relaxed text-gray-500">Use a text-based PDF or DOCX under 15 MB. Scanned/image-only PDFs and legacy .doc files are not supported. The source document is stored privately for administrators.</p>
+          <div class="mt-4 rounded-xl bg-blue-50 p-4 text-xs leading-relaxed text-blue-900">
+            <p class="font-bold">Required template (one question per numbered block):</p>
+            <pre class="mt-2 whitespace-pre-wrap font-mono">1. Which process wears away rock?
+A. Erosion
+B. Deposition
+C. Condensation
+D. Infiltration
+Answer: A</pre>
+          </div>
+          <form id="game-import-form" onsubmit="previewGameDocument(event)" class="mt-5 space-y-4">
+            <div><label for="game-quiz-title" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Quiz title</label><input id="game-quiz-title" name="game-quiz-title" type="text" maxlength="180" required class="form-input" placeholder="Physical Geography Practice Quiz"></div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div><label for="game-course-code" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Course code</label><input id="game-course-code" name="game-course-code" type="text" maxlength="40" required class="form-input" placeholder="GEO 201"></div>
+              <div><label for="game-course-title" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Course title</label><input id="game-course-title" name="game-course-title" type="text" maxlength="180" required class="form-input" placeholder="Human Geography"></div>
+            </div>
+            <div><label for="game-course-level" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Level (optional)</label>
+              <select id="game-course-level" name="game-course-level" class="form-input"><option value="">All levels</option><option value="100">100</option><option value="200">200</option><option value="300">300</option><option value="400">400</option></select>
+            </div>
+            <div><label for="game-source-file" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Question document</label><input id="game-source-file" name="game-source-file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required class="form-input"></div>
+            <button type="submit" class="rounded-xl border border-forest-900 px-4 py-3 text-sm font-bold text-forest-900 hover:bg-blue-50">Parse and preview</button>
+            <button type="button" onclick="saveGameQuizDraft()" class="ml-2 rounded-xl bg-forest-900 px-4 py-3 text-sm font-bold text-white hover:bg-forest-800">Save reviewed quiz as draft</button>
+          </form>
+        </section>
+        <section class="rounded-2xl border border-gray-100 bg-white p-6" aria-labelledby="game-preview-heading">
+          <h2 id="game-preview-heading" class="text-lg font-extrabold text-forest-900">Review parsed questions</h2>
+          <p class="mt-2 text-sm text-gray-500">Correct extracted text or answers here before saving. Only published quizzes are visible to students.</p>
+          <div id="game-question-preview" class="mt-5 max-h-[60rem] space-y-4 overflow-y-auto" aria-live="polite"><p class="text-sm text-gray-400">Choose a source document and select Parse and preview.</p></div>
+        </section>
+      </div>
+      <section class="mt-8 overflow-hidden rounded-2xl border border-gray-100 bg-white" aria-labelledby="admin-game-quizzes-heading">
+        <h2 id="admin-game-quizzes-heading" class="border-b border-gray-100 px-5 py-4 font-extrabold text-forest-900">Imported quizzes</h2>
+        <div id="admin-game-quizzes" class="divide-y divide-gray-50"><p class="p-5 text-sm text-gray-400">Open Games to load quiz imports.</p></div>
+      </section>
+    </div>
+
+    <!-- ── ELECTIONS ── -->
+    <div class="tab-pane" id="tab-elections">
+      <div class="mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div><h1 class="text-2xl font-black text-forest-900">Student Elections</h1><p class="text-gray-400 text-sm mt-1">Prepare draft ballots, manage candidates, schedule voting, close elections, and publish results.</p></div>
+          <a href="elections.html" target="_blank" rel="noopener" class="text-sm font-bold text-forest-700 hover:text-gold-600">View public elections ↗</a>
+        </div>
+      </div>
+      <div id="election-admin-message" class="hidden mb-5 rounded-xl p-3 text-sm" role="status"></div>
+      <div class="grid xl:grid-cols-2 gap-6 mb-8">
+        <form id="election-form" onsubmit="saveElection(event)" class="bg-white rounded-2xl border border-gray-100 p-6 space-y-4">
+          <input id="election-id" type="hidden">
+          <div class="flex items-start justify-between gap-3">
+            <div><h2 class="font-extrabold text-forest-900">Election details</h2><p class="text-xs text-gray-400 mt-1">Configure dates and publish status.</p></div>
+            <button type="button" onclick="newElection()" class="text-xs font-bold text-forest-700">New draft</button>
+          </div>
+          <div><label for="election-title" class="block text-xs font-bold text-gray-500 uppercase mb-1.5">Election title</label><input id="election-title" type="text" required maxlength="180" class="form-input" placeholder="GEOSOC Executive Elections"></div>
+          <div><label for="election-description" class="block text-xs font-bold text-gray-500 uppercase mb-1.5">Information and rules</label><textarea id="election-description" rows="3" class="form-input resize-y" placeholder="Explain eligibility, voting rules, and election details."></textarea></div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label for="election-starts-at" class="block text-xs font-bold text-gray-500 uppercase mb-1.5">Voting opens</label><input id="election-starts-at" type="datetime-local" required class="form-input"></div>
+            <div><label for="election-ends-at" class="block text-xs font-bold text-gray-500 uppercase mb-1.5">Voting closes</label><input id="election-ends-at" type="datetime-local" required class="form-input"></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 items-end">
+            <div><label for="election-status" class="block text-xs font-bold text-gray-500 uppercase mb-1.5">Status</label>
+              <select id="election-status" class="form-input" onchange="syncElectionResultsField()"><option value="draft">Draft — private</option><option value="published">Published — scheduled/open</option><option value="closed">Closed</option></select>
+            </div>
+            <label class="flex items-center gap-2 text-sm text-gray-700 pb-3"><input id="election-results-published" type="checkbox" class="accent-forest-900" disabled> Publish results</label>
+          </div>
+          <p class="text-xs text-gray-400">After publishing, dates, title, positions, and candidates are locked to protect ballot integrity. Close voting before publishing results.</p>
+          <button type="submit" class="w-full bg-forest-900 text-white font-bold text-sm py-3 rounded-xl">Save election</button>
+        </form>
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+          <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-extrabold text-forest-900">Elections</h2></div>
+          <div id="elections-admin-list" class="divide-y divide-gray-50"><p class="p-6 text-center text-sm text-gray-400">Loading elections…</p></div>
+        </div>
+      </div>
+
+      <section id="election-admin-detail" class="hidden bg-white rounded-2xl border border-gray-100 p-6">
+        <h2 id="election-admin-detail-title" class="text-xl font-black text-forest-900 mb-5">Ballot setup</h2>
+        <div id="election-ballot-editors" class="grid lg:grid-cols-2 gap-6 mb-8">
+          <form id="election-position-form" onsubmit="saveElectionPosition(event)" class="rounded-xl bg-gray-50 p-5 space-y-3">
+            <h3 class="font-bold text-gray-900">Positions</h3>
+            <input id="election-position-id" type="hidden">
+            <label for="election-position-title" class="sr-only">Position title</label>
+            <input id="election-position-title" type="text" required maxlength="120" class="form-input" placeholder="e.g. President">
+            <button type="submit" class="rounded-lg bg-forest-900 px-4 py-2 text-sm font-bold text-white">Save position</button>
+          </form>
+          <form id="election-candidate-form" onsubmit="saveElectionCandidate(event)" class="rounded-xl bg-gray-50 p-5 space-y-3">
+            <h3 class="font-bold text-gray-900">Candidates</h3>
+            <input id="election-candidate-id" type="hidden">
+            <label for="candidate-position" class="sr-only">Position</label><select id="candidate-position" required class="form-input"></select>
+            <label for="candidate-name" class="sr-only">Candidate name</label><input id="candidate-name" type="text" required maxlength="160" class="form-input" placeholder="Candidate full name">
+            <label for="candidate-manifesto" class="sr-only">Manifesto</label><textarea id="candidate-manifesto" rows="3" maxlength="4000" class="form-input resize-y" placeholder="Candidate statement or manifesto"></textarea>
+            <label for="candidate-photo-url" class="sr-only">Candidate photo URL</label><input id="candidate-photo-url" type="url" class="form-input" placeholder="Photo URL (optional)">
+            <button id="candidate-save-button" type="submit" class="rounded-lg bg-forest-900 px-4 py-2 text-sm font-bold text-white">Save candidate</button>
+          </form>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div><h3 class="font-bold text-gray-900 mb-2">Ballot positions</h3><div id="election-positions-list"></div></div>
+          <div><h3 class="font-bold text-gray-900 mb-2">Candidates</h3><div id="election-candidates-list"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── RESOURCES ── -->
+    <div class="tab-pane" id="tab-resources">
+      <div class="flex items-center justify-between mb-6">
+        <div><h1 class="text-2xl font-black text-forest-900">Resources</h1><p class="text-gray-400 text-sm mt-1">Upload and manage the digital library.</p></div>
+        <button onclick="openResourceModal()" class="bg-forest-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl">+ Upload Resource</button>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <div id="resources-list" class="divide-y divide-gray-50">
+          <div class="px-6 py-12 text-center text-gray-400 text-sm">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GALLERY ── -->
+    <div class="tab-pane" id="tab-gallery">
+      <div class="flex items-center justify-between mb-6">
+        <div><h1 class="text-2xl font-black text-forest-900">Gallery</h1><p class="text-gray-400 text-sm mt-1">Upload and organise photos.</p></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 p-6">
+        <!-- Upload area -->
+        <div class="border-2 border-dashed border-gray-200 rounded-2xl p-10 text-center mb-6 hover:border-forest-700 transition-colors cursor-pointer" onclick="document.getElementById('gallery-file').click()">
+          <div class="text-4xl mb-3">📸</div>
+          <h3 class="font-extrabold text-forest-900 text-base mb-2">Upload Photos</h3>
+          <p class="text-gray-400 text-sm mb-4">Click to select images (JPG, PNG, WebP)</p>
+          <input id="gallery-file" type="file" accept="image/*" multiple class="hidden" onchange="uploadGalleryPhotos(this)">
+          <div>
+            <label for="gallery-category" class="text-xs font-bold text-gray-500 uppercase tracking-wider mr-2">Category:</label>
+            <select id="gallery-category" class="form-input inline-block w-auto px-3 py-1.5 text-xs" onclick="event.stopPropagation()">
+              <option value="events">Events</option>
+              <option value="field-trip">Field Trip</option>
+              <option value="workshops">Workshops</option>
+              <option value="geo-night">Geo Night</option>
+            </select>
+          </div>
+        </div>
+        <div id="upload-progress" class="hidden mb-4 text-sm text-forest-700 font-semibold"></div>
+        <!-- Existing photos grid -->
+        <div id="admin-gallery-grid" class="grid grid-cols-3 md:grid-cols-5 gap-3">
+          <div class="col-span-5 text-center py-8 text-gray-400 text-sm">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MESSAGES ── -->
+    <div class="tab-pane" id="tab-messages">
+      <div class="mb-6"><h1 class="text-2xl font-black text-forest-900">Messages</h1><p class="text-gray-400 text-sm mt-1">Incoming messages from the contact form.</p></div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <div id="messages-list" class="divide-y divide-gray-50">
+          <div class="px-6 py-12 text-center text-gray-400 text-sm">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EXECUTIVES ── -->
+    <div class="tab-pane" id="tab-executives">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div><h1 class="text-2xl font-black text-forest-900">GEOSOC Executives</h1><p class="text-gray-400 text-sm mt-1">Manage student office positions, executive profiles, biographies, and profile photos.</p></div>
+        <div class="flex flex-wrap gap-3">
+          <a href="portfolios.html" target="_blank" rel="noopener" class="border border-forest-200 text-forest-800 text-sm font-bold px-4 py-2.5 rounded-xl">View public page ↗</a>
+          <button onclick="openExecModal()" class="bg-forest-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl">+ Add Portfolio Holder</button>
+        </div>
+      </div>
+      <p class="mb-6 rounded-xl border border-gold-200 bg-gold-100 px-4 py-3 text-sm text-forest-800">Replace the sample “— Update me —” profiles with the current office holders, then add a headshot in each profile. Active, named profiles appear on the public Portfolios page.</p>
+      <div id="executives-list" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="col-span-4 text-center py-12 text-gray-400 text-sm">Loading…</div>
+      </div>
+    </div>
+
+    <!-- ── LECTURERS ── -->
+    <div class="tab-pane" id="tab-lecturers">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div><h1 class="text-2xl font-black text-forest-900">Department Leadership &amp; Staff</h1><p class="text-gray-400 text-sm mt-1">Manage Dean, HOD, Patron, lecturer, and staff profiles shown on the public people page.</p></div>
+        <div class="flex flex-wrap gap-3">
+          <a href="portfolios.html#department-people" target="_blank" rel="noopener" class="border border-forest-200 text-forest-800 text-sm font-bold px-4 py-2.5 rounded-xl">View public page ↗</a>
+          <button onclick="openLecturerModal()" class="bg-forest-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl">+ Add Department Profile</button>
+        </div>
+      </div>
+      <div id="lecturers-list" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="col-span-full text-center py-12 text-gray-400 text-sm">Loading department profiles…</div>
+      </div>
+    </div>
+
+    <!-- ── ANNOUNCEMENTS ── -->
+    <div class="tab-pane" id="tab-announcements">
+      <div class="flex items-center justify-between mb-6">
+        <div><h1 class="text-2xl font-black text-forest-900">Announcements</h1><p class="text-gray-400 text-sm mt-1">Draft, publish, and archive updates shown on the public News page.</p></div>
+        <button onclick="openAnnouncementModal()" class="bg-forest-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl">+ New Announcement</button>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <div id="announcements-admin-list" class="divide-y divide-gray-50">
+          <div class="px-6 py-12 text-center text-gray-400 text-sm">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN USER ACCESS ── -->
+    <div class="tab-pane" id="tab-admin-users">
+      <div class="mb-6"><h1 class="text-2xl font-black text-forest-900">Administrator Access</h1><p class="text-gray-400 text-sm mt-1">Grant or revoke roles for existing Supabase Auth accounts. This does not create login accounts.</p></div>
+      <div class="bg-white rounded-2xl border border-gray-100 p-6 mb-6">
+        <h2 class="font-extrabold text-forest-900 mb-4">Grant access to an existing user</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          <input id="admin-user-id" type="text" class="form-input" placeholder="Supabase Auth user UUID">
+          <input id="admin-user-email" type="email" class="form-input" placeholder="User email">
+          <select id="admin-user-role" class="form-input">
+            <option value="content_admin">Content Administrator</option>
+            <option value="portfolio_manager">Portfolio Manager</option>
+            <option value="committee_coordinator">Committee Coordinator</option>
+            <option value="read_only">Read-only Administrator</option>
+            <option value="main_admin">Main Administrator</option>
+          </select>
+        </div>
+        <button onclick="grantAdminAccess()" class="mt-4 bg-forest-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl">Grant Access</button>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <div id="admin-users-list" class="divide-y divide-gray-50">
+          <div class="px-6 py-12 text-center text-gray-400 text-sm">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div class="tab-pane" id="tab-settings">
+      <div class="mb-6"><h1 class="text-2xl font-black text-forest-900">Settings</h1><p class="text-gray-400 text-sm mt-1">Admin account settings.</p></div>
+      <div class="max-w-md bg-white rounded-2xl border border-gray-100 p-6">
+        <h3 class="font-extrabold text-forest-900 text-base mb-5">Change Password</h3>
+        <div class="space-y-4">
+          <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">New Password</label><input id="new-pwd" type="password" class="form-input" placeholder="Min 8 characters"></div>
+          <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Confirm Password</label><input id="confirm-pwd" type="password" class="form-input" placeholder="Repeat new password"></div>
+          <div id="pwd-msg" class="hidden text-xs font-semibold rounded-lg p-3"></div>
+          <button onclick="changePassword()" class="w-full bg-forest-900 text-white font-bold text-sm py-3 rounded-xl transition-all hover:bg-forest-800">Update Password</button>
+        </div>
+        <div class="mt-8 pt-6 border-t border-gray-100">
+          <h3 class="font-extrabold text-forest-900 text-base mb-3">Danger Zone</h3>
+          <button onclick="doLogout()" class="w-full border border-red-200 text-red-500 font-bold text-sm py-3 rounded-xl hover:bg-red-50 transition-all">Sign Out</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── EVENT MODAL ──────────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="event-modal">
+  <div class="bg-white rounded-3xl p-8 w-full max-w-lg shadow-2xl mx-4">
+    <h3 class="font-extrabold text-forest-900 text-lg mb-6" id="event-modal-title">New Event</h3>
+    <input type="hidden" id="event-id">
+    <div class="space-y-4">
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Title</label><input id="ev-title" type="text" class="form-input" placeholder="Event title"></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Description</label><textarea id="ev-desc" rows="3" class="form-input resize-none" placeholder="Short description"></textarea></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Category</label>
+          <select id="ev-category" class="form-input">
+            <option value="field-trip">Field Trip</option>
+            <option value="workshop">Workshop</option>
+            <option value="annual">Annual</option>
+            <option value="seminar">Seminar</option>
+            <option value="cultural">Cultural</option>
+          </select>
+        </div>
+        <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Date</label><input id="ev-date" type="date" class="form-input"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="ev-time">Start time (Ghana; defaults to 09:00)</label><input id="ev-time" type="time" class="form-input"></div>
+        <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="ev-capacity">Capacity (blank = unlimited)</label><input id="ev-capacity" type="number" min="0" step="1" class="form-input" placeholder="e.g. 40"></div>
+      </div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Location</label><input id="ev-location" type="text" class="form-input" placeholder="e.g. GIS Lab, UCC"></div>
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input id="ev-featured" type="checkbox" class="w-4 h-4 accent-forest-900">
+        <span class="text-sm font-medium text-gray-700">Mark as Featured Event</span>
+      </label>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="saveEvent()" class="flex-1 bg-forest-900 text-white font-bold text-sm py-3 rounded-xl hover:bg-forest-800 transition-all">Save</button>
+      <button onclick="closeModal('event-modal')" class="flex-1 border border-gray-200 text-gray-500 font-bold text-sm py-3 rounded-xl hover:bg-gray-50 transition-all">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── RESOURCE MODAL ───────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="resource-modal">
+  <div class="bg-white rounded-3xl p-8 w-full max-w-lg shadow-2xl mx-4">
+    <h3 class="font-extrabold text-forest-900 text-lg mb-6">Upload Resource</h3>
+    <div class="space-y-4">
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Title</label><input id="res-title" type="text" class="form-input" placeholder="Resource title"></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Description</label><textarea id="res-desc" rows="2" class="form-input resize-none" placeholder="Brief description"></textarea></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Category</label>
+        <select id="res-category" class="form-input" onchange="toggleResourceFields()">
+          <option value="past-paper">Past Paper</option>
+          <option value="notes">Lecture Notes</option>
+          <option value="journal">Journal</option>
+          <option value="report">Field Report</option>
+          <option value="link">External Link</option>
+        </select>
+      </div>
+      <div id="res-file-row"><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">PDF File</label><input id="res-file" type="file" accept=".pdf" class="form-input p-2"></div>
+      <div id="res-link-row" class="hidden"><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">External URL</label><input id="res-url" type="url" class="form-input" placeholder="https://"></div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="saveResource()" class="flex-1 bg-forest-900 text-white font-bold text-sm py-3 rounded-xl hover:bg-forest-800 transition-all">Upload</button>
+      <button onclick="closeModal('resource-modal')" class="flex-1 border border-gray-200 text-gray-500 font-bold text-sm py-3 rounded-xl hover:bg-gray-50 transition-all">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── EXECUTIVE EDIT MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="exec-modal">
+  <div class="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl mx-4">
+    <h3 class="font-extrabold text-forest-900 text-lg mb-6" id="exec-modal-title">Add Portfolio Holder</h3>
+    <input type="hidden" id="exec-id">
+    <div class="space-y-4">
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Full Name</label><input id="exec-name" type="text" class="form-input" placeholder="Full name"></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Portfolio</label><input id="exec-role" type="text" class="form-input" placeholder="e.g. President"></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Level</label>
+          <select id="exec-level" class="form-input">
+            <option value="100">100</option><option value="200">200</option>
+            <option value="300">300</option><option value="400">400</option>
+          </select>
+        </div>
+        <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Photo</label><input id="exec-photo" type="file" accept="image/*" class="form-input p-2 text-xs"></div>
+      </div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Display order</label><input id="exec-order" type="number" min="1" step="1" class="form-input"></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Programme</label><input id="exec-programme" type="text" class="form-input" placeholder="BSc Geography"></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Biography</label><textarea id="exec-bio" rows="3" class="form-input resize-y" placeholder="Optional profile biography"></textarea></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Contact email</label><input id="exec-contact-email" type="email" class="form-input" placeholder="Optional"></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Term start</label><input id="exec-term-start" type="date" class="form-input"></div>
+      <label class="flex items-center gap-2 text-sm text-gray-700"><input id="exec-active" type="checkbox" class="accent-forest-900" checked> Current portfolio holder</label>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="saveExecutive()" class="flex-1 bg-forest-900 text-white font-bold text-sm py-3 rounded-xl">Save</button>
+      <button onclick="closeModal('exec-modal')" class="flex-1 border border-gray-200 text-gray-500 font-bold text-sm py-3 rounded-xl">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── LECTURER EDIT MODAL ──────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="lecturer-modal">
+  <div class="bg-white rounded-3xl p-8 w-full max-w-lg shadow-2xl mx-4 max-h-[90vh] overflow-y-auto">
+    <h3 class="font-extrabold text-forest-900 text-lg mb-6" id="lecturer-modal-title">Add Department Profile</h3>
+    <input type="hidden" id="lecturer-id">
+    <div class="space-y-4">
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="lecturer-name">Full name</label><input id="lecturer-name" type="text" class="form-input" placeholder="Lecturer's full name" required></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="lecturer-title">Academic title / rank</label><input id="lecturer-title" type="text" class="form-input" placeholder="e.g. Senior Lecturer" required></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="lecturer-role">Department role</label>
+        <select id="lecturer-role" class="form-input">
+          <option value="dean">Dean</option>
+          <option value="hod">Head of Department (HOD)</option>
+          <option value="patron">Patron</option>
+          <option value="lecturer" selected>Lecturer</option>
+          <option value="staff">Department Staff</option>
+        </select>
+      </div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="lecturer-specialization">Area of expertise</label><input id="lecturer-specialization" type="text" class="form-input" placeholder="e.g. Climatology and GIS"></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="lecturer-photo">Portrait photo</label><input id="lecturer-photo" type="file" accept="image/*" class="form-input p-2 text-sm"><p class="text-xs text-gray-400 mt-1">Choose a clear portrait image, up to 5 MB.</p></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="lecturer-bio">Biography</label><textarea id="lecturer-bio" rows="4" class="form-input resize-y" placeholder="Optional biography"></textarea></div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="lecturer-email">Contact email</label><input id="lecturer-email" type="email" class="form-input" placeholder="Optional"></div>
+        <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="lecturer-order">Display order</label><input id="lecturer-order" type="number" min="1" step="1" class="form-input"></div>
+      </div>
+      <label class="flex items-center gap-2 text-sm text-gray-700"><input id="lecturer-active" type="checkbox" class="accent-forest-900" checked> Show on public page</label>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="saveLecturer()" class="flex-1 bg-forest-900 text-white font-bold text-sm py-3 rounded-xl">Save Lecturer</button>
+      <button onclick="closeModal('lecturer-modal')" class="flex-1 border border-gray-200 text-gray-500 font-bold text-sm py-3 rounded-xl">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── ANNOUNCEMENT EDIT MODAL ─────────────────────────────────────────────── -->
+<div class="modal-overlay" id="announcement-modal">
+  <div class="bg-white rounded-3xl p-8 w-full max-w-2xl shadow-2xl mx-4 max-h-[90vh] overflow-y-auto">
+    <h3 class="font-extrabold text-forest-900 text-lg mb-6" id="announcement-modal-title">New Announcement</h3>
+    <input type="hidden" id="announcement-id">
+    <div class="space-y-4">
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="announcement-title">Title</label><input id="announcement-title" type="text" class="form-input" maxlength="180" required></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="announcement-summary">Summary</label><textarea id="announcement-summary" rows="2" class="form-input resize-y" maxlength="500"></textarea></div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="announcement-content">Announcement content</label><textarea id="announcement-content" rows="8" class="form-input resize-y" required></textarea></div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="announcement-category">Category</label><input id="announcement-category" type="text" class="form-input" value="announcement" maxlength="60"></div>
+        <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="announcement-image">Featured image URL</label><input id="announcement-image" type="url" class="form-input" placeholder="https://"></div>
+      </div>
+      <div><label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5" for="announcement-status">Status</label>
+        <select id="announcement-status" class="form-input"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select>
+      </div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="saveAnnouncement()" class="flex-1 bg-forest-900 text-white font-bold text-sm py-3 rounded-xl">Save Announcement</button>
+      <button onclick="closeModal('announcement-modal')" class="flex-1 border border-gray-200 text-gray-500 font-bold text-sm py-3 rounded-xl">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/supabase.js"></script>
+<script src="../js/elections.js"></script>
+<script src="../js/admin-event-registrations.js"></script>
+<script src="../js/admin-academics.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="../js/admin-games.js"></script>
+<script>
+// ── AUTH ───────────────────────────────────────────────────────────────────────
+(async () => {
+  const { data: { session }, error } = await sb.auth.getSession();
+  if (error) {
+    console.error('Could not restore the administrator session:', error.message);
+    return;
+  }
+  if (session) await showDashboard(session.user);
+})();
+
+async function doLogin() {
+  const btn   = document.getElementById('login-btn');
+  const email = document.getElementById('login-email').value.trim();
+  const pwd   = document.getElementById('login-pwd').value;
+  const errEl = document.getElementById('login-error');
+
+  errEl.classList.add('hidden');
+  btn.disabled = true;
+  btn.innerHTML = '<svg class="w-4 h-4 spin" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="white" stroke-width="3" stroke-dasharray="30 70"/></svg> Signing in…';
+
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: pwd });
+  btn.disabled = false;
+  btn.textContent = 'Sign In';
+
+  if (error) { errEl.textContent = error.message; errEl.classList.remove('hidden'); return; }
+  await showDashboard(data.user);
+}
+
+async function doLogout() {
+  const { error } = await sb.auth.signOut();
+  if (error) console.error('Sign out failed:', error.message);
+  currentAdmin = null;
+  currentAdminRole = null;
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('login-email').value = '';
+  document.getElementById('login-pwd').value   = '';
+}
+
+document.getElementById('login-pwd').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+// ── TAB SWITCHING ──────────────────────────────────────────────────────────────
+const TABS = ['overview','members','events','academics','games','elections','resources','gallery','messages','executives','lecturers','announcements','admin-users','settings'];
+const LOADERS = { members: loadMembers, events: loadEvents, academics: loadAcademicItems, games: loadAdminGameQuizzes, elections: loadElectionsAdmin, resources: loadResources, gallery: loadAdminGallery, messages: loadMessages, executives: loadExecutives, lecturers: loadLecturers, announcements: loadAnnouncementsAdmin, 'admin-users': loadAdminUsers };
+
+function updateSidebarToggle() {
+  const isMobile = window.matchMedia('(max-width: 767px)').matches;
+  const isOpen = isMobile
+    ? document.body.classList.contains('sidebar-open')
+    : !document.body.classList.contains('sidebar-collapsed');
+  const toggle = document.getElementById('sidebar-toggle');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close sidebar' : 'Open sidebar');
+    toggle.title = isOpen ? 'Close sidebar' : 'Open sidebar';
+  }
+}
+
+function toggleSidebar() {
+  if (window.matchMedia('(max-width: 767px)').matches) {
+    document.body.classList.toggle('sidebar-open');
+  } else {
+    document.body.classList.toggle('sidebar-collapsed');
+  }
+  updateSidebarToggle();
+}
+
+function closeSidebar() {
+  if (window.matchMedia('(max-width: 767px)').matches) {
+    document.body.classList.remove('sidebar-open');
+  } else {
+    document.body.classList.add('sidebar-collapsed');
+  }
+  updateSidebarToggle();
+}
+
+window.addEventListener('resize', updateSidebarToggle);
+updateSidebarToggle();
+
+function switchTab(name) {
+  TABS.forEach(t => {
+    document.getElementById('tab-' + t)?.classList.toggle('active', t === name);
+    const sb = document.getElementById('sb-' + t);
+    if (sb) { sb.classList.toggle('active', t === name); sb.classList.toggle('text-white/70', t !== name); }
+  });
+  if (window.matchMedia('(max-width: 767px)').matches) closeSidebar();
+  if (LOADERS[name]) LOADERS[name]();
+}
+
+let currentAdmin = null;
+let currentAdminRole = null;
+
+async function showDashboard(user) {
+  const { data: access, error } = await sb.from('admin_users')
+    .select('role').eq('user_id', user.id).maybeSingle();
+  if (error || !access) {
+    if (error) console.error('Could not verify administrator access:', error.message);
+    const message = document.getElementById('login-error');
+    message.textContent = error
+      ? 'Administrator access could not be verified. Apply the access-control setup in schema.sql.'
+      : 'This account is not authorised to access the administrator dashboard.';
+    message.classList.remove('hidden');
+    const { error: signOutError } = await sb.auth.signOut();
+    if (signOutError) console.error('Could not sign out unrecognised administrator:', signOutError.message);
+    return;
+  }
+
+  currentAdmin = user;
+  currentAdminRole = access.role;
+  document.body.classList.remove('sidebar-open', 'sidebar-collapsed');
+  updateSidebarToggle();
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'flex';
+  document.getElementById('admin-email').textContent = user.email;
+  document.getElementById('admin-name').textContent = user.email.split('@')[0];
+  document.getElementById('admin-avatar').textContent = user.email[0].toUpperCase();
+  document.getElementById('admin-role').textContent = currentAdminRole.replace(/_/g, ' ');
+  const roles = {
+    main_admin: TABS,
+    content_admin: ['overview','events','academics','games','resources','gallery','announcements','settings'],
+    portfolio_manager: ['overview','academics','executives','lecturers','settings'],
+    committee_coordinator: ['overview','announcements','settings'],
+    read_only: ['overview','members','events','academics','resources','gallery','messages','executives','lecturers','announcements','settings']
+  };
+  const allowedTabs = roles[currentAdminRole] || ['overview','settings'];
+  document.body.classList.toggle('read-only-admin',
+    currentAdminRole === 'read_only' || currentAdminRole === 'committee_coordinator');
+  TABS.forEach(tab => {
+    const button = document.getElementById(`sb-${tab}`);
+    if (button) button.classList.toggle('hidden', !allowedTabs.includes(tab));
+  });
+  switchTab('overview');
+  loadOverview();
+}
+
+// ── OVERVIEW ───────────────────────────────────────────────────────────────────
+async function loadOverview() {
+  const today = new Date().toISOString().slice(0, 10);
+  const [mem, pendingMembers, ev, res, msg, unreadMessages] = await Promise.all([
+    sb.from('members').select('id', { count: 'exact', head: true }),
+    sb.from('members').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    sb.from('events').select('id', { count: 'exact', head: true }).gte('event_date', today),
+    sb.from('resources').select('id', { count: 'exact', head: true }),
+    sb.from('messages').select('id', { count: 'exact', head: true }),
+    sb.from('messages').select('id', { count: 'exact', head: true }).eq('is_read', false)
+  ]);
+
+  [mem, pendingMembers, ev, res, msg, unreadMessages].forEach(result => {
+    if (result.error) console.error('Could not load dashboard statistic:', result.error.message);
+  });
+  document.getElementById('stat-members').textContent = mem.error ? 'Restricted' : (mem.count ?? 0);
+  document.getElementById('stat-pending').textContent = pendingMembers.error ? 'Restricted' : `${pendingMembers.count ?? 0} pending`;
+  document.getElementById('stat-events').textContent = ev.error ? '—' : (ev.count ?? 0);
+  document.getElementById('stat-resources').textContent = res.error ? '—' : (res.count ?? 0);
+  document.getElementById('stat-messages').textContent = msg.error ? 'Restricted' : (unreadMessages.count ?? 0);
+  updateBadge('badge-members', pendingMembers.error ? 0 : (pendingMembers.count ?? 0));
+  updateBadge('badge-messages', unreadMessages.error ? 0 : (unreadMessages.count ?? 0));
+
+  // Recent applications
+  const { data: recent, error: recentError } = await sb.from('members').select('*').order('created_at', { ascending: false }).limit(5);
+  const tbody = document.getElementById('recent-members');
+  if (recentError) {
+    tbody.innerHTML = '<p class="text-gray-400 text-sm text-center py-4">Application data is restricted for this administrator role.</p>';
+    return;
+  }
+  if (!recent?.length) { tbody.innerHTML = '<p class="text-gray-400 text-sm text-center py-4">No applications yet.</p>'; return; }
+  tbody.innerHTML = recent.map(m => `
+    <div class="flex items-center gap-4 py-3 border-b border-gray-50 last:border-0">
+      <div class="w-8 h-8 rounded-full bg-forest-100 flex items-center justify-center text-xs font-black text-forest-900">${m.full_name[0]}</div>
+      <div class="flex-1 min-w-0">
+        <div class="font-semibold text-sm text-gray-800 truncate">${esc(m.full_name)}</div>
+        <div class="text-xs text-gray-400">${esc(m.student_id)} · Level ${m.level}</div>
+      </div>
+      <span class="badge-${m.status} text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">${m.status}</span>
+    </div>`).join('');
+}
+
+function updateBadge(id, count) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = count;
+  el.classList.toggle('hidden', count === 0);
+}
+
+// ── MEMBERS ────────────────────────────────────────────────────────────────────
+let allMembers = [];
+
+async function loadMembers() {
+  const { data, error } = await sb.from('members').select('*').order('created_at', { ascending: false });
+  if (error) return;
+  allMembers = data || [];
+  renderMembers(allMembers);
+}
+
+function filterMembers() {
+  const q      = document.getElementById('member-search').value.toLowerCase();
+  const status = document.getElementById('member-status-filter').value;
+  const level  = document.getElementById('member-level-filter').value;
+  renderMembers(allMembers.filter(m =>
+    (!q      || m.full_name.toLowerCase().includes(q) || m.student_id.toLowerCase().includes(q) || m.email.toLowerCase().includes(q)) &&
+    (!status || m.status === status) &&
+    (!level  || String(m.level) === level)
+  ));
+}
+
+function renderMembers(list) {
+  const tbody = document.getElementById('members-tbody');
+  if (!list.length) { tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-10 text-center text-gray-400 text-sm">No members found.</td></tr>'; return; }
+  tbody.innerHTML = list.map(m => `
+    <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+      <td class="px-6 py-3.5 text-sm font-semibold text-gray-800">${esc(m.full_name)}</td>
+      <td class="px-6 py-3.5 text-sm text-gray-400">${esc(m.student_id)}</td>
+      <td class="px-6 py-3.5 text-sm text-gray-400">${esc(m.email)}</td>
+      <td class="px-6 py-3.5 text-sm text-gray-600">${m.level}</td>
+      <td class="px-6 py-3.5"><span class="badge-${m.status} text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">${m.status}</span></td>
+      <td class="px-6 py-3.5 flex gap-3">
+        ${m.status === 'pending' ? `
+          <button onclick="setMemberStatus('${m.id}','active')"   class="text-green-600 text-xs font-bold hover:underline">Approve</button>
+          <button onclick="setMemberStatus('${m.id}','inactive')" class="text-red-400   text-xs font-bold hover:underline">Reject</button>` :
+          `<button onclick="setMemberStatus('${m.id}','${m.status==='active'?'inactive':'active'}')" class="text-forest-700 text-xs font-bold hover:underline">${m.status==='active'?'Deactivate':'Activate'}</button>`
+        }
+        <button onclick="deleteMember('${m.id}')" class="text-red-400 text-xs font-bold hover:underline">Delete</button>
+      </td>
+    </tr>`).join('');
+}
+
+async function setMemberStatus(id, status) {
+  await sb.from('members').update({ status }).eq('id', id);
+  loadMembers(); loadOverview();
+}
+
+async function deleteMember(id) {
+  if (!confirm('Delete this member?')) return;
+  await sb.from('members').delete().eq('id', id);
+  loadMembers(); loadOverview();
+}
+
+// ── EVENTS ─────────────────────────────────────────────────────────────────────
+async function loadEvents() {
+  const { data, error } = await sb.from('events').select('*').order('event_date', { ascending: true });
+  const list = document.getElementById('events-list');
+  if (error) {
+    list.innerHTML = `<div class="px-6 py-12 text-center text-red-600 text-sm">Events could not be loaded: ${esc(error.message)}</div>`;
+    return;
+  }
+  if (!data?.length) { list.innerHTML = '<div class="px-6 py-12 text-center text-gray-400 text-sm">No events yet. Add one.</div>'; return; }
+  list.innerHTML = data.map(e => {
+    const d = new Date(e.event_date);
+    const isPast = d < new Date();
+    return `
+    <div class="px-6 py-4 hover:bg-gray-50 transition-colors">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="bg-forest-900 text-white rounded-xl w-12 py-2 text-center shrink-0">
+            <div class="text-lg font-black leading-none">${d.getDate()}</div>
+            <div class="text-[9px] text-white/50 uppercase">${d.toLocaleString('default',{month:'short'})}</div>
+          </div>
+          <div>
+            <div class="font-extrabold text-forest-900 text-sm">${esc(e.title)} ${e.featured ? '<span class="ml-1 text-[10px] bg-gold-100 text-gold-700 font-bold px-2 py-0.5 rounded-full">Featured</span>' : ''}</div>
+            <div class="text-gray-400 text-xs mt-0.5">${esc(e.category)} · ${esc(e.location||'—')} · ${esc(e.event_time ? e.event_time.slice(0,5) : '09:00 default')} Ghana time · ${isPast ? '<span class="text-gray-400">Past</span>' : '<span class="text-green-600">Upcoming</span>'} · ${e.capacity == null ? 'Unlimited' : `${e.capacity} capacity`}</div>
+          </div>
+        </div>
+        <div class="flex gap-3 shrink-0">
+          <button type="button" data-event-registrations="${e.id}" aria-expanded="false" onclick="toggleEventRegistrations('${e.id}')" class="text-xs font-bold text-forest-700 hover:text-gold-600">Registrations</button>
+          <button type="button" onclick="openEventModal(${JSON.stringify(e).replace(/"/g,'&quot;')})" class="text-xs font-bold text-forest-700 hover:text-gold-600">Edit</button>
+          <button type="button" onclick="deleteEvent('${e.id}')" class="text-xs font-bold text-red-400 hover:text-red-600">Delete</button>
+        </div>
+      </div>
+      <div id="event-registrations-${e.id}" hidden class="mt-4 rounded-xl border border-gray-100 bg-white"></div>
+    </div>`}).join('');
+}
+
+function openEventModal(e) {
+  document.getElementById('event-modal-title').textContent = e ? 'Edit Event' : 'New Event';
+  document.getElementById('event-id').value       = e?.id       || '';
+  document.getElementById('ev-title').value       = e?.title    || '';
+  document.getElementById('ev-desc').value        = e?.description || '';
+  document.getElementById('ev-category').value    = e?.category || 'field-trip';
+  document.getElementById('ev-date').value        = e?.event_date || '';
+  document.getElementById('ev-time').value        = e?.event_time || '';
+  document.getElementById('ev-capacity').value    = e?.capacity ?? '';
+  document.getElementById('ev-location').value    = e?.location || '';
+  document.getElementById('ev-featured').checked  = e?.featured || false;
+  openModal('event-modal');
+}
+
+async function saveEvent() {
+  const id   = document.getElementById('event-id').value;
+  const data = {
+    title:       document.getElementById('ev-title').value.trim(),
+    description: document.getElementById('ev-desc').value.trim(),
+    category:    document.getElementById('ev-category').value,
+    event_date:  document.getElementById('ev-date').value,
+    event_time:  document.getElementById('ev-time').value || null,
+    capacity:    document.getElementById('ev-capacity').value === '' ? null : Number(document.getElementById('ev-capacity').value),
+    location:    document.getElementById('ev-location').value.trim(),
+    featured:    document.getElementById('ev-featured').checked,
+  };
+  if (!data.title || !data.event_date) { alert('Title and date required.'); return; }
+  if (data.capacity !== null && (!Number.isInteger(data.capacity) || data.capacity < 0)) { alert('Capacity must be a non-negative whole number.'); return; }
+  const result = id
+    ? await sb.from('events').update(data).eq('id', id)
+    : await sb.from('events').insert([data]);
+  if (result.error) { alert(`Event could not be saved: ${result.error.message}`); return; }
+  closeModal('event-modal');
+  await loadEvents();
+}
+
+async function deleteEvent(id) {
+  if (!confirm('Delete this event? Its registrations and waitlist will also be deleted.')) return;
+  const { error } = await sb.from('events').delete().eq('id', id);
+  if (error) { alert(`Event could not be deleted: ${error.message}`); return; }
+  await loadEvents();
+}
+
+// ── RESOURCES ──────────────────────────────────────────────────────────────────
+async function loadResources() {
+  const { data, error } = await sb.from('resources').select('*').order('created_at', { ascending: false });
+  const list = document.getElementById('resources-list');
+  if (error || !data?.length) { list.innerHTML = '<div class="px-6 py-12 text-center text-gray-400 text-sm">No resources yet.</div>'; return; }
+  list.innerHTML = data.map(r => `
+    <div class="flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors">
+      <div>
+        <div class="font-extrabold text-forest-900 text-sm">${esc(r.title)}</div>
+        <div class="text-gray-400 text-xs mt-0.5">${esc(r.category)} ${r.file_size ? '· '+r.file_size : ''}</div>
+      </div>
+      <button onclick="deleteResource('${r.id}')" class="text-xs font-bold text-red-400 hover:text-red-600 shrink-0">Delete</button>
+    </div>`).join('');
+}
+
+function openResourceModal() { toggleResourceFields(); openModal('resource-modal'); }
+
+function toggleResourceFields() {
+  const cat = document.getElementById('res-category').value;
+  document.getElementById('res-file-row').classList.toggle('hidden',  cat === 'link');
+  document.getElementById('res-link-row').classList.toggle('hidden',  cat !== 'link');
+}
+
+async function saveResource() {
+  const cat    = document.getElementById('res-category').value;
+  const title  = document.getElementById('res-title').value.trim();
+  const desc   = document.getElementById('res-desc').value.trim();
+  if (!title) { alert('Title is required.'); return; }
+
+  let file_url = null, external_url = null, file_size = null;
+
+  if (cat === 'link') {
+    external_url = document.getElementById('res-url').value.trim();
+    if (!external_url) { alert('URL is required.'); return; }
+  } else {
+    const file = document.getElementById('res-file').files[0];
+    if (file) {
+      const path = `${Date.now()}_${file.name.replace(/\s+/g,'-')}`;
+      const { data: up, error: upErr } = await sb.storage.from('resources').upload(path, file);
+      if (upErr) { alert('Upload failed: ' + upErr.message); return; }
+      const { data: { publicUrl } } = sb.storage.from('resources').getPublicUrl(path);
+      file_url  = publicUrl;
+      file_size = (file.size / 1024 / 1024).toFixed(1) + ' MB';
+    }
+  }
+
+  await sb.from('resources').insert([{ title, description: desc, category: cat, file_url, external_url, file_size }]);
+  closeModal('resource-modal');
+  loadResources();
+}
+
+async function deleteResource(id) {
+  if (!confirm('Delete this resource?')) return;
+  await sb.from('resources').delete().eq('id', id);
+  loadResources();
+}
+
+// ── GALLERY ────────────────────────────────────────────────────────────────────
+async function loadAdminGallery() {
+  const { data, error } = await sb.from('gallery').select('*').order('created_at', { ascending: false });
+  const grid = document.getElementById('admin-gallery-grid');
+  if (error || !data?.length) { grid.innerHTML = '<div class="col-span-5 text-center py-8 text-gray-400 text-sm">No photos yet.</div>'; return; }
+  grid.innerHTML = data.map(p => `
+    <div class="relative group rounded-xl overflow-hidden h-28">
+      <img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+        <button onclick="deletePhoto('${p.id}','${esc(p.image_url)}')" class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-lg">Delete</button>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 p-1.5 bg-gradient-to-t from-black/60 to-transparent">
+        <span class="text-white text-[10px] font-semibold">${esc(p.category)}</span>
+      </div>
+    </div>`).join('');
+}
+
+async function uploadGalleryPhotos(input) {
+  const files    = Array.from(input.files);
+  const category = document.getElementById('gallery-category').value;
+  const prog     = document.getElementById('upload-progress');
+  prog.textContent = `Uploading 0 / ${files.length}…`;
+  prog.classList.remove('hidden');
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const path = `${Date.now()}_${i}_${file.name.replace(/\s+/g,'-')}`;
+    const { error: upErr } = await sb.storage.from('gallery').upload(path, file);
+    if (upErr) { console.error(upErr); continue; }
+    const { data: { publicUrl } } = sb.storage.from('gallery').getPublicUrl(path);
+    await sb.from('gallery').insert([{ title: file.name.replace(/\.[^.]+$/, ''), image_url: publicUrl, category }]);
+    prog.textContent = `Uploading ${i+1} / ${files.length}…`;
+  }
+
+  prog.textContent = 'Done!';
+  setTimeout(() => prog.classList.add('hidden'), 2000);
+  input.value = '';
+  loadAdminGallery();
+}
+
+async function deletePhoto(id, imageUrl) {
+  if (!confirm('Delete this photo?')) return;
+  // Delete from storage
+  const path = imageUrl.split('/gallery/')[1];
+  if (path) await sb.storage.from('gallery').remove([path]);
+  await sb.from('gallery').delete().eq('id', id);
+  loadAdminGallery();
+}
+
+// ── MESSAGES ───────────────────────────────────────────────────────────────────
+async function loadMessages() {
+  const { data, error } = await sb.from('messages').select('*').order('created_at', { ascending: false });
+  const list = document.getElementById('messages-list');
+  if (error || !data?.length) { list.innerHTML = '<div class="px-6 py-12 text-center text-gray-400 text-sm">No messages yet.</div>'; return; }
+  list.innerHTML = data.map(m => `
+    <div class="p-5 hover:bg-gray-50 cursor-pointer transition-colors" onclick="markRead('${m.id}',this)">
+      <div class="flex items-start justify-between mb-1">
+        <div class="font-extrabold text-sm text-forest-900">${esc(m.first_name)} ${esc(m.last_name)} <span class="font-medium text-gray-400">· ${esc(m.email)}</span></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-gray-400 text-xs">${new Date(m.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span>
+          <button onclick="event.stopPropagation();deleteMessage('${m.id}')" class="text-red-400 text-xs font-bold hover:underline">Delete</button>
+        </div>
+      </div>
+      <div class="font-semibold text-xs text-gray-600 mb-1">${esc(m.subject)}</div>
+      <div class="text-gray-400 text-xs leading-relaxed">${esc(m.message)}</div>
+      ${!m.is_read ? '<span class="inline-block mt-2 badge-unread text-[10px] font-bold px-2 py-0.5 rounded-full">Unread</span>' : ''}
+    </div>`).join('');
+}
+
+async function markRead(id, el) {
+  await sb.from('messages').update({ is_read: true }).eq('id', id);
+  const badge = el.querySelector('.badge-unread');
+  if (badge) badge.remove();
+  loadOverview();
+}
+
+async function deleteMessage(id) {
+  if (!confirm('Delete this message?')) return;
+  await sb.from('messages').delete().eq('id', id);
+  loadMessages(); loadOverview();
+}
+
+// ── EXECUTIVES ─────────────────────────────────────────────────────────────────
+let executiveRecords = [];
+
+async function loadExecutives() {
+  const { data, error } = await sb.from('executives').select('*').order('order_index');
+  const grid = document.getElementById('executives-list');
+  if (error) {
+    grid.innerHTML = `<div class="col-span-4 text-center py-12 text-red-500 text-sm">Could not load portfolios: ${esc(error.message)}</div>`;
+    return;
+  }
+  executiveRecords = data || [];
+  if (!executiveRecords.length) { grid.innerHTML = '<div class="col-span-4 text-center py-12 text-gray-400 text-sm">No portfolio holders yet. Add one to get started.</div>'; return; }
+  grid.innerHTML = executiveRecords.map(ex => `
+    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+      <div class="h-48 flex items-center justify-center overflow-hidden bg-gradient-to-br from-forest-700 to-forest-900">
+        ${ex.photo_url
+          ? `<img src="${esc(ex.photo_url)}" alt="${esc(ex.full_name)}" class="w-full h-full object-cover object-center">`
+          : `<div class="w-24 h-24 rounded-full bg-white/20 flex items-center justify-center text-5xl">👤</div>`}
+      </div>
+      <div class="p-4 text-center">
+        <div class="font-extrabold text-forest-900 text-sm">${esc(ex.role)}</div>
+        <div class="text-gold-600 text-xs font-semibold mt-0.5">${esc(ex.full_name)}</div>
+        <div class="text-gray-400 text-xs mt-1">Level ${ex.level || '—'}</div>
+        <div class="mt-2 text-[10px] font-bold uppercase ${ex.is_active === false ? 'text-gray-400' : 'text-green-600'}">${ex.is_active === false ? 'Archived' : 'Current'}</div>
+        <button onclick="openExecModal('${ex.id}')"
+          class="mt-3 w-full text-xs font-bold text-forest-700 border border-forest-200 py-1.5 rounded-lg hover:bg-forest-50 transition-colors">${ex.is_active === false ? 'Edit archived profile' : 'Edit portfolio holder'}</button>
+        ${ex.is_active === false ? '' : `<button onclick="archiveExecutive('${ex.id}')" class="mt-2 w-full text-xs font-bold text-red-500 border border-red-100 py-1.5 rounded-lg hover:bg-red-50">Archive</button>`}
+      </div>
+    </div>`).join('');
+}
+
+function openExecModal(ex) {
+  const record = typeof ex === 'string' ? executiveRecords.find(item => item.id === ex) : ex;
+  document.getElementById('exec-modal-title').textContent = record ? 'Edit Portfolio Holder' : 'Add Portfolio Holder';
+  document.getElementById('exec-id').value        = record?.id || '';
+  document.getElementById('exec-name').value      = record?.full_name || '';
+  document.getElementById('exec-role').value      = record?.role || '';
+  document.getElementById('exec-level').value     = record?.level || 300;
+  document.getElementById('exec-programme').value = record?.programme || '';
+  document.getElementById('exec-bio').value = record?.bio || '';
+  document.getElementById('exec-contact-email').value = record?.contact_email || '';
+  document.getElementById('exec-term-start').value = record?.term_start || '';
+  document.getElementById('exec-order').value = record?.order_index || executiveRecords.length + 1;
+  document.getElementById('exec-active').checked = record?.is_active !== false;
+  document.getElementById('exec-photo').value = '';
+  openModal('exec-modal');
+}
+
+async function saveExecutive() {
+  const id      = document.getElementById('exec-id').value;
+  const name    = document.getElementById('exec-name').value.trim();
+  const role    = document.getElementById('exec-role').value.trim();
+  const level   = parseInt(document.getElementById('exec-level').value);
+  const prog    = document.getElementById('exec-programme').value.trim();
+  const bio     = document.getElementById('exec-bio').value.trim();
+  const contact_email = document.getElementById('exec-contact-email').value.trim();
+  const term_start = document.getElementById('exec-term-start').value || null;
+  const is_active = document.getElementById('exec-active').checked;
+  const order_index = Math.max(1, parseInt(document.getElementById('exec-order').value, 10) || executiveRecords.length + 1);
+  const file    = document.getElementById('exec-photo').files[0];
+
+  if (!name || !role) { alert('Name and role are required.'); return; }
+
+  let photo_url;
+
+  if (file) {
+    if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
+      alert('Choose an image under 5 MB.');
+      return;
+    }
+    const extension = file.name.split('.').pop().replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'jpg';
+    const path = `exec_${crypto.randomUUID()}.${extension}`;
+    const { error: upErr } = await sb.storage.from('avatars').upload(path, file);
+    if (upErr) {
+      console.error('Executive photo upload failed:', upErr.message);
+      alert(`Photo upload failed: ${upErr.message}\n\nCheck that the public "avatars" bucket exists and that the authenticated upload policy from schema.sql has been applied.`);
+      return;
+    }
+    const { data: { publicUrl } } = sb.storage.from('avatars').getPublicUrl(path);
+    photo_url = publicUrl;
+  }
+
+  const updates = {
+    full_name: name, role, level, programme: prog, bio, contact_email,
+    term_start, is_active, order_index, term_end: is_active ? null : new Date().toISOString().slice(0, 10)
+  };
+  if (photo_url) updates.photo_url = photo_url;
+
+  const result = id
+    ? await sb.from('executives').update(updates).eq('id', id)
+    : await sb.from('executives').insert([{ ...updates, order_index: executiveRecords.length + 1 }]);
+  if (result.error) { alert(`Portfolio could not be saved: ${result.error.message}`); return; }
+  closeModal('exec-modal');
+  loadExecutives();
+}
+
+async function archiveExecutive(id) {
+  if (!confirm('Archive this portfolio holder? The record will remain in the dashboard history.')) return;
+  const { error } = await sb.from('executives').update({
+    is_active: false, term_end: new Date().toISOString().slice(0, 10)
+  }).eq('id', id);
+  if (error) { alert(`Portfolio holder could not be archived: ${error.message}`); return; }
+  loadExecutives();
+}
+
+let lecturerRecords = [];
+
+async function loadLecturers() {
+  const grid = document.getElementById('lecturers-list');
+  const { data, error } = await sb.from('lecturers').select('*').order('order_index');
+  if (error) {
+    grid.innerHTML = `<div class="col-span-full text-center py-12 text-red-500 text-sm">Could not load lecturers: ${esc(error.message)}. Run lecturers-migration.sql in the Supabase SQL Editor to set up lecturer profiles.</div>`;
+    return;
+  }
+  lecturerRecords = data || [];
+  if (!lecturerRecords.length) {
+    grid.innerHTML = '<div class="col-span-full text-center py-12 text-gray-400 text-sm">No lecturer profiles yet. Add a lecturer to publish their profile.</div>';
+    return;
+  }
+  grid.innerHTML = lecturerRecords.map(lecturer => `
+    <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+      <div class="h-56 overflow-hidden bg-gradient-to-br from-forest-700 to-forest-900 flex items-center justify-center">
+        ${lecturer.photo_url
+          ? `<img src="${esc(lecturer.photo_url)}" alt="${esc(lecturer.full_name)}" class="w-full h-full object-cover object-center">`
+          : '<div class="text-6xl" aria-hidden="true">👩‍🏫</div>'}
+      </div>
+      <div class="p-4">
+        <h2 class="font-extrabold text-forest-900 text-sm">${esc(lecturer.full_name)}</h2>
+        <p class="text-forest-700 text-xs font-semibold mt-1">${esc(lecturer.academic_title)}</p>
+        <p class="text-gold-600 text-[10px] font-bold uppercase mt-2">${esc(({dean:'Dean',hod:'Head of Department (HOD)',patron:'Department Patron',lecturer:'Lecturer',staff:'Department Staff'})[lecturer.staff_role] || 'Lecturer')}</p>
+        <p class="text-gray-500 text-xs mt-2">${esc(lecturer.specialization || 'Department of Geography and Regional Planning')}</p>
+        <p class="mt-2 text-[10px] font-bold uppercase ${lecturer.is_active ? 'text-green-600' : 'text-gray-400'}">${lecturer.is_active ? 'Published' : 'Hidden'}</p>
+        <button onclick="openLecturerModal('${lecturer.id}')" class="mt-3 w-full text-xs font-bold text-forest-700 border border-forest-200 py-1.5 rounded-lg hover:bg-forest-50">Edit profile</button>
+        ${lecturer.is_active ? `<button onclick="archiveLecturer('${lecturer.id}')" class="mt-2 w-full text-xs font-bold text-red-500 border border-red-100 py-1.5 rounded-lg hover:bg-red-50">Hide from public page</button>` : ''}
+      </div>
+    </article>`).join('');
+}
+
+function openLecturerModal(id) {
+  const lecturer = id ? lecturerRecords.find(record => record.id === id) : null;
+  document.getElementById('lecturer-modal-title').textContent = lecturer ? 'Edit Department Profile' : 'Add Department Profile';
+  document.getElementById('lecturer-id').value = lecturer?.id || '';
+  document.getElementById('lecturer-name').value = lecturer?.full_name || '';
+  document.getElementById('lecturer-title').value = lecturer?.academic_title || '';
+  document.getElementById('lecturer-role').value = lecturer?.staff_role || 'lecturer';
+  document.getElementById('lecturer-specialization').value = lecturer?.specialization || '';
+  document.getElementById('lecturer-photo').value = '';
+  document.getElementById('lecturer-bio').value = lecturer?.bio || '';
+  document.getElementById('lecturer-email').value = lecturer?.contact_email || '';
+  document.getElementById('lecturer-order').value = lecturer?.order_index || lecturerRecords.length + 1;
+  document.getElementById('lecturer-active').checked = lecturer?.is_active !== false;
+  openModal('lecturer-modal');
+}
+
+async function saveLecturer() {
+  const id = document.getElementById('lecturer-id').value;
+  const full_name = document.getElementById('lecturer-name').value.trim();
+  const academic_title = document.getElementById('lecturer-title').value.trim();
+  const staff_role = document.getElementById('lecturer-role').value;
+  const specialization = document.getElementById('lecturer-specialization').value.trim();
+  const bio = document.getElementById('lecturer-bio').value.trim();
+  const contact_email = document.getElementById('lecturer-email').value.trim();
+  const order_index = Math.max(1, parseInt(document.getElementById('lecturer-order').value, 10) || lecturerRecords.length + 1);
+  const is_active = document.getElementById('lecturer-active').checked;
+  const file = document.getElementById('lecturer-photo').files[0];
+
+  if (!full_name || !academic_title) {
+    alert('Name and academic title are required.');
+    return;
+  }
+
+  const updates = { full_name, academic_title, staff_role, specialization, bio, contact_email, order_index, is_active };
+  if (file) {
+    if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
+      alert('Choose an image under 5 MB.');
+      return;
+    }
+    const extension = file.name.split('.').pop().replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'jpg';
+    const path = `lecturer_${crypto.randomUUID()}.${extension}`;
+    const { error: uploadError } = await sb.storage.from('lecturer-photos').upload(path, file);
+    if (uploadError) {
+      console.error('Lecturer photo upload failed:', uploadError.message);
+      alert(`Lecturer photo upload failed: ${uploadError.message}\n\nCheck that the "lecturer-photos" bucket and its policies from schema.sql have been applied.`);
+      return;
+    }
+    const { data: { publicUrl } } = sb.storage.from('lecturer-photos').getPublicUrl(path);
+    updates.photo_url = publicUrl;
+  }
+
+  const result = id
+    ? await sb.from('lecturers').update(updates).eq('id', id)
+    : await sb.from('lecturers').insert([{ ...updates, order_index }]);
+  if (result.error) {
+    const missingRoleMigration = result.error.message.includes('column lecturers.staff_role does not exist');
+    alert(missingRoleMigration
+      ? 'Department profile could not be saved. Run lecturers-migration.sql in the Supabase SQL Editor to enable department roles, then try again.'
+      : `Department profile could not be saved: ${result.error.message}`);
+    return;
+  }
+  closeModal('lecturer-modal');
+  loadLecturers();
+}
+
+async function archiveLecturer(id) {
+  if (!confirm('Hide this lecturer from the public page? The profile will remain in the admin list.')) return;
+  const { error } = await sb.from('lecturers').update({ is_active: false }).eq('id', id);
+  if (error) {
+    alert(`Lecturer could not be hidden: ${error.message}`);
+    return;
+  }
+  loadLecturers();
+}
+
+// ── ANNOUNCEMENTS ─────────────────────────────────────────────────────────────
+let announcementRecords = [];
+
+async function loadAnnouncementsAdmin() {
+  const list = document.getElementById('announcements-admin-list');
+  const { data, error } = await sb.from('announcements').select('*').order('created_at', { ascending: false });
+  if (error) {
+    list.innerHTML = `<div class="px-6 py-12 text-center text-red-500 text-sm">Could not load announcements: ${esc(error.message)}. Apply the announcements table setup in schema.sql.</div>`;
+    return;
+  }
+  announcementRecords = data || [];
+  if (!announcementRecords.length) {
+    list.innerHTML = '<div class="px-6 py-12 text-center text-gray-400 text-sm">No announcements yet. Create a draft or publish an update.</div>';
+    return;
+  }
+  list.innerHTML = announcementRecords.map(item => `
+    <article class="px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="min-w-0">
+        <h2 class="font-bold text-forest-900">${esc(item.title)}</h2>
+        <p class="mt-1 text-xs text-gray-500">${esc(item.category)} · ${esc(item.status)}${item.published_at ? ` · ${new Date(item.published_at).toLocaleDateString()}` : ''}</p>
+        <p class="mt-2 text-sm text-gray-500">${esc(item.summary || '')}</p>
+      </div>
+      <div class="flex gap-4 shrink-0">
+        <button onclick="openAnnouncementModal('${item.id}')" class="text-xs font-bold text-forest-700 hover:underline">Edit</button>
+        <button onclick="deleteAnnouncement('${item.id}')" class="text-xs font-bold text-red-500 hover:underline">Delete</button>
+      </div>
+    </article>`).join('');
+}
+
+function openAnnouncementModal(id) {
+  const item = id ? announcementRecords.find(record => record.id === id) : null;
+  document.getElementById('announcement-modal-title').textContent = item ? 'Edit Announcement' : 'New Announcement';
+  document.getElementById('announcement-id').value = item?.id || '';
+  document.getElementById('announcement-title').value = item?.title || '';
+  document.getElementById('announcement-summary').value = item?.summary || '';
+  document.getElementById('announcement-content').value = item?.content || '';
+  document.getElementById('announcement-category').value = item?.category || 'announcement';
+  document.getElementById('announcement-image').value = item?.featured_image_url || '';
+  document.getElementById('announcement-status').value = item?.status || 'draft';
+  openModal('announcement-modal');
+}
+
+function announcementSlug(title, id) {
+  const base = title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 100) || 'announcement';
+  return `${base}-${id ? id.slice(0, 8) : Date.now()}`;
+}
+
+async function saveAnnouncement() {
+  const id = document.getElementById('announcement-id').value;
+  const title = document.getElementById('announcement-title').value.trim();
+  const content = document.getElementById('announcement-content').value.trim();
+  const status = document.getElementById('announcement-status').value;
+  if (!title || !content) { alert('Announcement title and content are required.'); return; }
+
+  const current = id ? announcementRecords.find(item => item.id === id) : null;
+  const { data: { user } } = await sb.auth.getUser();
+  const record = {
+    title,
+    slug: announcementSlug(title, id),
+    summary: document.getElementById('announcement-summary').value.trim() || null,
+    content,
+    category: document.getElementById('announcement-category').value.trim() || 'announcement',
+    featured_image_url: document.getElementById('announcement-image').value.trim() || null,
+    author_name: user?.email || 'GEOSOC Admin',
+    status,
+    published_at: status === 'published' ? (current?.published_at || new Date().toISOString()) : current?.published_at || null,
+    updated_at: new Date().toISOString()
+  };
+  const result = id
+    ? await sb.from('announcements').update(record).eq('id', id)
+    : await sb.from('announcements').insert([record]);
+  if (result.error) { alert(`Announcement could not be saved: ${result.error.message}`); return; }
+  closeModal('announcement-modal');
+  loadAnnouncementsAdmin();
+}
+
+async function deleteAnnouncement(id) {
+  if (!confirm('Permanently delete this announcement?')) return;
+  const { error } = await sb.from('announcements').delete().eq('id', id);
+  if (error) { alert(`Announcement could not be deleted: ${error.message}`); return; }
+  loadAnnouncementsAdmin();
+}
+
+// ── ADMIN USER ACCESS ─────────────────────────────────────────────────────────
+const ADMIN_ROLES = [
+  ['main_admin', 'Main Administrator'],
+  ['content_admin', 'Content Administrator'],
+  ['portfolio_manager', 'Portfolio Manager'],
+  ['committee_coordinator', 'Committee Coordinator'],
+  ['read_only', 'Read-only Administrator']
+];
+
+async function loadAdminUsers() {
+  const list = document.getElementById('admin-users-list');
+  const { data, error } = await sb.from('admin_users').select('user_id,email,role').order('created_at');
+  if (error) {
+    list.innerHTML = `<div class="px-6 py-12 text-center text-red-500 text-sm">Administrator roles could not be loaded: ${esc(error.message)}</div>`;
+    return;
+  }
+  if (!data.length) {
+    list.innerHTML = '<div class="px-6 py-12 text-center text-gray-400 text-sm">No administrator accounts are configured.</div>';
+    return;
+  }
+  list.innerHTML = data.map(account => `
+    <div class="px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="font-bold text-sm text-forest-900">${esc(account.email)}${account.user_id === currentAdmin?.id ? ' (you)' : ''}</div>
+        <div class="text-xs text-gray-400 break-all">${esc(account.user_id)}</div>
+      </div>
+      <div class="flex gap-3 items-center">
+        <select class="form-input max-w-xs" onchange="setAdminRole('${account.user_id}',this.value)" ${account.user_id === currentAdmin?.id ? 'disabled title="You cannot change your own role."' : ''}>
+          ${ADMIN_ROLES.map(([role, label]) => `<option value="${role}" ${account.role === role ? 'selected' : ''}>${label}</option>`).join('')}
+        </select>
+        ${account.user_id === currentAdmin?.id ? '' : `<button onclick="revokeAdminAccess('${account.user_id}')" class="text-xs font-bold text-red-500 hover:underline">Revoke</button>`}
+      </div>
+    </div>`).join('');
+}
+
+async function grantAdminAccess() {
+  const userId = document.getElementById('admin-user-id').value.trim();
+  const email = document.getElementById('admin-user-email').value.trim();
+  const role = document.getElementById('admin-user-role').value;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) {
+    alert('Enter the UUID of an existing Supabase Auth user.');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Enter a valid account email.');
+    return;
+  }
+  const { error } = await sb.from('admin_users').insert([{ user_id: userId, email, role }]);
+  if (error) { alert(`Access could not be granted: ${error.message}`); return; }
+  document.getElementById('admin-user-id').value = '';
+  document.getElementById('admin-user-email').value = '';
+  loadAdminUsers();
+}
+
+async function setAdminRole(userId, role) {
+  if (!ADMIN_ROLES.some(([allowed]) => allowed === role)) {
+    alert('Select a valid administrator role.');
+    loadAdminUsers();
+    return;
+  }
+  if (userId === currentAdmin?.id) {
+    alert('You cannot change your own administrator role.');
+    loadAdminUsers();
+    return;
+  }
+  const { error } = await sb.from('admin_users').update({ role }).eq('user_id', userId);
+  if (error) { alert(`Administrator role could not be changed: ${error.message}`); }
+  loadAdminUsers();
+}
+
+async function revokeAdminAccess(userId) {
+  if (userId === currentAdmin?.id) { alert('You cannot revoke your own access.'); return; }
+  if (!confirm('Revoke this person’s administrator access? Their Supabase Auth account will not be deleted.')) return;
+  const { error } = await sb.from('admin_users').delete().eq('user_id', userId);
+  if (error) { alert(`Administrator access could not be revoked: ${error.message}`); return; }
+  loadAdminUsers();
+}
+
+// ── SETTINGS ───────────────────────────────────────────────────────────────────
+async function changePassword() {
+  const pwd1 = document.getElementById('new-pwd').value;
+  const pwd2 = document.getElementById('confirm-pwd').value;
+  const msg  = document.getElementById('pwd-msg');
+
+  if (pwd1 !== pwd2)       { showPwdMsg('Passwords do not match.', false); return; }
+  if (pwd1.length < 8)     { showPwdMsg('Password must be at least 8 characters.', false); return; }
+
+  const { error } = await sb.auth.updateUser({ password: pwd1 });
+  showPwdMsg(error ? error.message : 'Password updated successfully!', !error);
+  if (!error) { document.getElementById('new-pwd').value = ''; document.getElementById('confirm-pwd').value = ''; }
+}
+
+function showPwdMsg(text, success) {
+  const el = document.getElementById('pwd-msg');
+  el.textContent = text;
+  el.className = `text-xs font-semibold rounded-lg p-3 ${success ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`;
+  el.classList.remove('hidden');
+}
+
+// ── MODALS ─────────────────────────────────────────────────────────────────────
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+});
+
+// ── UTILS ──────────────────────────────────────────────────────────────────────
+function esc(str) {
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>

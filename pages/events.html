@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554' },
+          gold: { 100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207' },
+          sage: '#64748b', cream: '#f8fafc',
+        },
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+      }}
+    }
+  </script>
+  <style>
+    body { font-family:'Inter',sans-serif; }
+    html { overflow-x:hidden; }
+    body { overflow-x:hidden; }
+    #navbar { transition: background .3s ease, box-shadow .3s ease; }
+    #navbar.scrolled { background:rgba(23,37,84,.97)!important; box-shadow:0 1px 30px rgba(0,0,0,.4); backdrop-filter:blur(12px); }
+    .nav-link { position:relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:#eab308; transition:width .25s ease; }
+    .nav-link:hover::after { width:100%; }
+    #mobile-menu { display:none; }
+    #mobile-menu.open { display:block; }
+    .hero-bg { background-color:#172554; background-image:radial-gradient(ellipse at 20% 60%,rgba(234,179,8,.12) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(100,116,139,.18) 0%,transparent 50%); }
+    .topo { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cellipse cx='100' cy='100' rx='90' ry='70' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='70' ry='52' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='50' ry='36' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3C/svg%3E"); }
+    .card-lift { transition:transform .3s ease, box-shadow .3s ease; }
+    .card-lift:hover { transform:translateY(-4px); box-shadow:0 20px 40px rgba(0,0,0,.09); }
+    .filter-btn { transition:all .2s ease; }
+    .filter-btn.active { background:#172554; color:#fff; }
+    .event-card { transition:all .25s ease; }
+    .event-card.hidden { display:none; }
+  </style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background:transparent">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/30 group-hover:bg-gold-400 transition-colors"><span class="text-white font-black text-xs">GS</span></div>
+        <div class="leading-none"><div class="text-white font-extrabold text-base tracking-tight">GEOSOC</div><div class="text-gold-300 text-[10px] font-semibold tracking-widest">UCC</div></div>
+      </a>
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Home</a>
+        <a href="about.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
+        <a href="news.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">News</a>
+        <a href="events.html" class="nav-link text-white text-sm font-medium">Events</a>
+        <a href="academics.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Academic Hub</a>
+        <a href="member-portal.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Member Portal</a>
+        <a href="elections.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Elections</a>
+        <a href="resources.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Resources</a>
+        <a href="committees.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Committees</a>
+        <a href="portfolios.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Portfolios</a>
+        <a href="gallery.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Gallery</a>
+        <a href="contact.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="contact.html#join" class="hidden lg:block bg-gold-500 hover:bg-gold-400 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md transition-all">Join Us</a>
+        <button id="menu-btn" class="lg:hidden p-2 text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="bg-forest-900/98 backdrop-blur-md border-t border-white/10">
+      <div class="px-6 py-5 flex flex-col gap-1">
+        <a href="index.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Home</a>
+        <a href="student-hub.html" class="text-gold-300 font-bold text-sm py-3 border-b border-white/10">Student Hub</a>
+        <a href="about.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">About</a>
+        <a href="news.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">News</a>
+        <a href="events.html" class="text-white font-medium text-sm py-3 border-b border-white/10">Events</a>
+        <a href="academics.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Academic Hub</a>
+        <a href="member-portal.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Member Portal</a>
+        <a href="elections.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Elections</a>
+        <a href="resources.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Resources</a>
+        <a href="committees.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Committees</a>
+        <a href="portfolios.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Department Portfolios</a>
+        <a href="gallery.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Gallery</a>
+        <a href="contact.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Contact</a>
+        <a href="contact.html#join" class="mt-3 bg-gold-500 text-white font-bold text-sm py-3 rounded-xl text-center">Join Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="hero-bg topo pt-36 pb-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <p class="text-gold-400 text-xs font-bold uppercase tracking-[0.22em] mb-3">Calendar</p>
+      <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight mb-5">Events</h1>
+      <p class="text-white/60 text-base md:text-lg max-w-xl font-light leading-relaxed">
+        From field trips to symposia — everything happening in and around GEOSOC UCC.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center gap-2 text-xs text-gray-400">
+      <a href="index.html" class="hover:text-forest-700 transition-colors">Home</a><span>›</span>
+      <span class="text-gray-600 font-medium">Events</span>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <section class="bg-white py-8 sticky top-[65px] z-40 border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center gap-3">
+      <span class="text-xs font-bold text-gray-400 uppercase tracking-wider mr-2">Filter:</span>
+      <button class="filter-btn active text-xs font-bold px-4 py-2 rounded-full border border-gray-200 bg-forest-900 text-white" data-filter="all">All Events</button>
+      <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:bg-forest-900 hover:text-white hover:border-forest-900" data-filter="upcoming">Upcoming</button>
+      <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:bg-forest-900 hover:text-white hover:border-forest-900" data-filter="field-trip">Field Trips</button>
+      <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:bg-forest-900 hover:text-white hover:border-forest-900" data-filter="workshop">Workshops</button>
+      <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:bg-forest-900 hover:text-white hover:border-forest-900" data-filter="annual">Annual</button>
+      <button class="filter-btn text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-600 hover:bg-forest-900 hover:text-white hover:border-forest-900" data-filter="past">Past</button>
+    </div>
+  </section>
+
+  <!-- FEATURED EVENT -->
+  <section class="bg-forest-900 py-14" id="featured" hidden>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row gap-10 items-center">
+        <div class="md:w-1/2">
+          <div class="inline-flex items-center gap-2 bg-gold-500/20 border border-gold-500/30 rounded-full px-3 py-1.5 mb-5">
+            <div class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></div>
+            <span class="text-gold-300 text-xs font-bold uppercase tracking-wider">Featured Event</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl font-black text-white mb-4 leading-tight">Geography Week 2026</h2>
+          <p class="text-white/60 text-sm leading-relaxed mb-6">Our flagship annual event — five days of quizzes, guest lectures, poster exhibitions, environmental walks, and the celebrated Geography Night. Open to all UCC students.</p>
+          <div class="flex flex-wrap gap-4 text-sm text-white/60 mb-7">
+            <div class="flex items-center gap-2"><svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>5 – 9 November 2026</div>
+            <div class="flex items-center gap-2"><svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>UCC Main Campus</div>
+          </div>
+          <a href="contact.html#join" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-white font-bold text-sm px-6 py-3 rounded-full transition-all">Register Interest</a>
+        </div>
+        <div class="md:w-1/2 bg-forest-800/50 rounded-2xl h-56 flex items-center justify-center border border-white/10">
+          <div class="text-center text-white/30">
+            <div class="text-5xl mb-3">🗓️</div>
+            <div class="text-sm font-medium">Event poster / banner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events-member-access" class="bg-white py-8 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 grid gap-6 md:grid-cols-[1fr_20rem] md:items-center">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Event registration</p>
+        <h2 class="mt-1 text-xl font-black text-forest-900">RSVP with a verified email</h2>
+        <p class="mt-2 text-sm text-gray-500">Sign in to reserve a place or join the waitlist. If a confirmed attendee cancels, the next person is promoted automatically.</p>
+      </div>
+      <div id="events-auth-state" aria-live="polite">
+        <form id="events-login-form" class="space-y-3">
+          <label for="events-email" class="block text-xs font-bold uppercase tracking-wider text-gray-500">Email address</label>
+          <input id="events-email" name="email" type="email" autocomplete="email" required class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm" placeholder="you@ucc.edu.gh">
+          <button type="submit" class="w-full rounded-xl bg-forest-900 px-4 py-3 text-sm font-bold text-white">Email me a sign-in link</button>
+          <p id="events-auth-message" class="hidden text-sm" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS GRID -->
+  <section class="py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-6" id="events-grid">
+
+        <!-- Upcoming events -->
+        <div class="event-card card-lift bg-white rounded-2xl overflow-hidden shadow-sm" data-category="upcoming field-trip">
+          <div class="h-1.5 bg-gold-500"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="bg-forest-900 text-white rounded-xl w-14 shrink-0 py-2.5 text-center">
+                <div class="text-2xl font-black leading-none">15</div>
+                <div class="text-[10px] font-semibold text-white/50 uppercase tracking-wider mt-0.5">Oct</div>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-gold-600 uppercase tracking-widest">Field Trip</span>
+                <h3 class="font-extrabold text-forest-900 text-base leading-snug mt-0.5">Kakum National Park Excursion</h3>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Guided study through the Kakum rainforest canopy — ecosystem mapping and biodiversity analysis.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+              <span class="inline-block bg-green-50 text-green-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Upcoming</span>
+              <span class="text-xs text-gray-400 flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>Cape Coast</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card card-lift bg-white rounded-2xl overflow-hidden shadow-sm" data-category="upcoming workshop">
+          <div class="h-1.5 bg-forest-600"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="bg-forest-900 text-white rounded-xl w-14 shrink-0 py-2.5 text-center">
+                <div class="text-2xl font-black leading-none">22</div>
+                <div class="text-[10px] font-semibold text-white/50 uppercase tracking-wider mt-0.5">Oct</div>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-forest-600 uppercase tracking-widest">Workshop</span>
+                <h3 class="font-extrabold text-forest-900 text-base leading-snug mt-0.5">GIS & Remote Sensing Workshop</h3>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Hands-on ArcGIS and QGIS training for spatial data analysis. Beginner-friendly with certificates.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+              <span class="inline-block bg-green-50 text-green-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Upcoming</span>
+              <span class="text-xs text-gray-400 flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>GIS Lab, UCC</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card card-lift bg-white rounded-2xl overflow-hidden shadow-sm" data-category="upcoming annual">
+          <div class="h-1.5 bg-sage"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="bg-forest-900 text-white rounded-xl w-14 shrink-0 py-2.5 text-center">
+                <div class="text-2xl font-black leading-none">05</div>
+                <div class="text-[10px] font-semibold text-white/50 uppercase tracking-wider mt-0.5">Nov</div>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-sage uppercase tracking-widest">Annual</span>
+                <h3 class="font-extrabold text-forest-900 text-base leading-snug mt-0.5">Geography Week 2026</h3>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Five days of quizzes, exhibitions, guest lectures, environmental walks, and Geography Night.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+              <span class="inline-block bg-green-50 text-green-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Upcoming</span>
+              <span class="text-xs text-gray-400 flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>UCC Campus</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Past events -->
+        <div class="event-card card-lift bg-white rounded-2xl overflow-hidden shadow-sm opacity-75" data-category="past field-trip">
+          <div class="h-1.5 bg-gray-300"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="bg-gray-200 text-gray-600 rounded-xl w-14 shrink-0 py-2.5 text-center">
+                <div class="text-2xl font-black leading-none">14</div>
+                <div class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mt-0.5">Mar</div>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Field Trip</span>
+                <h3 class="font-extrabold text-gray-700 text-base leading-snug mt-0.5">Volta Basin Field Study</h3>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Two-day study along the Volta River basin examining hydrological processes and land-use change.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+              <span class="inline-block bg-gray-100 text-gray-500 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Past</span>
+              <span class="text-xs text-gray-400">March 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card card-lift bg-white rounded-2xl overflow-hidden shadow-sm opacity-75" data-category="past workshop">
+          <div class="h-1.5 bg-gray-300"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="bg-gray-200 text-gray-600 rounded-xl w-14 shrink-0 py-2.5 text-center">
+                <div class="text-2xl font-black leading-none">28</div>
+                <div class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mt-0.5">Jan</div>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Workshop</span>
+                <h3 class="font-extrabold text-gray-700 text-base leading-snug mt-0.5">Research Methods Bootcamp</h3>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Intensive one-day session covering qualitative and quantitative research methods for final-year students.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+              <span class="inline-block bg-gray-100 text-gray-500 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Past</span>
+              <span class="text-xs text-gray-400">January 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card card-lift bg-white rounded-2xl overflow-hidden shadow-sm opacity-75" data-category="past annual">
+          <div class="h-1.5 bg-gray-300"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="bg-gray-200 text-gray-600 rounded-xl w-14 shrink-0 py-2.5 text-center">
+                <div class="text-2xl font-black leading-none">10</div>
+                <div class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mt-0.5">Nov</div>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Annual</span>
+                <h3 class="font-extrabold text-gray-700 text-base leading-snug mt-0.5">Geography Week 2025</h3>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Last year's edition — a week of academic competitions, cultural night, and the keynote address by Prof. Asante.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+              <span class="inline-block bg-gray-100 text-gray-500 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Past</span>
+              <span class="text-xs text-gray-400">November 2025</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-950 text-white py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center"><span class="text-white font-black text-xs">GS</span></div><span class="text-sm font-bold">GEOSOC UCC</span></div>
+      <p class="text-gray-500 text-xs">© 2026 GEOSOC UCC. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="about.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">About</a>
+        <a href="committees.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Committees</a>
+        <a href="portfolios.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Portfolios</a>
+        <a href="contact.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.querySelector('path').setAttribute('d', open ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16');
+    });
+
+    // Filter logic
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const eventCards = document.querySelectorAll('.event-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        eventCards.forEach(card => {
+          const cats = card.dataset.category || '';
+          card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/event-registration.js"></script>
+<script src="../js/events.js"></script>
+</body>
+</html>

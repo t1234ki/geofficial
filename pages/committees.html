@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Committees — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554'},
+          gold:{100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207'},
+          sage:'#64748b',cream:'#f8fafc',
+        },
+        fontFamily:{sans:['Inter','system-ui','sans-serif']},
+      }}
+    }
+  </script>
+  <style>
+    body{font-family:'Inter',sans-serif;}
+    html{overflow-x:hidden;}
+    body{overflow-x:hidden;}
+    #navbar{transition:background .3s ease,box-shadow .3s ease;}
+    #navbar.scrolled{background:rgba(23,37,84,.97)!important;box-shadow:0 1px 30px rgba(0,0,0,.4);backdrop-filter:blur(12px);}
+    .nav-link{position:relative;}
+    .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:#eab308;transition:width .25s ease;}
+    .nav-link:hover::after{width:100%;}
+    #mobile-menu{display:none;}
+    #mobile-menu.open{display:block;}
+    .hero-bg{background-color:#172554;background-image:radial-gradient(ellipse at 20% 60%,rgba(234,179,8,.12) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(100,116,139,.18) 0%,transparent 50%);}
+    .topo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cellipse cx='100' cy='100' rx='90' ry='70' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='50' ry='36' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3C/svg%3E");}
+    .card-lift{transition:transform .3s ease,box-shadow .3s ease;}
+    .card-lift:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.1);}
+  </style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background:transparent">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/30 group-hover:bg-gold-400 transition-colors"><span class="text-white font-black text-xs">GS</span></div>
+        <div class="leading-none"><div class="text-white font-extrabold text-base tracking-tight">GEOSOC</div><div class="text-gold-300 text-[10px] font-semibold tracking-widest">UCC</div></div>
+      </a>
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Home</a>
+        <a href="about.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
+        <a href="news.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">News</a>
+        <a href="events.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Events</a>
+        <a href="elections.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Elections</a>
+        <a href="resources.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Resources</a>
+        <a href="committees.html" class="nav-link text-white text-sm font-medium">Committees</a>
+        <a href="portfolios.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Portfolios</a>
+        <a href="gallery.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Gallery</a>
+        <a href="contact.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="contact.html#join" class="hidden lg:block bg-gold-500 hover:bg-gold-400 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md transition-all">Join Us</a>
+        <button id="menu-btn" class="lg:hidden p-2 text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="bg-forest-900/98 backdrop-blur-md border-t border-white/10">
+      <div class="px-6 py-5 flex flex-col gap-1">
+        <a href="index.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Home</a>
+        <a href="student-hub.html" class="text-gold-300 font-bold text-sm py-3 border-b border-white/10">Student Hub</a>
+        <a href="about.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">About</a>
+        <a href="news.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">News</a>
+        <a href="events.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Events</a>
+        <a href="elections.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Elections</a>
+        <a href="resources.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Resources</a>
+        <a href="committees.html" class="text-white font-medium text-sm py-3 border-b border-white/10">Committees</a>
+        <a href="portfolios.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Department Portfolios</a>
+        <a href="gallery.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Gallery</a>
+        <a href="contact.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Contact</a>
+        <a href="contact.html#join" class="mt-3 bg-gold-500 text-white font-bold text-sm py-3 rounded-xl text-center">Join Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-bg topo pt-36 pb-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <p class="text-gold-400 text-xs font-bold uppercase tracking-[0.22em] mb-3">Structure</p>
+      <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight mb-5">Our Committees</h1>
+      <p class="text-white/60 text-base md:text-lg max-w-xl font-light leading-relaxed">Eight dedicated committees that power every aspect of GEOSOC — from academics to welfare.</p>
+    </div>
+  </section>
+
+  <div class="bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center gap-2 text-xs text-gray-400">
+      <a href="index.html" class="hover:text-forest-700 transition-colors">Home</a><span>›</span>
+      <span class="text-gray-600 font-medium">Committees</span>
+    </div>
+  </div>
+
+  <section class="py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-3">How We're Organised</p>
+        <h2 class="text-3xl md:text-4xl font-black text-forest-900 tracking-tight mb-4">8 Committees, One GEOSOC</h2>
+        <p class="text-gray-400 text-sm max-w-lg mx-auto">Each committee is led by elected student representatives and operates with its own mandate, goals, and budget.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="card-lift bg-white rounded-2xl overflow-hidden shadow-sm">
+          <div class="h-2 bg-gold-500"></div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-gold-100 rounded-2xl flex items-center justify-center mb-4 text-2xl">📚</div>
+            <h3 class="font-extrabold text-forest-900 text-base mb-2">Academic Committee</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Organises seminars, study groups, past-question libraries, and academic support for all members.</p>
+            <div class="text-[10px] font-bold text-gold-600 uppercase tracking-wider">Chairperson: TBA</div>
+          </div>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl overflow-hidden shadow-sm">
+          <div class="h-2 bg-forest-600"></div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-forest-50 rounded-2xl flex items-center justify-center mb-4 text-2xl">🗺️</div>
+            <h3 class="font-extrabold text-forest-900 text-base mb-2">Field & Research Committee</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Plans and coordinates all fieldwork, excursions, and on-the-ground research activities.</p>
+            <div class="text-[10px] font-bold text-forest-600 uppercase tracking-wider">Chairperson: TBA</div>
+          </div>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl overflow-hidden shadow-sm">
+          <div class="h-2 bg-blue-500"></div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center mb-4 text-2xl">💻</div>
+            <h3 class="font-extrabold text-forest-900 text-base mb-2">ICT & Media Committee</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Manages GEOSOC's digital presence, website, social media, and GIS training initiatives.</p>
+            <div class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Chairperson: TBA</div>
+          </div>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl overflow-hidden shadow-sm">
+          <div class="h-2 bg-green-500"></div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center mb-4 text-2xl">🌱</div>
+            <h3 class="font-extrabold text-forest-900 text-base mb-2">Environment Committee</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Leads environmental awareness campaigns, tree-planting drives, and sustainability projects.</p>
+            <div class="text-[10px] font-bold text-green-600 uppercase tracking-wider">Chairperson: TBA</div>
+          </div>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl overflow-hidden shadow-sm">
+          <div class="h-2 bg-purple-500"></div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center mb-4 text-2xl">🎉</div>
+            <h3 class="font-extrabold text-forest-900 text-base mb-2">Events & Entertainment</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Handles all event logistics, Geography Night, freshers orientation, and social programmes.</p>
+            <div class="text-[10px] font-bold text-purple-600 uppercase tracking-wider">Chairperson: TBA</div>
+          </div>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl overflow-hidden shadow-sm">
+          <div class="h-2 bg-pink-500"></div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-pink-50 rounded-2xl flex items-center justify-center mb-4 text-2xl">🤝</div>
+            <h3 class="font-extrabold text-forest-900 text-base mb-2">Welfare Committee</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Supports the physical, mental, and social wellbeing of all GEOSOC members.</p>
+            <div class="text-[10px] font-bold text-pink-600 uppercase tracking-wider">Chairperson: TBA</div>
+          </div>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl overflow-hidden shadow-sm">
+          <div class="h-2 bg-orange-500"></div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center mb-4 text-2xl">💰</div>
+            <h3 class="font-extrabold text-forest-900 text-base mb-2">Finance Committee</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Oversees dues collection, budgets, fundraising, and financial transparency of the society.</p>
+            <div class="text-[10px] font-bold text-orange-600 uppercase tracking-wider">Chairperson: TBA</div>
+          </div>
+        </div>
+
+        <div class="card-lift bg-white rounded-2xl overflow-hidden shadow-sm">
+          <div class="h-2 bg-sage"></div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-teal-50 rounded-2xl flex items-center justify-center mb-4 text-2xl">👩‍🎓</div>
+            <h3 class="font-extrabold text-forest-900 text-base mb-2">Women's Commission</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Champions gender equity, women in geography, mentorship, and empowerment programmes.</p>
+            <div class="text-[10px] font-bold text-teal-600 uppercase tracking-wider">Chairperson: TBA</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Apply CTA -->
+      <div class="mt-16 bg-forest-900 rounded-3xl p-10 text-center">
+        <h3 class="text-2xl font-black text-white mb-3">Want to Join a Committee?</h3>
+        <p class="text-white/60 text-sm max-w-md mx-auto mb-6">Committee membership is open to all GEOSOC members. Apply during the annual intake at the start of each semester.</p>
+        <a href="contact.html#join" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-white font-bold text-sm px-7 py-3.5 rounded-full transition-all">Apply Now</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-gray-950 text-white py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center"><span class="text-white font-black text-xs">GS</span></div><span class="text-sm font-bold">GEOSOC UCC</span></div>
+      <p class="text-gray-500 text-xs">© 2026 GEOSOC UCC. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="events.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Events</a>
+        <a href="resources.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Resources</a>
+        <a href="contact.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.querySelector('path').setAttribute('d', open ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16');
+    });
+  </script>
+</body>
+</html>

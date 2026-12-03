@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          forest: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554' },
+          gold: { 100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207' },
+          sage: '#64748b', cream: '#f8fafc',
+        },
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+      }}
+    }
+  </script>
+  <style>
+    body { font-family:'Inter',sans-serif; }
+    html { overflow-x:hidden; }
+    body { overflow-x:hidden; }
+    #navbar { transition: background .3s ease, box-shadow .3s ease; }
+    #navbar.scrolled { background:rgba(23,37,84,.97)!important; box-shadow:0 1px 30px rgba(0,0,0,.4); backdrop-filter:blur(12px); }
+    .nav-link { position:relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:#eab308; transition:width .25s ease; }
+    .nav-link:hover::after { width:100%; }
+    #mobile-menu { display:none; }
+    #mobile-menu.open { display:block; }
+    .card-lift { transition:transform .3s ease, box-shadow .3s ease; }
+    .card-lift:hover { transform:translateY(-5px); box-shadow:0 20px 40px rgba(0,0,0,.1); }
+    .hero-bg { background-color:#172554; background-image:radial-gradient(ellipse at 20% 60%, rgba(234,179,8,.12) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%, rgba(100,116,139,.18) 0%,transparent 50%); }
+    .topo { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cellipse cx='100' cy='100' rx='90' ry='70' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='70' ry='52' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='50' ry='36' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3Cellipse cx='100' cy='100' rx='30' ry='20' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1.5'/%3E%3C/svg%3E"); }
+    .avatar { background:linear-gradient(135deg,#2563eb,#172554); }
+  </style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background:transparent">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/30 group-hover:bg-gold-400 transition-colors">
+          <span class="text-white font-black text-xs tracking-tight">GS</span>
+        </div>
+        <div class="leading-none">
+          <div class="text-white font-extrabold text-base tracking-tight">GEOSOC</div>
+          <div class="text-gold-300 text-[10px] font-semibold tracking-widest">UCC</div>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="index.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Home</a>
+        <a href="about.html" class="nav-link text-white text-sm font-medium">About</a>
+        <a href="news.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">News</a>
+        <a href="events.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Events</a>
+        <a href="elections.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Elections</a>
+        <a href="resources.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Resources</a><a href="committees.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Committees</a><a href="portfolios.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Portfolios</a>
+        <a href="gallery.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Gallery</a>
+        <a href="contact.html" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="contact.html#join" class="hidden lg:block bg-gold-500 hover:bg-gold-400 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md transition-all">Join Us</a>
+        <button id="menu-btn" class="lg:hidden p-2 text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="bg-forest-900/98 backdrop-blur-md border-t border-white/10">
+      <div class="px-6 py-5 flex flex-col gap-1">
+        <a href="index.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Home</a>
+        <a href="student-hub.html" class="text-gold-300 font-bold text-sm py-3 border-b border-white/10">Student Hub</a>
+        <a href="about.html" class="text-white font-medium text-sm py-3 border-b border-white/10">About</a>
+        <a href="news.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">News</a>
+        <a href="events.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Events</a>
+        <a href="elections.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Elections</a>
+        <a href="resources.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Resources</a>
+        <a href="committees.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Committees</a>
+        <a href="portfolios.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Department Portfolios</a>
+        <a href="gallery.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Gallery</a>
+        <a href="contact.html" class="text-white/80 font-medium text-sm py-3 border-b border-white/10">Contact</a>
+        <a href="contact.html#join" class="mt-3 bg-gold-500 text-white font-bold text-sm py-3 rounded-xl text-center">Join Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="hero-bg topo pt-36 pb-20 relative overflow-hidden">
+    <div class="absolute right-10 top-16 w-72 h-72 rounded-full border border-white/[0.04] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <p class="text-gold-400 text-xs font-bold uppercase tracking-[0.22em] mb-3">Our Story</p>
+      <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight mb-5">About GEOSOC UCC</h1>
+      <p class="text-white/60 text-base md:text-lg max-w-xl font-light leading-relaxed">
+        The official student association of the Department of Geography and Regional Planning, UCC — guided by our motto: <span class="text-gold-400 font-semibold">"We Comprehend The Earth And Its Inhabitants."</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center gap-2 text-xs text-gray-400">
+      <a href="index.html" class="hover:text-forest-700 transition-colors">Home</a>
+      <span>›</span>
+      <span class="text-gray-600 font-medium">About</span>
+    </div>
+  </div>
+
+  <!-- ABOUT CONTENT -->
+  <section id="executives-section" class="bg-white py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <p class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-3">Who We Are</p>
+          <h2 class="text-3xl md:text-4xl font-black text-forest-900 tracking-tight mb-6">Rooted in Purpose, Growing in Impact</h2>
+          <p class="text-gray-500 leading-relaxed mb-5">
+            The University of Cape Coast Geographical Society (GEOSOC) is the official student association of the Department of Geography and Regional Planning at the University of Cape Coast (UCC).The society was established to unite students of geography, foster academic excellence, promote professional development, and inspire a deeper understanding of the relationship between people, places, and the environment.
+          </p>
+          <p class="text-gray-500 leading-relaxed mb-5">
+            GEOSOC has grown alongside the Department of Geography and Regional Planning, whose roots date back to 1962 when Geography was established as one of the University's pioneering academic disciplines. Over the years, the department evolved to meet changing national and global needs, expanding its focus to include regional planning and sustainable development.
+          </p>
+          <p class="text-gray-500 leading-relaxed mb-7">
+            Throughout its history, GEOSOC has served as a vibrant platform for learning, leadership, and service — organising field trips, seminars, workshops, public lectures, career development programmes, and community outreach that bridge classroom learning with practical experience.
+          </p>
+          <div class="inline-flex items-center gap-4 bg-forest-50 border border-forest-200 rounded-2xl px-5 py-4">
+            <div class="text-2xl">🌍</div>
+            <div>
+              <div class="text-xs text-forest-600 font-bold uppercase tracking-wider mb-0.5">Our Motto</div>
+              <div class="text-forest-900 font-extrabold text-sm leading-snug">"We Comprehend The Earth And Its Inhabitants"</div>
+            </div>
+          </div>
+        </div>
+        <!-- Visual block -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-forest-900 rounded-2xl h-48 flex items-end p-5">
+            <div>
+              <div class="text-3xl font-black text-gold-400 leading-none">1962</div>
+              <div class="text-white/50 text-xs mt-1">Dept. Est.</div>
+            </div>
+          </div>
+          <div class="bg-cream rounded-2xl h-48 border border-gray-200 flex items-end p-5">
+            <div>
+              <div id="about-stat-executives" class="text-3xl font-black text-forest-900 leading-none">—</div>
+              <div class="text-gray-400 text-xs mt-1">Current Portfolio Holders</div>
+            </div>
+          </div>
+          <div class="bg-gold-500 rounded-2xl h-48 flex items-end p-5">
+            <div>
+              <div id="about-stat-events" class="text-3xl font-black text-white leading-none">—</div>
+              <div class="text-white/70 text-xs mt-1">Events Listed</div>
+            </div>
+          </div>
+          <div class="bg-forest-700 rounded-2xl h-48 flex items-end p-5">
+            <div>
+              <div id="about-stat-resources" class="text-3xl font-black text-white leading-none">—</div>
+              <div class="text-white/60 text-xs mt-1">Academic Resources</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="bg-cream py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <p class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-3">What Drives Us Forward</p>
+        <h2 class="text-3xl md:text-4xl font-black text-forest-900 tracking-tight">Our Core Values</h2>
+        <p class="text-gray-400 text-sm mt-4 max-w-xl mx-auto">At the heart of GEOSOC-UCC is a shared curiosity about the world — its landscapes, people, and the forces that shape both.</p>
+      </div>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl p-7 text-center card-lift">
+          <div class="text-4xl mb-4">🌍</div>
+          <h3 class="font-extrabold text-forest-900 text-base mb-2">Exploration</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">We embrace curiosity and adventure in every aspect of geographical study.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-7 text-center card-lift"><div class="text-4xl mb-4">🤝</div>
+          <h3 class="font-extrabold text-forest-900 text-base mb-2">Community</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">We build strong bonds among students, faculty, and the wider geographic community.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-7 text-center card-lift">
+          <div class="text-4xl mb-4">📚</div>
+          <h3 class="font-extrabold text-forest-900 text-base mb-2">Excellence</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">We strive for the highest academic and professional standards in everything we do.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-7 text-center card-lift">
+          <div class="text-4xl mb-4">🌱</div>
+          <h3 class="font-extrabold text-forest-900 text-base mb-2">Sustainability</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">We champion environmental awareness and sustainable practices at every level.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEOSOC ANTHEM -->
+  <section class="bg-forest-900 py-24 relative overflow-hidden">
+    <div class="topo absolute inset-0 opacity-30"></div>
+    <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+      <p class="text-gold-400 text-xs font-bold uppercase tracking-[0.22em] mb-3">The GEOSOC Anthem</p>
+      <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight mb-12">Our Song, Our Identity</h2>
+      <div class="grid md:grid-cols-3 gap-6 text-left">
+
+        <!-- Verse 1 -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-7">
+          <div class="flex items-center gap-2 mb-5">
+            <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-white/60 text-xs font-black">1</div>
+            <span class="text-gold-400 text-xs font-bold uppercase tracking-widest">Verse 1</span>
+          </div>
+          <p class="text-white/75 text-sm leading-loose italic">
+            United under the colours of the blue, white and bright red<br>
+            We are the Geosoc Community, our minds are always ahead<br>
+            Exploring the Earth And Its Inhabitants with care<br>
+            Expanding our knowledge, our passion ever so rare
+          </p>
+        </div>
+
+        <!-- Chorus -->
+        <div class="bg-gold-500/10 border border-gold-500/30 rounded-2xl p-7">
+          <div class="flex items-center gap-2 mb-5">
+            <div class="w-6 h-6 rounded-full bg-gold-500/30 flex items-center justify-center">
+              <svg class="w-3 h-3 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
+            </div>
+            <span class="text-gold-400 text-xs font-bold uppercase tracking-widest">Chorus</span>
+          </div>
+          <p class="text-white text-sm leading-loose font-semibold italic">
+            GEOSOC, GEOSOC, we stand as one<br>
+            Exploring earth beneath the sun<br>
+            Geographical Society, our pride<br>
+            UCC, we walk with you side by side
+          </p>
+        </div>
+
+        <!-- Verse 2 -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-7">
+          <div class="flex items-center gap-2 mb-5">
+            <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-white/60 text-xs font-black">2</div>
+            <span class="text-gold-400 text-xs font-bold uppercase tracking-widest">Verse 2</span>
+          </div>
+          <p class="text-white/75 text-sm leading-loose italic">
+            Rivers, climates, people and place<br>
+            Together we explore time and space<br>
+            With knowledge as our guiding light<br>
+            GEOSOC stands strong, GEOSOC stands right
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section><!-- EXECUTIVES -->
+  <section class="bg-white py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <p class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-3">Leadership</p>
+        <h2 class="text-3xl md:text-4xl font-black text-forest-900 tracking-tight mb-4">Meet the Executives</h2>
+        <p class="text-gray-400 text-sm max-w-lg mx-auto">The team steering GEOSOC UCC through the 2025/2026 academic year.</p>
+      </div>
+      <div id="executives-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+        <!-- Executive cards — update names/roles/photos as needed -->
+        <div class="card-lift bg-cream rounded-2xl overflow-hidden text-center">
+          <div class="avatar h-36 flex items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-3xl">👤</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-extrabold text-forest-900 text-base">President</h3>
+            <p class="text-gold-600 text-xs font-semibold mt-0.5">Full Name</p>
+            <p class="text-gray-400 text-xs mt-2">Level 400 · Geography</p>
+          </div>
+        </div>
+
+        <div class="card-lift bg-cream rounded-2xl overflow-hidden text-center">
+          <div class="avatar h-36 flex items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-3xl">👤</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-extrabold text-forest-900 text-base">Vice President</h3>
+            <p class="text-gold-600 text-xs font-semibold mt-0.5">Full Name</p>
+            <p class="text-gray-400 text-xs mt-2">Level 400 · Geography</p>
+          </div>
+        </div>
+
+        <div class="card-lift bg-cream rounded-2xl overflow-hidden text-center">
+          <div class="avatar h-36 flex items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-3xl">👤</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-extrabold text-forest-900 text-base">Secretary</h3>
+            <p class="text-gold-600 text-xs font-semibold mt-0.5">Full Name</p>
+            <p class="text-gray-400 text-xs mt-2">Level 300 · Geography</p>
+          </div>
+        </div>
+
+        <div class="card-lift bg-cream rounded-2xl overflow-hidden text-center">
+          <div class="avatar h-36 flex items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-3xl">👤</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-extrabold text-forest-900 text-base">Financial Sec.</h3>
+            <p class="text-gold-600 text-xs font-semibold mt-0.5">Full Name</p>
+            <p class="text-gray-400 text-xs mt-2">Level 300 · Geography</p>
+          </div>
+        </div>
+
+        <div class="card-lift bg-cream rounded-2xl overflow-hidden text-center">
+          <div class="avatar h-36 flex items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-3xl">👤</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-extrabold text-forest-900 text-base">PRO</h3>
+            <p class="text-gold-600 text-xs font-semibold mt-0.5">Full Name</p>
+            <p class="text-gray-400 text-xs mt-2">Level 300 · Geography</p>
+          </div>
+        </div>
+
+        <div class="card-lift bg-cream rounded-2xl overflow-hidden text-center">
+          <div class="avatar h-36 flex items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-3xl">👤</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-extrabold text-forest-900 text-base">Organising Sec.</h3>
+            <p class="text-gold-600 text-xs font-semibold mt-0.5">Full Name</p>
+            <p class="text-gray-400 text-xs mt-2">Level 200 · Geography</p>
+          </div>
+        </div><div class="card-lift bg-cream rounded-2xl overflow-hidden text-center">
+          <div class="avatar h-36 flex items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-3xl">👤</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-extrabold text-forest-900 text-base">Webmaster</h3>
+            <p class="text-gold-600 text-xs font-semibold mt-0.5">Full Name</p>
+            <p class="text-gray-400 text-xs mt-2">Level 300 · Geography</p>
+          </div>
+        </div>
+
+        <div class="card-lift bg-cream rounded-2xl overflow-hidden text-center">
+          <div class="avatar h-36 flex items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-3xl">👤</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-extrabold text-forest-900 text-base">Women's Comm.</h3>
+            <p class="text-gold-600 text-xs font-semibold mt-0.5">Full Name</p>
+            <p class="text-gray-400 text-xs mt-2">Level 200 · Geography</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTY -->
+  <section class="bg-forest-50 py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-gold-600 text-xs font-bold uppercase tracking-[0.2em] mb-3">Our Faculty</p>
+          <h2 class="text-3xl md:text-4xl font-black text-forest-900 tracking-tight mb-6">Guided by Expertise</h2>
+          <p class="text-gray-500 leading-relaxed mb-5">
+            GEOSOC-UCC is proud to be guided by dedicated faculty and senior members of the Department of Geography and Regional Planning. Their mentorship, expertise, and commitment to academic excellence inspire and shape the next generation of geographers.
+          </p>
+          <p class="text-gray-500 leading-relaxed mb-8">
+            The Department offers two flagship degree programmes that equip students with the analytical tools, fieldwork skills, and theoretical grounding needed to understand and address real-world geographical and developmental challenges.
+          </p>
+          <a href="programs.html" class="inline-flex items-center gap-2 bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm px-7 py-3.5 rounded-full transition-all">
+            View Our Programmes
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 gap-4">
+          <div class="bg-white rounded-2xl p-6 shadow-sm flex items-center gap-5">
+            <div class="w-12 h-12 bg-forest-900 rounded-xl flex items-center justify-center shrink-0">
+              <span class="text-xl">🗺️</span>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-forest-900 text-sm mb-0.5">BSc Geography &amp; Regional Planning</h3>
+              <p class="text-gray-400 text-xs">4 years · 8 semesters · Department of Geography and Regional Planning</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-sm flex items-center gap-5">
+            <div class="w-12 h-12 bg-gold-500 rounded-xl flex items-center justify-center shrink-0">
+              <span class="text-xl">🎓</span>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-forest-900 text-sm mb-0.5">BSc Social Science</h3>
+              <p class="text-gray-400 text-xs">4 years · 8 semesters · Department of Geography and Regional Planning</p></div>
+          </div>
+          <div class="bg-forest-900 rounded-2xl p-6 flex items-center gap-5">
+            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center shrink-0">
+              <span class="text-xl">💼</span>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-white text-sm mb-0.5">Career Pathways</h3>
+              <p class="text-white/50 text-xs">Hydrologist, Urban Planner, Environmental Consultant, Academia & more</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-950 text-white py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center"><span class="text-white font-black text-xs">GS</span></div>
+        <span class="text-sm font-bold">GEOSOC UCC</span>
+      </div>
+      <p class="text-gray-500 text-xs">© 2026 GEOSOC UCC. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="events.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Events</a>
+        <a href="committees.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Committees</a>
+        <a href="portfolios.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Portfolios</a>
+        <a href="contact.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.querySelector('path').setAttribute('d', open ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16');
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/executives.js"></script>
+  <script src="../js/about.js"></script>
+</body>
+</html>

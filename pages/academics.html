@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GEOSOC UCC academic hub with course timetables, research, learning resources, and lecturer office hours.">
+  <title>Academic Hub — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: {
+        forest:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554'},
+        gold:{100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207'},
+        cream:'#f8fafc'
+      },
+      fontFamily:{sans:['Inter','system-ui','sans-serif']}
+    }}};
+  </script>
+  <style>body{font-family:Inter,system-ui,sans-serif;scroll-behavior:smooth}</style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+  <nav class="bg-forest-900 text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="index.html" class="font-extrabold">GEOSOC <span class="text-gold-300">UCC</span></a>
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <a href="student-hub.html" class="text-gold-300 hover:text-gold-200">Student Hub</a>
+        <a href="programs.html" class="text-white/75 hover:text-white">Programmes</a>
+        <a href="resources.html" class="text-white/75 hover:text-white">Resources</a>
+        <a href="events.html" class="text-white/75 hover:text-white">Events</a>
+        <a href="member-portal.html" class="text-white/75 hover:text-white">Member Portal</a>
+      </div>
+    </div>
+  </nav>
+  <header class="bg-forest-900 text-white">
+    <div class="mx-auto max-w-7xl px-6 py-12 md:py-16">
+      <p class="mb-3 text-xs font-bold uppercase tracking-[.22em] text-gold-300">Learning · research · support</p>
+      <h1 class="text-4xl font-black tracking-tight md:text-5xl">Academic Hub</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 md:text-base">Find course information, timetable entries, department research, and lecturer office hours in one place.</p>
+    </div>
+  </header>
+  <main class="mx-auto max-w-7xl space-y-12 px-6 py-10 md:py-14">
+    <section aria-labelledby="courses-heading">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div><p class="text-xs font-bold uppercase tracking-widest text-gold-600">Study planning</p><h2 id="courses-heading" class="mt-1 text-2xl font-black text-forest-900">Courses and programmes</h2></div>
+        <a href="resources.html" class="text-sm font-bold text-forest-700 hover:text-gold-600">Browse study resources →</a>
+      </div>
+      <div id="academic-courses" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-live="polite"><p class="text-sm text-gray-500">Loading courses…</p></div>
+    </section>
+    <section aria-labelledby="timetable-heading">
+      <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Weekly schedule</p>
+      <h2 id="timetable-heading" class="mb-5 mt-1 text-2xl font-black text-forest-900">Course timetable</h2>
+      <div id="academic-timetable" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-live="polite"><p class="text-sm text-gray-500">Loading timetable…</p></div>
+    </section>
+    <section aria-labelledby="academic-resources-heading">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div><p class="text-xs font-bold uppercase tracking-widest text-gold-600">Study materials</p><h2 id="academic-resources-heading" class="mt-1 text-2xl font-black text-forest-900">Downloadable resources</h2></div>
+        <a href="resources.html" class="text-sm font-bold text-forest-700 hover:text-gold-600">Browse all resources →</a>
+      </div>
+      <div id="academic-resources" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-live="polite"><p class="text-sm text-gray-500">Loading resources…</p></div>
+    </section>
+    <section aria-labelledby="research-heading">
+      <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Student and staff work</p>
+      <h2 id="research-heading" class="mb-5 mt-1 text-2xl font-black text-forest-900">Research projects</h2>
+      <div id="academic-research" class="grid gap-4 md:grid-cols-2" aria-live="polite"><p class="text-sm text-gray-500">Loading research…</p></div>
+    </section>
+    <section aria-labelledby="office-hours-heading">
+      <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Get academic support</p>
+      <h2 id="office-hours-heading" class="mb-5 mt-1 text-2xl font-black text-forest-900">Lecturer office hours</h2>
+      <div id="academic-office-hours" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-live="polite"><p class="text-sm text-gray-500">Loading office hours…</p></div>
+    </section>
+    <section class="rounded-2xl bg-forest-900 p-6 text-white md:flex md:items-center md:justify-between md:gap-6">
+      <div><h2 class="text-xl font-black">Need more course materials?</h2><p class="mt-2 text-sm text-white/65">Visit the GEOSOC digital library for notes, past papers, reports, and useful links.</p></div>
+      <a href="resources.html" class="mt-4 inline-flex rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-white hover:bg-gold-400 md:mt-0">Open resources</a>
+    </section>
+  </main>
+  <footer class="bg-gray-950 py-8 text-white">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6">
+      <span class="text-sm font-bold">GEOSOC UCC</span>
+      <div class="flex gap-5 text-xs text-gray-400">
+        <a href="student-hub.html" class="hover:text-gold-400">Student Hub</a>
+        <a href="games.html" class="hover:text-gold-400">Games</a>
+        <a href="member-portal.html" class="hover:text-gold-400">Member Portal</a>
+        <a href="events.html" class="hover:text-gold-400">Events</a>
+        <a href="contact.html" class="hover:text-gold-400">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/academics.js"></script>
+</body>
+</html>
