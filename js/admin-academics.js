@@ -21,13 +21,37 @@ async function loadAcademicItems() {
     <article class="flex flex-wrap items-start justify-between gap-4 px-5 py-4">
       <div class="min-w-0">
         <div class="font-bold text-forest-900">${adminAcademicEscape(item.title)}</div>
-        <div class="mt-1 text-xs text-gray-500">${adminAcademicEscape(item.item_type.replace('_', ' '))}${item.course_code ? ` · ${adminAcademicEscape(item.course_code)}` : ''}${item.level ? ` · Level ${item.level}` : ''}${item.is_published ? '' : ' · Draft'}</div>
+        <div class="mt-1 text-xs text-gray-500">${adminAcademicEscape(item.item_type.replace('_', ' '))}${item.course_code ? ` · ${adminAcademicEscape(item.course_code)}` : ''}${item.level ? ` · Level ${item.level}` : ''} · ${adminAcademicEscape(item.approval_status || (item.is_published ? 'approved' : 'draft'))}${item.lecturer_name ? ` · Submitted by ${adminAcademicEscape(item.lecturer_name)}` : ''}</div>
       </div>
       <div class="flex gap-3">
+        ${item.approval_status === 'pending' && ['main_admin', 'content_admin', 'portfolio_manager'].includes(currentAdminRole)
+          ? `<button type="button" onclick="reviewAcademicItem('${item.id}', 'approved')" class="text-xs font-bold text-green-700 hover:underline">Approve</button>
+             <button type="button" onclick="reviewAcademicItem('${item.id}', 'rejected')" class="text-xs font-bold text-red-600 hover:underline">Request changes</button>`
+          : ''}
         <button type="button" onclick="editAcademicItem('${item.id}')" class="text-xs font-bold text-forest-700">Edit</button>
         <button type="button" onclick="deleteAcademicItem('${item.id}')" class="text-xs font-bold text-red-500">Delete</button>
       </div>
     </article>`).join('');
+}
+
+async function reviewAcademicItem(id, status) {
+  if (!['approved', 'rejected'].includes(status)) return;
+  const prompt = status === 'approved'
+    ? 'Approve this update and publish it on the Academic Hub?'
+    : 'Request changes and return this update to the lecturer?';
+  if (!confirm(prompt)) return;
+
+  const { error } = await sb.from('academic_items')
+    .update({ approval_status: status, is_published: status === 'approved' })
+    .eq('id', id);
+  if (error) {
+    showAcademicAdminMessage(`Academic update could not be reviewed: ${error.message}`, false);
+    return;
+  }
+  showAcademicAdminMessage(status === 'approved'
+    ? 'Update approved and published on the Academic Hub.'
+    : 'Update returned to the lecturer for changes.', true);
+  await loadAcademicItems();
 }
 
 function editAcademicItem(id) {
@@ -69,6 +93,10 @@ async function saveAcademicItem(event) {
   const startsAt = document.getElementById('academic-starts').value || null;
   const endsAt = document.getElementById('academic-ends').value || null;
   const itemType = document.getElementById('academic-type').value;
+  if (itemType === 'resource' && !linkUrl) {
+    showAcademicAdminMessage('Study resource links need a resource URL.', false);
+    return;
+  }
   if (startsAt && endsAt && startsAt >= endsAt) {
     showAcademicAdminMessage('End time must be later than start time.', false);
     return;

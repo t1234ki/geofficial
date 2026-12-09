@@ -23,7 +23,20 @@ async function loadAcademicHub() {
       const target = document.getElementById(section.target);
       if (target) target.innerHTML = `<p class="rounded-xl bg-red-50 p-4 text-sm text-red-700">Could not load content: ${academicEscape(error.message)}. The administrator must apply student-services-migration.sql.</p>`;
     });
+    const updates = document.getElementById('academic-updates');
+    if (updates) updates.innerHTML = `<p class="rounded-xl bg-red-50 p-4 text-sm text-red-700">Could not load recent updates: ${academicEscape(error.message)}</p>`;
     return;
+  }
+
+  const updates = document.getElementById('academic-updates');
+  if (updates) {
+    const recentItems = (data || [])
+      .filter(item => item.is_published && (!item.approval_status || item.approval_status === 'approved'))
+      .sort((left, right) => new Date(right.updated_at || right.created_at) - new Date(left.updated_at || left.created_at))
+      .slice(0, 5);
+    updates.innerHTML = recentItems.length
+      ? recentItems.map(item => renderRecentAcademicUpdate(item)).join('')
+      : '<p class="rounded-xl border border-dashed border-gray-200 p-6 text-center text-sm text-gray-500">There are no published academic updates yet.</p>';
   }
 
   Object.values(ACADEMIC_SECTIONS).forEach(section => {
@@ -36,21 +49,44 @@ async function loadAcademicHub() {
   });
 }
 
+function renderRecentAcademicUpdate(item) {
+  const updatedAt = item.updated_at || item.created_at;
+  const details = [
+    String(item.item_type || '').replace('_', ' '),
+    item.course_code,
+    item.level ? `Level ${item.level}` : ''
+  ].filter(Boolean);
+  return `<article class="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <h3 class="font-bold text-forest-900">${academicEscape(item.title)}</h3>
+      ${updatedAt ? `<time class="text-xs text-gray-400" datetime="${academicEscape(updatedAt)}">${academicEscape(new Date(updatedAt).toLocaleDateString())}</time>` : ''}
+    </div>
+    <p class="mt-1 text-xs capitalize text-gray-500">${details.map(academicEscape).join(' · ')}</p>
+    ${item.description ? `<p class="mt-2 line-clamp-2 text-sm text-gray-600">${academicEscape(item.description)}</p>` : ''}
+  </article>`;
+}
+
 async function loadAcademicResources() {
   const target = document.getElementById('academic-resources');
   if (!target) return;
-  const { data, error } = await sb.from('resources')
-    .select('title,description,category,file_url,external_url,file_size')
-    .order('created_at', { ascending: false });
-  if (error) {
-    target.innerHTML = `<p class="rounded-xl bg-red-50 p-4 text-sm text-red-700">Resources could not be loaded: ${academicEscape(error.message)}</p>`;
-    return;
-  }
-  if (!data?.length) {
+  const [libraryResult, academicResult] = await Promise.all([
+    sb.from('resources')
+      .select('title,description,category,file_url,external_url,file_size')
+      .order('created_at', { ascending: false }),
+    sb.from('academic_items')
+      .select('*')
+      .eq('item_type', 'resource')
+      .eq('is_published', true)
+      .order('updated_at', { ascending: false })
+  ]);
+  const errors = [libraryResult.error, academicResult.error].filter(Boolean);
+  const libraryItems = libraryResult.data || [];
+  const lecturerItems = academicResult.data || [];
+  if (!libraryItems.length && !lecturerItems.length && !errors.length) {
     target.innerHTML = '<p class="rounded-xl border border-dashed border-gray-200 p-6 text-center text-sm text-gray-500">No learning resources have been published yet.</p>';
     return;
   }
-  target.innerHTML = data.map(item => {
+  const libraryCards = libraryItems.map(item => {
     const external = item.category === 'link';
     const url = safeAcademicUrl(external ? item.external_url : item.file_url);
     return `<article class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
@@ -62,7 +98,11 @@ async function loadAcademicResources() {
         ${url ? `<a href="${academicEscape(url)}" ${external ? 'target="_blank" rel="noopener noreferrer"' : 'download'} class="text-sm font-bold text-forest-700 hover:text-gold-600">${external ? 'Open resource ↗' : 'Download ↓'}</a>` : '<span class="text-xs text-gray-400">No file available</span>'}
       </div>
     </article>`;
-  }).join('');
+  });
+  const notices = errors.map(error =>
+    `<p class="col-span-full rounded-xl bg-red-50 p-4 text-sm text-red-700">Some resources could not be loaded: ${academicEscape(error.message)}</p>`
+  );
+  target.innerHTML = [...notices, ...lecturerItems.map(renderAcademicItem), ...libraryCards].join('');
 }
 
 function renderAcademicItem(item) {

@@ -21,7 +21,7 @@ async function requestPortalSignIn(event) {
   button.textContent = 'Sending sign-in link…';
   const { error } = await sb.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: window.location.href, shouldCreateUser: true }
+    options: { emailRedirectTo: getSupabaseAuthRedirectUrl(), shouldCreateUser: true }
   });
   button.disabled = false;
   button.textContent = 'Email me a sign-in link';

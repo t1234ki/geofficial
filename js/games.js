@@ -138,7 +138,7 @@ async function requestGameSignIn(event) {
   button.disabled = true;
   const { error } = await sb.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: window.location.href, shouldCreateUser: true }
+    options: { emailRedirectTo: getSupabaseAuthRedirectUrl(), shouldCreateUser: true }
   });
   button.disabled = false;
   if (error) {

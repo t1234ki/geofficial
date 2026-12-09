@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure lecturer portal to submit course, timetable, research, resource, and office-hour updates for administrator review.">
+  <title>Lecturer Portal — GEOSOC UCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: {
+        forest:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a8a',900:'#172554'},
+        gold:{100:'#fefce8',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#a16207'},
+        cream:'#f8fafc'
+      },
+      fontFamily:{sans:['Inter','system-ui','sans-serif']}
+    }}};
+  </script>
+  <style>body{font-family:Inter,system-ui,sans-serif}.form-input{width:100%;border:1px solid #e5e7eb;border-radius:.75rem;padding:.75rem 1rem;font-size:.875rem;outline:none}.form-input:focus{border-color:#2563eb;box-shadow:0 0 0 2px #bfdbfe}</style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+  <nav class="bg-forest-900 text-white" aria-label="Main navigation">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="index.html" class="font-extrabold">GEOSOC <span class="text-gold-300">UCC</span></a>
+    </div>
+  </nav>
+  <header class="bg-forest-900 text-white">
+    <div class="mx-auto max-w-7xl px-6 py-12 md:py-16">
+      <p class="mb-3 text-xs font-bold uppercase tracking-[.22em] text-gold-300">Department staff access</p>
+      <h1 class="text-4xl font-black tracking-tight md:text-5xl">Lecturer Portal</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 md:text-base">Submit updates to any Academic Hub section. Submissions are reviewed by an administrator before students can see them.</p>
+    </div>
+  </header>
+  <main class="mx-auto max-w-7xl space-y-8 px-6 py-10 md:py-14">
+    <section id="lecturer-login" class="grid gap-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm md:grid-cols-[1fr_22rem] md:items-center" aria-labelledby="lecturer-login-heading">
+      <div>
+        <h2 id="lecturer-login-heading" class="text-lg font-black text-forest-900">Sign in to your lecturer account</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-500">Enter your department email to receive a secure sign-in link. A main administrator must link your verified account to your lecturer profile before you can submit updates.</p>
+      </div>
+      <form id="lecturer-login-form" class="space-y-3">
+        <label for="lecturer-email" class="block text-xs font-bold uppercase tracking-wider text-gray-500">Department email</label>
+        <input id="lecturer-email" name="email" type="email" required autocomplete="email" class="form-input" placeholder="name@ucc.edu.gh">
+        <button type="submit" class="w-full rounded-xl bg-forest-900 px-4 py-3 text-sm font-bold text-white hover:bg-forest-800">Email me a sign-in link</button>
+      </form>
+    </section>
+    <p id="lecturer-portal-message" class="hidden rounded-xl p-4 text-sm" role="status" aria-live="polite"></p>
+    <section id="lecturer-not-linked" class="hidden rounded-2xl border border-gold-200 bg-gold-100 p-6" aria-labelledby="lecturer-not-linked-heading">
+      <h2 id="lecturer-not-linked-heading" class="font-black text-forest-900">Your portal access is awaiting setup</h2>
+      <p class="mt-2 text-sm leading-relaxed text-forest-800">You are signed in, but this account is not yet linked to an active lecturer profile. Ask the GEOSOC main administrator to grant access from Admin → Admin Access. If you have not used this email to sign in before, send the sign-in link above first.</p>
+      <button id="lecturer-sign-out-unlinked" type="button" class="mt-4 rounded-lg border border-forest-300 px-4 py-2 text-sm font-bold text-forest-900 hover:bg-white">Sign out</button>
+    </section>
+    <section id="lecturer-workspace" class="hidden space-y-6">
+      <div class="flex flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Signed in as lecturer</p>
+          <h2 id="lecturer-profile-name" class="mt-1 text-2xl font-black text-forest-900"></h2>
+          <p id="lecturer-profile-email" class="mt-1 text-sm text-gray-500"></p>
+        </div>
+        <button id="lecturer-sign-out" type="button" class="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-bold text-forest-800 hover:bg-gray-50">Sign out</button>
+      </div>
+      <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <form id="lecturer-update-form" class="space-y-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div><p class="text-xs font-bold uppercase tracking-widest text-gold-600">Academic Hub</p><h2 id="lecturer-form-heading" class="mt-1 text-xl font-black text-forest-900">Submit an update</h2></div>
+            <button id="lecturer-form-reset" type="button" class="text-xs font-bold text-forest-700 hover:underline">New update</button>
+          </div>
+          <p class="rounded-xl bg-blue-50 p-3 text-xs leading-relaxed text-blue-900">Every submission is saved as pending and remains private until an administrator approves it.</p>
+          <div><label for="lecturer-item-type" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Academic Hub section</label>
+            <select id="lecturer-item-type" name="item_type" class="form-input" required>
+              <option value="course">Course information</option>
+              <option value="timetable">Course timetable</option>
+              <option value="research">Research project</option>
+              <option value="office_hours">Lecturer office hours</option>
+              <option value="resource">Study resource link</option>
+            </select>
+          </div>
+          <div><label for="lecturer-item-title" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Title</label><input id="lecturer-item-title" name="title" type="text" maxlength="180" required class="form-input"></div>
+          <div><label for="lecturer-item-description" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Description / notes</label><textarea id="lecturer-item-description" name="description" rows="4" maxlength="4000" class="form-input resize-y"></textarea></div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="lecturer-course-code" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Course code</label><input id="lecturer-course-code" name="course_code" type="text" maxlength="40" class="form-input" placeholder="GEO 201"></div>
+            <div><label for="lecturer-level" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Level</label>
+              <select id="lecturer-level" name="level" class="form-input"><option value="">All levels / not applicable</option><option value="100">100</option><option value="200">200</option><option value="300">300</option><option value="400">400</option></select>
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="lecturer-day" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Day</label>
+              <select id="lecturer-day" name="schedule_day" class="form-input"><option value="">Not applicable</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>By appointment</option></select>
+            </div>
+            <div><label for="lecturer-location" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Location</label><input id="lecturer-location" name="location" type="text" maxlength="180" class="form-input"></div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="lecturer-starts" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Start time</label><input id="lecturer-starts" name="starts_at" type="time" class="form-input"></div>
+            <div><label for="lecturer-ends" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">End time</label><input id="lecturer-ends" name="ends_at" type="time" class="form-input"></div>
+          </div>
+          <div><label for="lecturer-link-url" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Resource URL (optional)</label><input id="lecturer-link-url" name="link_url" type="url" class="form-input" placeholder="https://"></div>
+          <button type="submit" class="w-full rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-white hover:bg-gold-400">Submit for administrator review</button>
+        </form>
+        <section class="rounded-2xl border border-gray-100 bg-white shadow-sm" aria-labelledby="lecturer-submissions-heading">
+          <div class="border-b border-gray-100 px-5 py-4">
+            <h2 id="lecturer-submissions-heading" class="font-black text-forest-900">Your Academic Hub updates</h2>
+            <p class="mt-1 text-xs text-gray-500">Review status and revise pending or rejected items.</p>
+          </div>
+          <div id="lecturer-submissions-list" class="divide-y divide-gray-50" aria-live="polite"><p class="p-5 text-sm text-gray-400">Loading submissions…</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-gray-950 py-8 text-white">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6">
+      <span class="text-sm font-bold">GEOSOC UCC</span>
+      <a href="academics.html" class="text-xs text-gray-400 hover:text-gold-400">Academic Hub</a>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/lecturer-dashboard.js"></script>
+  <script src="../js/site-nav.js"></script>
+</body>
+</html>

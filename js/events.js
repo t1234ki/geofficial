@@ -41,7 +41,7 @@ async function loadEvents() {
     document.getElementById('featured')?.setAttribute('hidden', '');
     grid.innerHTML = `
       <div class="col-span-3 text-center py-20">
-        <div class="text-5xl mb-4">📅</div>
+        <div class="mb-4">${window.geosocIcon ? window.geosocIcon('calendar', 'h-12 w-12 mx-auto text-forest-700') : ''}</div>
         <h3 class="font-extrabold text-forest-900 text-lg mb-2">No events yet</h3>
         <p class="text-gray-400 text-sm">Check back soon for upcoming events.</p>
       </div>`;

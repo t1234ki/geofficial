@@ -51,7 +51,7 @@ async function loadLecturers() {
         ${lecturer.photo_url
           ? `<img src="${escHtml(lecturer.photo_url)}" alt="${escHtml(lecturer.full_name)}"
                   class="w-full h-full object-cover object-center">`
-          : `<div class="w-32 h-32 rounded-full bg-white/20 flex items-center justify-center text-6xl" aria-hidden="true">👩‍🏫</div>`
+          : `<div class="w-32 h-32 rounded-full bg-white/20 flex items-center justify-center text-white" aria-hidden="true">${window.geosocIcon ? window.geosocIcon('graduation', 'h-16 w-16') : ''}</div>`
         }
       </div>
       <div class="p-5">
@@ -96,7 +96,7 @@ async function loadExecutives() {
         ${executive.photo_url
           ? `<img src="${escHtml(executive.photo_url)}" alt="${escHtml(executive.full_name)}"
                   class="w-full h-full object-cover object-center">`
-          : `<div class="w-32 h-32 rounded-full bg-white/20 flex items-center justify-center text-6xl" aria-hidden="true">👤</div>`
+          : `<div class="w-32 h-32 rounded-full bg-white/20 flex items-center justify-center text-white" aria-hidden="true">${window.geosocIcon ? window.geosocIcon('user', 'h-16 w-16') : ''}</div>`
         }
       </div>
       <div class="p-5">

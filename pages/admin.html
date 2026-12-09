@@ -127,21 +127,21 @@
 
     <nav class="flex-1 px-4 py-5 space-y-1 overflow-y-auto">
       <p class="sidebar-section-label text-white/30 text-[10px] font-bold uppercase tracking-widest px-3 mb-3">Dashboard</p>
-      <button onclick="switchTab('overview')"    class="sidebar-link active w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white"    id="sb-overview" title="Overview">   <span>📊</span><span class="sidebar-link-label">Overview</span></button>
+      <button onclick="switchTab('overview')"    class="sidebar-link active w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white"    id="sb-overview" title="Overview">   <span data-icon="chart"></span><span class="sidebar-link-label">Overview</span></button>
       <p class="sidebar-section-label text-white/30 text-[10px] font-bold uppercase tracking-widest px-3 mt-5 mb-3">Manage</p>
-      <button onclick="switchTab('members')"     class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-members" title="Members">    <span>👥</span><span class="sidebar-link-label">Members</span><span id="badge-members" class="ml-auto hidden bg-gold-500 text-white text-[10px] font-black rounded-full w-5 h-5 flex items-center justify-center"></span></button>
-      <button onclick="switchTab('events')"      class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-events" title="Events">     <span>📅</span><span class="sidebar-link-label">Events</span></button>
-      <button onclick="switchTab('academics')"   class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-academics" title="Academic Hub"> <span>🎓</span><span class="sidebar-link-label">Academic Hub</span></button>
-      <button onclick="switchTab('games')"       class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-games" title="Games"> <span>🧩</span><span class="sidebar-link-label">Games</span></button>
-      <button onclick="switchTab('elections')"   class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-elections" title="Elections"> <span>🗳️</span><span class="sidebar-link-label">Elections</span></button>
-      <button onclick="switchTab('resources')"   class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-resources" title="Resources">  <span>📚</span><span class="sidebar-link-label">Resources</span></button>
-      <button onclick="switchTab('gallery')"     class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-gallery" title="Gallery">    <span>🖼️</span><span class="sidebar-link-label">Gallery</span></button>
-      <button onclick="switchTab('messages')"    class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-messages" title="Messages">   <span>✉️</span><span class="sidebar-link-label">Messages</span><span id="badge-messages" class="ml-auto hidden bg-gold-500 text-white text-[10px] font-black rounded-full w-5 h-5 flex items-center justify-center"></span></button>
-      <button onclick="switchTab('executives')"  class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-executives" title="Executives"> <span>🎓</span><span class="sidebar-link-label">Executives</span></button>
-      <button onclick="switchTab('lecturers')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70" id="sb-lecturers" title="Department Staff"><span>👩‍🏫</span><span class="sidebar-link-label">Department Staff</span></button>
-      <button onclick="switchTab('announcements')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70" id="sb-announcements" title="Announcements"><span>📢</span><span class="sidebar-link-label">Announcements</span></button>
-      <button onclick="switchTab('admin-users')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70 hidden" id="sb-admin-users" title="Admin Access"><span>🔐</span><span class="sidebar-link-label">Admin Access</span></button>
-      <button onclick="switchTab('settings')"    class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-settings" title="Settings">   <span>⚙️</span><span class="sidebar-link-label">Settings</span></button>
+      <button onclick="switchTab('members')"     class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-members" title="Members">    <span data-icon="users"></span><span class="sidebar-link-label">Members</span><span id="badge-members" class="ml-auto hidden bg-gold-500 text-white text-[10px] font-black rounded-full w-5 h-5 flex items-center justify-center"></span></button>
+      <button onclick="switchTab('events')"      class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-events" title="Events">     <span data-icon="calendar"></span><span class="sidebar-link-label">Events</span></button>
+      <button onclick="switchTab('academics')"   class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-academics" title="Academic Hub"> <span data-icon="graduation"></span><span class="sidebar-link-label">Academic Hub</span></button>
+      <button onclick="switchTab('games')"       class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-games" title="Games"> <span data-icon="puzzle"></span><span class="sidebar-link-label">Games</span></button>
+      <button onclick="switchTab('elections')"   class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-elections" title="Elections"> <span data-icon="ballot"></span><span class="sidebar-link-label">Elections</span></button>
+      <button onclick="switchTab('resources')"   class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-resources" title="Resources">  <span data-icon="library"></span><span class="sidebar-link-label">Resources</span></button>
+      <button onclick="switchTab('gallery')"     class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-gallery" title="Gallery">    <span data-icon="camera"></span><span class="sidebar-link-label">Gallery</span></button>
+      <button onclick="switchTab('messages')"    class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-messages" title="Messages">   <span data-icon="mail"></span><span class="sidebar-link-label">Messages</span><span id="badge-messages" class="ml-auto hidden bg-gold-500 text-white text-[10px] font-black rounded-full w-5 h-5 flex items-center justify-center"></span></button>
+      <button onclick="switchTab('executives')"  class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-executives" title="Executives"> <span data-icon="graduation"></span><span class="sidebar-link-label">Executives</span></button>
+      <button onclick="switchTab('lecturers')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70" id="sb-lecturers" title="Department Staff"><span data-icon="graduation"></span><span class="sidebar-link-label">Department Staff</span></button>
+      <button onclick="switchTab('announcements')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70" id="sb-announcements" title="Announcements"><span data-icon="announcement"></span><span class="sidebar-link-label">Announcements</span></button>
+      <button onclick="switchTab('admin-users')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70 hidden" id="sb-admin-users" title="Admin Access"><span data-icon="lock"></span><span class="sidebar-link-label">Admin Access</span></button>
+      <button onclick="switchTab('settings')"    class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-settings" title="Settings">   <span data-icon="settings"></span><span class="sidebar-link-label">Settings</span></button>
     </nav>
 
     <div class="px-4 py-4 border-t border-white/10">
@@ -178,7 +178,7 @@
     <!-- ── OVERVIEW ── -->
     <div class="tab-pane active" id="tab-overview">
       <div class="mb-8">
-        <h1 class="text-2xl font-black text-forest-900">Good day 👋</h1>
+        <h1 class="text-2xl font-black text-forest-900">Good day</h1>
         <p class="text-gray-400 text-sm mt-1">Here's what's happening at GEOSOC UCC.</p>
       </div>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-8" id="stats-row">
@@ -268,6 +268,7 @@
               <option value="timetable">Timetable entry</option>
               <option value="research">Research project</option>
               <option value="office_hours">Lecturer office hours</option>
+              <option value="resource">Study resource link</option>
             </select>
           </div>
           <div><label for="academic-title" class="mb-1.5 block text-xs font-bold uppercase text-gray-500">Title</label><input id="academic-title" type="text" maxlength="180" required class="form-input"></div>
@@ -433,7 +434,7 @@ Answer: A</pre>
       <div class="bg-white rounded-2xl border border-gray-100 p-6">
         <!-- Upload area -->
         <div class="border-2 border-dashed border-gray-200 rounded-2xl p-10 text-center mb-6 hover:border-forest-700 transition-colors cursor-pointer" onclick="document.getElementById('gallery-file').click()">
-          <div class="text-4xl mb-3">📸</div>
+          <div class="mb-3" data-icon="camera" data-icon-class="h-10 w-10 mx-auto text-forest-700"></div>
           <h3 class="font-extrabold text-forest-900 text-base mb-2">Upload Photos</h3>
           <p class="text-gray-400 text-sm mb-4">Click to select images (JPG, PNG, WebP)</p>
           <input id="gallery-file" type="file" accept="image/*" multiple class="hidden" onchange="uploadGalleryPhotos(this)">
@@ -530,6 +531,19 @@ Answer: A</pre>
           <div class="px-6 py-12 text-center text-gray-400 text-sm">Loading…</div>
         </div>
       </div>
+      <section class="mt-8 rounded-2xl border border-gray-100 bg-white p-6" aria-labelledby="lecturer-access-heading">
+        <h2 id="lecturer-access-heading" class="font-extrabold text-forest-900">Lecturer portal accounts</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-500">Lecturers must first sign in at the Lecturer Portal with their department email. Then link their verified Supabase account to an active lecturer profile here.</p>
+        <form id="lecturer-access-form" onsubmit="grantLecturerPortalAccess(event)" class="mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
+          <div><label for="lecturer-access-email" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Verified lecturer email</label><input id="lecturer-access-email" type="email" required class="form-input" placeholder="name@ucc.edu.gh"></div>
+          <div><label for="lecturer-access-profile" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Lecturer profile</label><select id="lecturer-access-profile" required class="form-input"><option value="">Loading lecturer profiles…</option></select></div>
+          <button type="submit" class="rounded-xl bg-forest-900 px-5 py-3 text-sm font-bold text-white">Link account</button>
+        </form>
+        <div id="lecturer-access-message" class="mt-4 hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></div>
+        <div class="mt-6 overflow-hidden rounded-xl border border-gray-100">
+          <div id="lecturer-access-list" class="divide-y divide-gray-50"><p class="p-5 text-sm text-gray-400">Loading lecturer portal accounts…</p></div>
+        </div>
+      </section>
     </div>
 
     <!-- ── SETTINGS ── -->
@@ -1183,7 +1197,7 @@ async function loadExecutives() {
       <div class="h-48 flex items-center justify-center overflow-hidden bg-gradient-to-br from-forest-700 to-forest-900">
         ${ex.photo_url
           ? `<img src="${esc(ex.photo_url)}" alt="${esc(ex.full_name)}" class="w-full h-full object-cover object-center">`
-          : `<div class="w-24 h-24 rounded-full bg-white/20 flex items-center justify-center text-5xl">👤</div>`}
+          : `<div class="w-24 h-24 rounded-full bg-white/20 flex items-center justify-center text-white">${window.geosocIcon ? window.geosocIcon('user', 'h-12 w-12') : ''}</div>`}
       </div>
       <div class="p-4 text-center">
         <div class="font-extrabold text-forest-900 text-sm">${esc(ex.role)}</div>
@@ -1290,7 +1304,7 @@ async function loadLecturers() {
       <div class="h-56 overflow-hidden bg-gradient-to-br from-forest-700 to-forest-900 flex items-center justify-center">
         ${lecturer.photo_url
           ? `<img src="${esc(lecturer.photo_url)}" alt="${esc(lecturer.full_name)}" class="w-full h-full object-cover object-center">`
-          : '<div class="text-6xl" aria-hidden="true">👩‍🏫</div>'}
+          : `<div class="text-white" aria-hidden="true">${window.geosocIcon ? window.geosocIcon('graduation', 'h-16 w-16') : ''}</div>`}
       </div>
       <div class="p-4">
         <h2 class="font-extrabold text-forest-900 text-sm">${esc(lecturer.full_name)}</h2>
@@ -1481,21 +1495,102 @@ async function loadAdminUsers() {
   }
   if (!data.length) {
     list.innerHTML = '<div class="px-6 py-12 text-center text-gray-400 text-sm">No administrator accounts are configured.</div>';
+  } else {
+    list.innerHTML = data.map(account => `
+      <div class="px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="font-bold text-sm text-forest-900">${esc(account.email)}${account.user_id === currentAdmin?.id ? ' (you)' : ''}</div>
+          <div class="text-xs text-gray-400 break-all">${esc(account.user_id)}</div>
+        </div>
+        <div class="flex gap-3 items-center">
+          <select class="form-input max-w-xs" onchange="setAdminRole('${account.user_id}',this.value)" ${account.user_id === currentAdmin?.id ? 'disabled title="You cannot change your own role."' : ''}>
+            ${ADMIN_ROLES.map(([role, label]) => `<option value="${role}" ${account.role === role ? 'selected' : ''}>${label}</option>`).join('')}
+          </select>
+          ${account.user_id === currentAdmin?.id ? '' : `<button onclick="revokeAdminAccess('${account.user_id}')" class="text-xs font-bold text-red-500 hover:underline">Revoke</button>`}
+        </div>
+      </div>`).join('');
+  }
+  await loadLecturerPortalAccess();
+}
+
+async function loadLecturerPortalAccess() {
+  const profileSelect = document.getElementById('lecturer-access-profile');
+  const list = document.getElementById('lecturer-access-list');
+  const { data: profiles, error: profileError } = await sb.from('lecturers')
+    .select('id,full_name,academic_title')
+    .eq('staff_role', 'lecturer')
+    .eq('is_active', true)
+    .order('full_name');
+  if (profileError) {
+    profileSelect.innerHTML = '<option value="">Profiles unavailable</option>';
+    list.innerHTML = `<p class="p-5 text-sm text-red-700">Lecturer profiles could not be loaded: ${esc(profileError.message)}</p>`;
     return;
   }
-  list.innerHTML = data.map(account => `
-    <div class="px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+  profileSelect.innerHTML = '<option value="">Select a lecturer profile</option>' + (profiles || [])
+    .map(profile => `<option value="${profile.id}">${esc(profile.academic_title ? `${profile.academic_title} ` : '')}${esc(profile.full_name)}</option>`)
+    .join('');
+
+  const { data: accessRows, error } = await sb.from('lecturer_portal_access')
+    .select('user_id,email,lecturer_id,created_at')
+    .order('created_at', { ascending: false });
+  if (error) {
+    list.innerHTML = `<p class="p-5 text-sm text-red-700">Lecturer portal access could not be loaded: ${esc(error.message)}. Apply lecturer-portal-migration.sql.</p>`;
+    return;
+  }
+  if (!accessRows?.length) {
+    list.innerHTML = '<p class="p-5 text-sm text-gray-500">No lecturer accounts have been linked yet.</p>';
+    return;
+  }
+  const namesById = new Map((profiles || []).map(profile => [
+    profile.id,
+    `${profile.academic_title ? `${profile.academic_title} ` : ''}${profile.full_name}`
+  ]));
+  list.innerHTML = accessRows.map(account => `
+    <div class="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
       <div class="min-w-0">
-        <div class="font-bold text-sm text-forest-900">${esc(account.email)}${account.user_id === currentAdmin?.id ? ' (you)' : ''}</div>
-        <div class="text-xs text-gray-400 break-all">${esc(account.user_id)}</div>
+        <div class="font-bold text-sm text-forest-900">${esc(account.email)}</div>
+        <div class="mt-1 text-xs text-gray-500">${esc(namesById.get(account.lecturer_id) || 'Inactive or removed lecturer profile')}</div>
       </div>
-      <div class="flex gap-3 items-center">
-        <select class="form-input max-w-xs" onchange="setAdminRole('${account.user_id}',this.value)" ${account.user_id === currentAdmin?.id ? 'disabled title="You cannot change your own role."' : ''}>
-          ${ADMIN_ROLES.map(([role, label]) => `<option value="${role}" ${account.role === role ? 'selected' : ''}>${label}</option>`).join('')}
-        </select>
-        ${account.user_id === currentAdmin?.id ? '' : `<button onclick="revokeAdminAccess('${account.user_id}')" class="text-xs font-bold text-red-500 hover:underline">Revoke</button>`}
-      </div>
+      <button type="button" onclick="revokeLecturerPortalAccess('${account.user_id}')" class="shrink-0 text-xs font-bold text-red-600 hover:underline">Remove portal access</button>
     </div>`).join('');
+}
+
+async function grantLecturerPortalAccess(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const email = document.getElementById('lecturer-access-email').value.trim().toLowerCase();
+  const lecturerId = document.getElementById('lecturer-access-profile').value;
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  const { error } = await sb.rpc('link_lecturer_portal_account', {
+    p_email: email,
+    p_lecturer_id: lecturerId
+  });
+  button.disabled = false;
+  if (error) {
+    showLecturerAccessMessage(`Lecturer access could not be linked: ${error.message}`, false);
+    return;
+  }
+  form.reset();
+  showLecturerAccessMessage('Lecturer account linked. They can now submit Academic Hub updates for review.', true);
+  await loadLecturerPortalAccess();
+}
+
+async function revokeLecturerPortalAccess(userId) {
+  if (!confirm('Remove this lecturer’s portal access? Their Supabase sign-in account will remain active.')) return;
+  const { error } = await sb.from('lecturer_portal_access').delete().eq('user_id', userId);
+  if (error) {
+    showLecturerAccessMessage(`Lecturer portal access could not be removed: ${error.message}`, false);
+    return;
+  }
+  showLecturerAccessMessage('Lecturer portal access removed.', true);
+  await loadLecturerPortalAccess();
+}
+
+function showLecturerAccessMessage(message, success) {
+  const target = document.getElementById('lecturer-access-message');
+  target.textContent = message;
+  target.className = `mt-4 rounded-xl p-3 text-sm ${success ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-700'}`;
 }
 
 async function grantAdminAccess() {
@@ -1577,5 +1672,6 @@ function esc(str) {
   return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 </script>
+<script src="../js/icons.js"></script>
 </body>
 </html>

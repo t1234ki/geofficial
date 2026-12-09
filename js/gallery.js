@@ -35,7 +35,7 @@ async function loadGallery() {
   if (!allPhotos.length) {
     grid.innerHTML = `
       <div class="text-center py-24">
-        <div class="text-5xl mb-4">📷</div>
+        <div class="mb-4">${window.geosocIcon ? window.geosocIcon('camera', 'h-12 w-12 mx-auto text-white') : ''}</div>
         <h3 class="font-extrabold text-white text-lg mb-2">No photos yet</h3>
         <p class="text-white/40 text-sm">Upload photos via the Admin panel.</p>
       </div>`;
