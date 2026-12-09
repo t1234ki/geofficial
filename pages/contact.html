@@ -3,7 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/geosoc-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/geosoc-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GEOSOC UCC">
   <title>Contact — GEOSOC UCC</title>
+  <meta name="description" content="Connect with the Geographical Society of the University of Cape Coast and find out how to get involved.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GEOSOC UCC">
+  <meta property="og:title" content="Contact — GEOSOC UCC">
+  <meta property="og:description" content="Connect with the Geographical Society of the University of Cape Coast and find out how to get involved.">
+  <meta property="og:url" content="https://geofficial.vercel.app/contact.html">
+  <meta property="og:image" content="https://geofficial.vercel.app/icons/geosoc-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The GEOSOC UCC seal on a navy background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact — GEOSOC UCC">
+  <meta name="twitter:description" content="Connect with the Geographical Society of the University of Cape Coast and find out how to get involved.">
+  <meta name="twitter:image" content="https://geofficial.vercel.app/icons/geosoc-preview.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -43,7 +63,7 @@
   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background:transparent">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/30 group-hover:bg-gold-400 transition-colors"><span class="text-white font-black text-xs">GS</span></div>
+        <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/30 group-hover:bg-gold-400 transition-colors"><img src="/icons/geosoc-192.png" alt="" class="h-full w-full rounded-xl bg-white object-contain"></div>
         <div class="leading-none"><div class="text-white font-extrabold text-base tracking-tight">GEOSOC</div><div class="text-gold-300 text-[10px] font-semibold tracking-widest">UCC</div></div>
       </a>
       <div class="hidden lg:flex items-center gap-4">
@@ -269,7 +289,7 @@
 
   <footer class="bg-gray-950 text-white py-10">
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center"><span class="text-white font-black text-xs">GS</span></div><span class="text-sm font-bold">GEOSOC UCC</span></div>
+      <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center"><img src="/icons/geosoc-192.png" alt="" class="h-full w-full rounded-lg object-contain"></div><span class="text-sm font-bold">GEOSOC UCC</span></div>
       <p class="text-gray-500 text-xs">© 2026 GEOSOC UCC. All rights reserved.</p>
       <div class="flex gap-5">
         <a href="about.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">About</a><a href="events.html" class="text-gray-500 hover:text-gold-400 text-xs transition-colors">Events</a>
@@ -293,5 +313,6 @@
   <script src="../js/supabase.js"></script>
   <script src="../js/contact.js"></script>
   <script src="../js/site-nav.js"></script>
+  <script src="../js/pwa.js"></script>
 </body>
 </html>

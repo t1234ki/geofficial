@@ -39,7 +39,7 @@
     nav.innerHTML = `
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
         <a href="index.html" class="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300">
-          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-500 text-xs font-black text-white">GS</span>
+          <img src="/icons/geosoc-192.png" alt="" class="h-9 w-9 rounded-xl bg-white object-contain">
           <span class="font-extrabold tracking-tight">GEOSOC <span class="text-gold-300">UCC</span></span>
         </a>
         <div class="hidden items-center gap-5 lg:flex" aria-label="Primary">
@@ -109,4 +109,5 @@
   } else {
     initializeSiteNav();
   }
+
 })();

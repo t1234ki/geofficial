@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "GEOSOC UCC",
+  "short_name": "GEOSOC",
+  "description": "Geographical Society of the University of Cape Coast.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#172554",
+  "categories": ["education", "social"],
+  "icons": [
+    {
+      "src": "/icons/geosoc-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/geosoc-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

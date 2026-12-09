@@ -3,12 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/geosoc-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/geosoc-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GEOSOC UCC">
   <script>
     if (/\/pages$/.test(window.location.pathname)) {
       history.replaceState(history.state, '', `${window.location.pathname}/${window.location.search}${window.location.hash}`);
     }
   </script>
   <title>GEOSOC UCC — Geographical Society, University of Cape Coast</title>
+  <meta name="description" content="The official website of GEOSOC UCC, the Geographical Society of the University of Cape Coast.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GEOSOC UCC">
+  <meta property="og:title" content="GEOSOC UCC — Geographical Society, University of Cape Coast">
+  <meta property="og:description" content="The official website of GEOSOC UCC, the Geographical Society of the University of Cape Coast.">
+  <meta property="og:url" content="https://geofficial.vercel.app/">
+  <meta property="og:image" content="https://geofficial.vercel.app/icons/geosoc-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The GEOSOC UCC seal on a navy background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GEOSOC UCC — Geographical Society, University of Cape Coast">
+  <meta name="twitter:description" content="The official website of GEOSOC UCC, the Geographical Society of the University of Cape Coast.">
+  <meta name="twitter:image" content="https://geofficial.vercel.app/icons/geosoc-preview.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
@@ -135,7 +155,7 @@
       <!-- Logo -->
       <a href="index.html" class="flex items-center gap-3 group">
         <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/30 group-hover:bg-gold-400 transition-colors">
-          <span class="text-white font-black text-xs tracking-tight">GS</span>
+          <img src="/icons/geosoc-192.png" alt="" class="h-full w-full rounded-xl bg-white object-contain">
         </div>
         <div class="leading-none">
           <div class="text-white font-extrabold text-base tracking-tight">GEOSOC</div>
@@ -410,7 +430,7 @@
         <div class="md:col-span-2">
           <div class="flex items-center gap-3 mb-5">
             <div class="w-10 h-10 rounded-xl bg-gold-500 flex items-center justify-center">
-              <span class="text-white font-black text-xs">GS</span>
+              <img src="/icons/geosoc-192.png" alt="" class="h-full w-full rounded-xl bg-white object-contain">
             </div>
             <div>
               <div class="font-extrabold text-base tracking-tight">GEOSOC UCC</div>
@@ -514,5 +534,6 @@
   <script src="../js/news.js"></script>
   <script src="../js/icons.js"></script>
   <script src="../js/site-nav.js"></script>
+  <script src="../js/pwa.js"></script>
 </body>
 </html>
