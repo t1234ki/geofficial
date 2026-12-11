@@ -160,6 +160,7 @@
       <button onclick="switchTab('executives')"  class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-executives" title="Executives"> <span data-icon="graduation"></span><span class="sidebar-link-label">Executives</span></button>
       <button onclick="switchTab('lecturers')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70" id="sb-lecturers" title="Department Staff"><span data-icon="graduation"></span><span class="sidebar-link-label">Department Staff</span></button>
       <button onclick="switchTab('announcements')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70" id="sb-announcements" title="Announcements"><span data-icon="announcement"></span><span class="sidebar-link-label">Announcements</span></button>
+      <button onclick="switchTab('birthdays')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70" id="sb-birthdays" title="Birthday Specials"><span data-icon="calendar"></span><span class="sidebar-link-label">Birthday Specials</span></button>
       <button onclick="switchTab('admin-users')" class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70 hidden" id="sb-admin-users" title="Admin Access"><span data-icon="lock"></span><span class="sidebar-link-label">Admin Access</span></button>
       <button onclick="switchTab('settings')"    class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-white/70"   id="sb-settings" title="Settings">   <span data-icon="settings"></span><span class="sidebar-link-label">Settings</span></button>
     </nav>
@@ -566,6 +567,18 @@ Answer: A</pre>
       </section>
     </div>
 
+    <!-- ── BIRTHDAYS ── -->
+    <div class="tab-pane" id="tab-birthdays">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div><h1 class="text-2xl font-black text-forest-900">Birthday Specials</h1><p class="mt-1 text-sm text-gray-400">Add recurring birthday announcements for the website.</p></div>
+        <button onclick="openBirthdayModal()" class="rounded-xl bg-forest-900 px-5 py-2.5 text-sm font-bold text-white">+ Add Birthday</button>
+      </div>
+      <p class="mb-5 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">Names and photos are shown publicly on the person's birthday. Add a birthday only with their permission. The birth year is not collected.</p>
+      <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white">
+        <div id="birthdays-list" class="divide-y divide-gray-50"><p class="p-6 text-sm text-gray-400">Loading birthdays…</p></div>
+      </div>
+    </div>
+
     <!-- ── SETTINGS ── -->
     <div class="tab-pane" id="tab-settings">
       <div class="mb-6"><h1 class="text-2xl font-black text-forest-900">Settings</h1><p class="text-gray-400 text-sm mt-1">Admin account settings.</p></div>
@@ -585,6 +598,35 @@ Answer: A</pre>
     </div>
 
   </main>
+</div>
+
+<!-- ── BIRTHDAY MODAL ───────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="birthday-modal">
+  <div class="mx-4 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-8 shadow-2xl">
+    <h3 class="mb-6 text-lg font-extrabold text-forest-900" id="birthday-modal-title">Add Birthday</h3>
+    <input type="hidden" id="birthday-id">
+    <div class="space-y-4">
+      <div><label for="birthday-name" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-400">Full name</label><input id="birthday-name" type="text" maxlength="120" required class="form-input" placeholder="Person's name"></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label for="birthday-month" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-400">Birthday month</label>
+          <select id="birthday-month" class="form-input" required>
+            <option value="">Select month</option>
+            <option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option>
+            <option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option>
+            <option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option>
+          </select>
+        </div>
+        <div><label for="birthday-day" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-400">Day</label><select id="birthday-day" class="form-input" required><option value="">Select day</option></select></div>
+      </div>
+      <div><label for="birthday-photo" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-400">Photo</label><input id="birthday-photo" type="file" accept="image/jpeg,image/png,image/webp" class="form-input p-2 text-sm"><p class="mt-1 text-xs text-gray-400">JPG, PNG, or WebP, up to 5 MB. A photo is required for new birthdays.</p></div>
+      <label class="flex items-center gap-2 text-sm text-gray-700"><input id="birthday-active" type="checkbox" class="accent-forest-900" checked> Show publicly</label>
+      <p id="birthday-form-message" class="hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></p>
+    </div>
+    <div class="mt-6 flex gap-3">
+      <button id="birthday-save-button" onclick="saveBirthday()" class="flex-1 rounded-xl bg-forest-900 py-3 text-sm font-bold text-white">Save Birthday</button>
+      <button onclick="closeModal('birthday-modal')" class="flex-1 rounded-xl border border-gray-200 py-3 text-sm font-bold text-gray-500">Cancel</button>
+    </div>
+  </div>
 </div>
 
 <!-- ── EVENT MODAL ──────────────────────────────────────────────────────────── -->
@@ -745,6 +787,7 @@ Answer: A</pre>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="../js/admin-games.js"></script>
+<script src="../js/admin-birthdays.js"></script>
 <script>
 // ── AUTH ───────────────────────────────────────────────────────────────────────
 (async () => {
@@ -788,8 +831,8 @@ async function doLogout() {
 document.getElementById('login-pwd').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
 
 // ── TAB SWITCHING ──────────────────────────────────────────────────────────────
-const TABS = ['overview','members','events','academics','games','elections','resources','gallery','messages','executives','lecturers','announcements','admin-users','settings'];
-const LOADERS = { members: loadMembers, events: loadEvents, academics: loadAcademicItems, games: loadAdminGameQuizzes, elections: loadElectionsAdmin, resources: loadResources, gallery: loadAdminGallery, messages: loadMessages, executives: loadExecutives, lecturers: loadLecturers, announcements: loadAnnouncementsAdmin, 'admin-users': loadAdminUsers };
+const TABS = ['overview','members','events','academics','games','elections','resources','gallery','messages','executives','lecturers','announcements','birthdays','admin-users','settings'];
+const LOADERS = { members: loadMembers, events: loadEvents, academics: loadAcademicItems, games: loadAdminGameQuizzes, elections: loadElectionsAdmin, resources: loadResources, gallery: loadAdminGallery, messages: loadMessages, executives: loadExecutives, lecturers: loadLecturers, announcements: loadAnnouncementsAdmin, birthdays: loadBirthdays, 'admin-users': loadAdminUsers };
 
 function updateSidebarToggle() {
   const isMobile = window.matchMedia('(max-width: 767px)').matches;
@@ -865,10 +908,10 @@ async function showDashboard(user) {
   document.getElementById('admin-role').textContent = currentAdminRole.replace(/_/g, ' ');
   const roles = {
     main_admin: TABS,
-    content_admin: ['overview','events','academics','games','resources','gallery','announcements','settings'],
+    content_admin: ['overview','events','academics','games','resources','gallery','announcements','birthdays','settings'],
     portfolio_manager: ['overview','academics','executives','lecturers','settings'],
     committee_coordinator: ['overview','announcements','settings'],
-    read_only: ['overview','members','events','academics','resources','gallery','messages','executives','lecturers','announcements','settings']
+    read_only: ['overview','members','events','academics','resources','gallery','messages','executives','lecturers','announcements','birthdays','settings']
   };
   const allowedTabs = roles[currentAdminRole] || ['overview','settings'];
   document.body.classList.toggle('read-only-admin',

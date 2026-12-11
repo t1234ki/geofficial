@@ -58,6 +58,13 @@
         </div>
       </div>`;
     previousNav.replaceWith(nav);
+
+    if (typeof sb !== 'undefined') {
+      const birthdayScript = document.createElement('script');
+      birthdayScript.src = '/js/birthdays.js';
+      birthdayScript.onerror = () => console.error('Could not load the birthday announcements.');
+      document.body.appendChild(birthdayScript);
+    }
   }
 
   document.addEventListener('click', event => {
